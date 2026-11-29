@@ -38,7 +38,8 @@
 {"@type":"ListItem","position":15,"item":{"@type":"Product","name":"Here Comes Trouble Boys T-Shirt","description":"Watercolour elephant on a skateboard with \"here comes trouble!\", boys tee, sizes 0-12 months to 13 years.","image":"img/cover-trouble-boys.webp","brand":{"@type":"Brand","name":"Ellie & Pip"},"offers":{"@type":"Offer","price":"449","priceCurrency":"INR","availability":"https://schema.org/InStock"}}},
 {"@type":"ListItem","position":11,"item":{"@type":"Product","name":"Dino Family Matching T-Shirts","description":"Matching Mamasaurus, Dadasaurus and Babysaurus family tees, also as Ammasaurus and Appasaurus. Family of 3 or 4, mom and kid, or dad and kid sets.","image":"img/cover-dino.webp","brand":{"@type":"Brand","name":"Ellie & Pip"},"offers":{"@type":"AggregateOffer","lowPrice":"449","highPrice":"1699","priceCurrency":"INR","availability":"https://schema.org/InStock"}}},
 {"@type":"ListItem","position":12,"item":{"@type":"Product","name":"Pawsitive Energy Cats Oversized T-Shirt","description":"Cute cat oversized t-shirt with five kawaii cats and the line: Pawsitive Energy!","image":"img/cover-cats.webp","brand":{"@type":"Brand","name":"Ellie & Pip"},"offers":{"@type":"Offer","price":"629","priceCurrency":"INR","availability":"https://schema.org/InStock"}}},
-{"@type":"ListItem","position":13,"item":{"@type":"Product","name":"Shankar Nag Tribute Oversized T-Shirt","description":"Shankar Nag tribute oversized t-shirt with a vintage-style portrait and his name in English and Kannada.","image":"img/cover-shankar.webp","brand":{"@type":"Brand","name":"Ellie & Pip"},"offers":{"@type":"Offer","price":"649","priceCurrency":"INR","availability":"https://schema.org/InStock"}}}
+{"@type":"ListItem","position":13,"item":{"@type":"Product","name":"Shankar Nag Tribute Oversized T-Shirt","description":"Shankar Nag tribute oversized t-shirt with a vintage-style portrait and his name in English and Kannada.","image":"img/cover-shankar.webp","brand":{"@type":"Brand","name":"Ellie & Pip"},"offers":{"@type":"Offer","price":"649","priceCurrency":"INR","availability":"https://schema.org/InStock"}}},
+{"@type":"ListItem","position":22,"item":{"@type":"Product","name":"Coffee, Dosa & Drama Oversized T-Shirt","description":"Funny South Indian filter coffee and masala dosa gossip oversized t-shirt with two gossiping steel tumblers.","image":"img/cover-drama.webp","brand":{"@type":"Brand","name":"Ellie & Pip"},"offers":{"@type":"Offer","price":"699","priceCurrency":"INR","availability":"https://schema.org/InStock"}}}
 ]}</script>
 <title>Ellie &amp; Pip | Filter Coffee, Chaya &amp; Biryani T-Shirts, Kids Tees | Bengaluru</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -964,6 +965,29 @@ var PRODUCTS = [
     image: function(c, side){ return "img/espresso-" + c + "-" + side + ".webp"; }
   },
   {
+    id: "coffee-dosa-drama",
+    name: "Coffee, Dosa & Drama Oversized T-Shirt",
+    nameHtml: "Coffee, Dosa &amp; <em>Drama</em> Tee",
+    type: "Unisex T-shirt",
+    price: 699,
+    fit: "unisex · oversized",
+    desc: "For everyone whose best gossip happens over a darshini breakfast. A smirking tumbler on the pocket who clearly knows something, and \"Coffee, Dosa & Drama\" across the back with the whole gang: two gossiping tumblers and a crispy masala dosa. Strong coffee. Crispy dosa. Hot gossip.",
+    specs: [["Fabric","100% cotton, 180 GSM. Structured drape without the bulk."],["Fit","Unisex oversized, with extra length and a dropped sleeve."],["Print","Pocket and back print in durable DTF, made fresh for your order."],["Care","Wash inside out in cold water. Do not iron directly on the print. Do not tumble dry."]],
+    sizes: ["XS","S","M","L","XL","XXL"],
+    chart: "oversized",
+    views: [["back","Back print"],["front","Pocket print"]],
+    startColour: "1",
+    cover: "img/cover-drama.webp",
+    colours: [
+      {c:"1", name:"White", hex:"#FFFFFF"},
+      {c:"45", name:"Pink", hex:"#FFD5DB"},
+      {c:"51", name:"Beige", hex:"#EBCD8B"},
+      {c:"2", name:"Black", hex:"#151515"},
+      {c:"3", name:"Navy", hex:"#2D314A"}
+    ],
+    image: function(c, view){ return "img/drama-" + c + "-" + view + ".webp"; }
+  },
+  {
     id: "pawsitive-energy",
     name: "Pawsitive Energy Oversized T-Shirt",
     nameHtml: "Pawsitive <em>Energy</em> Tee",
@@ -1350,9 +1374,9 @@ var REVIEWS = [
   var SECTIONS={
     adult:{label:'Grown-ups', vibes:[
       {k:'all',label:'All tees'},
-      {k:'food',label:'Coffee & Food',img:'img/cover-coffee.webp',ids:['filter-coffee','chaya-kudicho','espresso','tasty-food']},
+      {k:'food',label:'Coffee & Food',img:'img/cover-coffee.webp',ids:['filter-coffee','coffee-dosa-drama','chaya-kudicho','espresso','tasty-food']},
       {k:'mood',label:'Moods & Memes',img:'img/cover-tomorrow.webp',ids:['start-tomorrow','yoga-punching','yoga-oversized','fav-things','espresso','pawsitive-energy']},
-      {k:'blr',label:'Namma Bengaluru',img:'img/cover-shankar.webp',ids:['shankar-nag','filter-coffee','chaya-kudicho']},
+      {k:'blr',label:'Namma Bengaluru',img:'img/cover-shankar.webp',ids:['shankar-nag','filter-coffee','coffee-dosa-drama','chaya-kudicho']},
       {k:'women',label:'Crop tops',img:'img/cover-yoga.webp',ids:['yoga-punching']},
       {k:'fam',label:'Family sets',img:'img/cover-dino.webp',ids:['dino-family']}
     ]},
@@ -1363,7 +1387,7 @@ var REVIEWS = [
   };
   SECTIONS.adult.ids=PRODUCTS.map(function(p){return p.id;}).filter(function(id){return KIDS.indexOf(id)<0||id==='dino-family';});
   SECTIONS.kids.ids=KIDS.slice();
-  var BADGES={'dino-family':['New','fam'],'shankar-nag':['New',''],'pawsitive-energy':['New','']};
+  var BADGES={'dino-family':['New','fam'],'shankar-nag':['New',''],'pawsitive-energy':['New',''],'coffee-dosa-drama':['New','']};
   function pill(p){var t=(p.type||'').toLowerCase();
     if(p.sets) return 'Family set'; if(t.indexOf('crop')>-1) return 'Crop top';
     if(t.indexOf('girls')>-1||t.indexOf('boys')>-1) return 'Kids'; if(t.indexOf('unisex')>-1) return 'Oversized'; return p.type;}
@@ -1383,7 +1407,7 @@ var REVIEWS = [
     if(mate){ var seen={}; cols=cols.concat(mate.colours).filter(function(x){var k=x.hex.toUpperCase(); if(seen[k])return false; seen[k]=1; return true;}); }
     var start=p.colours.filter(function(x){return x.c===p.startColour;})[0]||p.colours[0];
     var card=document.createElement('button');
-    var CUT={'beep-boys':'#EADCCB','cats':'#EADCCB','dino-boys':'#EADCCB','dino-girls':'#EADCCB','dino':'#EADCCB','espresso':'#EADCCB','favthings':'#EADCCB','shankar':'#EADCCB','smile-boys':'#EADCCB','smile-girls':'#EADCCB','tomorrow':'#EADCCB','trouble-boys':'#EADCCB','trouble':'#EADCCB','yogaov':'#EADCCB'};
+    var CUT={'beep-boys':'#EADCCB','cats':'#EADCCB','dino-boys':'#EADCCB','dino-girls':'#EADCCB','dino':'#EADCCB','espresso':'#EADCCB','favthings':'#EADCCB','shankar':'#EADCCB','smile-boys':'#EADCCB','smile-girls':'#EADCCB','tomorrow':'#EADCCB','trouble-boys':'#EADCCB','trouble':'#EADCCB','yogaov':'#EADCCB','drama':'#EADCCB'};
     var cutK=(p.cover||'').replace(/^img\/cover-|\.webp$/g,''), cutBg=p.cover&&CUT[cutK];
     var cname=mate?p.name.replace(/Girls Tee$/,'Kids Tee'):p.name, chtml=mate?p.nameHtml.replace(/Girls Tee$/,'Kids Tee'):p.nameHtml;
     card.type='button'; card.className='pcard'; card.setAttribute('aria-label','View '+cname);
