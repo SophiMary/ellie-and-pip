@@ -436,8 +436,8 @@ nav{text-transform:uppercase;font-weight:700;font-size:13.5px;letter-spacing:.14
 .hero-slider,.drop,.idea,.story-card,.review,.step,.soon,.modal-card{border-radius:4px}
 .hs-cap{border-radius:2px}.hs-cap b{font-family:var(--cond);font-weight:400;text-transform:uppercase;letter-spacing:.02em}
 .hs-cap .go{border-radius:0;text-transform:uppercase;letter-spacing:.1em;font-size:12.5px}
-.who{border-radius:0;padding:0;background:none;border:2px solid var(--ink);gap:0}
-.who button{border-radius:0;text-transform:uppercase;letter-spacing:.12em;font-size:14px}
+#who{border-radius:0;padding:0;background:none;border:2px solid var(--ink);gap:0}
+#who button{border-radius:0;text-transform:uppercase;letter-spacing:.12em;font-size:14px}
 /* product tiles */
 #productGrid{gap:4px}
 @media (min-width:900px){#productGrid{grid-template-columns:repeat(4,1fr)}}
@@ -510,6 +510,11 @@ body{overflow-x:clip}
 #reviews .section-head{border-color:var(--paper)}
 #reviews .review{color:var(--ink)}
 #reviews .review-cta,#reviews .review-cta a{color:var(--paper)}
+
+/* fixes: review name block, headline descender */
+.review .who{display:block;padding:0;margin:0;background:none;border:0;border-radius:0;gap:0}
+.review .who b{display:block;font-size:17px}
+.hero h1{margin-bottom:26px}
 </style>
 </head>
 <body>
@@ -544,7 +549,6 @@ body{overflow-x:clip}
         <a class="btn btn-primary" href="#shop">Shop now</a>
         <a class="btn btn-ghost" href="https://instagram.com/ellie_n_pip">Follow @ellie_n_pip</a>
       </div>
-      <a class="mini-proof" href="#reviews"><span class="stars" aria-hidden="true">★★★★★</span><span><q>Got the t-shirt, fits well 😄</q> — Sudeep</span></a>
     </div>
     <div class="hero-art">
       <div class="hero-slider" id="heroSlider" aria-roledescription="carousel" aria-label="Featured tees">
