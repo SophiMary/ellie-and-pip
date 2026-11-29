@@ -1627,7 +1627,7 @@ var REVIEWS = [
     $('pType').textContent=p.type; $('pName').innerHTML=p.nameHtml; $('pDesc').textContent=p.desc;
     $('pPrice').innerHTML=(p.mrp?'<s class="mrp">'+rupee(p.mrp)+'</s>':'')+rupee(p.price); $('pFit').textContent=p.fit;
     size=null; colourPicked=false; $('pNeed').hidden=true; var sz=$('pSizes'); sz.innerHTML='';
-    msz={}; $('pSizeOpt').hidden=!!p.sets; $('pSetOpts').hidden=true; $('pMemberSizes').hidden=true; $('pSetOpts').innerHTML=''; $('pMemberSizes').innerHTML='';
+    msz={}; $('pSwatches').parentNode.hidden=false; $('pSizeOpt').hidden=!!p.sets; $('pSetOpts').hidden=true; $('pMemberSizes').hidden=true; $('pSetOpts').innerHTML=''; $('pMemberSizes').innerHTML='';
     if(p.sets){ setK=p.sets[0].k; nameK=p.names[0].k; var sf=p.startFit||p.kidFits[0].k; kfit={kid:sf,kid2:sf}; mixK=p.startMix?'mix':'same'; mcol=p.startMix?JSON.parse(JSON.stringify(p.startMix)):{}; compKey=''; buildSetOpts(); }
     p.sizes.forEach(function(z){var b=document.createElement('button');b.type='button';b.className='sz';b.dataset.s=z;b.textContent=z;b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){size=z;render();});sz.appendChild(b);});
     $('pSpecs').innerHTML=p.specs.map(function(r){return '<div class="spec"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>';}).join('');
