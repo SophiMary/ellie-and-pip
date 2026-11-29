@@ -777,6 +777,29 @@ var PRODUCTS = [
     }
   },
   {
+    id: "coffee-dosa-drama",
+    name: "Coffee, Dosa & Drama Oversized T-Shirt",
+    nameHtml: "Coffee, Dosa &amp; <em>Drama</em> Tee",
+    type: "Unisex T-shirt",
+    price: 699,
+    fit: "unisex · oversized",
+    desc: "For everyone whose best gossip happens over a darshini breakfast. A smirking tumbler on the pocket who clearly knows something, and \"Coffee, Dosa & Drama\" across the back with the whole gang: two gossiping tumblers and a crispy masala dosa. Strong coffee. Crispy dosa. Hot gossip.",
+    specs: [["Fabric","100% cotton, 180 GSM. Structured drape without the bulk."],["Fit","Unisex oversized, with extra length and a dropped sleeve."],["Print","Pocket and back print in durable DTF, made fresh for your order."],["Care","Wash inside out in cold water. Do not iron directly on the print. Do not tumble dry."]],
+    sizes: ["XS","S","M","L","XL","XXL"],
+    chart: "oversized",
+    views: [["back","Back print"],["front","Pocket print"]],
+    startColour: "1",
+    cover: "img/cover-drama.webp",
+    colours: [
+      {c:"1", name:"White", hex:"#FFFFFF"},
+      {c:"45", name:"Pink", hex:"#FFD5DB"},
+      {c:"51", name:"Beige", hex:"#EBCD8B"},
+      {c:"2", name:"Black", hex:"#151515"},
+      {c:"3", name:"Navy", hex:"#2D314A"}
+    ],
+    image: function(c, view){ return "img/drama-" + c + "-" + view + ".webp"; }
+  },
+  {
     id: "shankar-nag",
     name: "Shankar Nag Tribute Oversized T-Shirt",
     nameHtml: "Shankar <em>Nag</em> Tee",
@@ -965,29 +988,6 @@ var PRODUCTS = [
     image: function(c, side){ return "img/espresso-" + c + "-" + side + ".webp"; }
   },
   {
-    id: "coffee-dosa-drama",
-    name: "Coffee, Dosa & Drama Oversized T-Shirt",
-    nameHtml: "Coffee, Dosa &amp; <em>Drama</em> Tee",
-    type: "Unisex T-shirt",
-    price: 699,
-    fit: "unisex · oversized",
-    desc: "For everyone whose best gossip happens over a darshini breakfast. A smirking tumbler on the pocket who clearly knows something, and \"Coffee, Dosa & Drama\" across the back with the whole gang: two gossiping tumblers and a crispy masala dosa. Strong coffee. Crispy dosa. Hot gossip.",
-    specs: [["Fabric","100% cotton, 180 GSM. Structured drape without the bulk."],["Fit","Unisex oversized, with extra length and a dropped sleeve."],["Print","Pocket and back print in durable DTF, made fresh for your order."],["Care","Wash inside out in cold water. Do not iron directly on the print. Do not tumble dry."]],
-    sizes: ["XS","S","M","L","XL","XXL"],
-    chart: "oversized",
-    views: [["back","Back print"],["front","Pocket print"]],
-    startColour: "1",
-    cover: "img/cover-drama.webp",
-    colours: [
-      {c:"1", name:"White", hex:"#FFFFFF"},
-      {c:"45", name:"Pink", hex:"#FFD5DB"},
-      {c:"51", name:"Beige", hex:"#EBCD8B"},
-      {c:"2", name:"Black", hex:"#151515"},
-      {c:"3", name:"Navy", hex:"#2D314A"}
-    ],
-    image: function(c, view){ return "img/drama-" + c + "-" + view + ".webp"; }
-  },
-  {
     id: "pawsitive-energy",
     name: "Pawsitive Energy Oversized T-Shirt",
     nameHtml: "Pawsitive <em>Energy</em> Tee",
@@ -1011,60 +1011,6 @@ var PRODUCTS = [
       {c:"3", name:"Navy", hex:"#2D314A"}
     ],
     image: function(c, view){ return "img/cats-" + c + "-" + view + ".webp"; }
-  },
-  {
-    id: "dino-family",
-    name: "Dino Family Tees",
-    nameHtml: "Dino <em>Family</em> Tees",
-    type: "Matching family set",
-    price: 1399,
-    cardPrice: "from \u20B9449",
-    fit: "matching set",
-    desc: "A dino for everyone in the house. Mamasaurus, Dadasaurus and a little Babysaurus, hand-drawn and printed to match. Two little ones? The Family of 4 comes with Babysaurus (1) and Babysaurus (2). Prefer Amma and Appa? Switch the names to Ammasaurus and Appasaurus.",
-    specs: [["Adult tee","Unisex oversized, 100% cotton, 180 GSM, with extra length and a dropped sleeve."],["Kids tee","Soft cotton crew neck in a boys or girls cut, sizes 0-12 months to 13 years. The girls cut comes in fewer colours."],["Print","Front print in durable DTF, made fresh for your order."],["Care","Wash inside out in cold water. Do not iron directly on the print. Do not tumble dry."]],
-    sizes: ["0-12M","XXL"],
-    sides: ["front"],
-    startColour: "4",
-    startMix: {mom:"45", dad:"3", kid:"28", kid2:"28"},
-    startFit: "girl",
-    cover: "img/cover-dino.webp",
-    sets: [
-      {k:"family", label:"Family of 3", price:1399, was:1647, members:["mom","dad","kid"]},
-      {k:"family4", label:"Family of 4", price:1699, was:2096, members:["mom","dad","kid","kid2"]},
-      {k:"momkid", label:"Mom + kid", price:949, was:1048, members:["mom","kid"]},
-      {k:"dadkid", label:"Dad + kid", price:949, was:1048, members:["dad","kid"]},
-      {k:"mom", label:"Mom tee", price:599, members:["mom"]},
-      {k:"dad", label:"Dad tee", price:599, members:["dad"]},
-      {k:"kid", label:"Kids tee", price:449, members:["kid"]}
-    ],
-    names: [
-      {k:"en", label:"Mamasaurus & Dadasaurus", mom:"Mamasaurus", dad:"Dadasaurus"},
-      {k:"local", label:"Ammasaurus & Appasaurus", mom:"Ammasaurus", dad:"Appasaurus"}
-    ],
-    members: {
-      mom: {label:"Mom", sizes:["XS","S","M","L","XL","XXL"], chart:"oversized"},
-      dad: {label:"Dad", sizes:["XS","S","M","L","XL","XXL"], chart:"oversized"},
-      kid: {label:"Kid", sizes:["0-12M","12-23M","24-35M","36-47M","5Y","7Y","9Y","11Y","13Y"], chart:"kidsBoys"},
-      kid2: {label:"Kid 2", sizes:["0-12M","12-23M","24-35M","36-47M","5Y","7Y","9Y","11Y","13Y"], chart:"kidsBoys"}
-    },
-    kidFits: [
-      {k:"boy", label:"Boy", chart:"kidsBoys", note:"Boys cut: straight and roomy."},
-      {k:"girl", label:"Girl", chart:"kidsGirls", note:"Girls cut: slightly fitted, a little shorter, softer neckline. Fewer colours.",
-       colours:["1","4","2","3"], soloColours:["1","4","2","3","28","10","9"]}
-    ],
-    colours: [
-      {c:"1", name:"White", hex:"#FFFFFF"},
-      {c:"4", name:"Grey", hex:"#C3C3C3"},
-      {c:"45", name:"Pink", hex:"#FFD5DB"},
-      {c:"49", name:"Lavender", hex:"#BBB1D2"},
-      {c:"51", name:"Beige", hex:"#EBCD8B"},
-      {c:"2", name:"Black", hex:"#151515"},
-      {c:"3", name:"Navy", hex:"#2D314A"},
-      {c:"28", name:"Pink (girls)", hex:"#CC2867", girlOnly:true},
-      {c:"10", name:"Red", hex:"#A50303", girlOnly:true},
-      {c:"9", name:"Royal blue", hex:"#1F286A", girlOnly:true}
-    ],
-    image: function(c, set, name, fit){ return "img/dino-" + c + "-" + (set||"family") + "-" + (name||"en") + (fit==="girl" && set!=="mom" && set!=="dad" ? "-g" : "") + ".webp"; }
   },
   {
     id: "dino-want-boys",
@@ -1350,6 +1296,60 @@ var PRODUCTS = [
       {c:"41", name:"Olive", hex:"#453E2F"}
     ],
     image: function(c, side){ return "img/kids-" + c + "-front.webp"; }
+  },
+  {
+    id: "dino-family",
+    name: "Dino Family Tees",
+    nameHtml: "Dino <em>Family</em> Tees",
+    type: "Matching family set",
+    price: 1399,
+    cardPrice: "from \u20B9449",
+    fit: "matching set",
+    desc: "A dino for everyone in the house. Mamasaurus, Dadasaurus and a little Babysaurus, hand-drawn and printed to match. Two little ones? The Family of 4 comes with Babysaurus (1) and Babysaurus (2). Prefer Amma and Appa? Switch the names to Ammasaurus and Appasaurus.",
+    specs: [["Adult tee","Unisex oversized, 100% cotton, 180 GSM, with extra length and a dropped sleeve."],["Kids tee","Soft cotton crew neck in a boys or girls cut, sizes 0-12 months to 13 years. The girls cut comes in fewer colours."],["Print","Front print in durable DTF, made fresh for your order."],["Care","Wash inside out in cold water. Do not iron directly on the print. Do not tumble dry."]],
+    sizes: ["0-12M","XXL"],
+    sides: ["front"],
+    startColour: "4",
+    startMix: {mom:"45", dad:"3", kid:"28", kid2:"28"},
+    startFit: "girl",
+    cover: "img/cover-dino.webp",
+    sets: [
+      {k:"family", label:"Family of 3", price:1399, was:1647, members:["mom","dad","kid"]},
+      {k:"family4", label:"Family of 4", price:1699, was:2096, members:["mom","dad","kid","kid2"]},
+      {k:"momkid", label:"Mom + kid", price:949, was:1048, members:["mom","kid"]},
+      {k:"dadkid", label:"Dad + kid", price:949, was:1048, members:["dad","kid"]},
+      {k:"mom", label:"Mom tee", price:599, members:["mom"]},
+      {k:"dad", label:"Dad tee", price:599, members:["dad"]},
+      {k:"kid", label:"Kids tee", price:449, members:["kid"]}
+    ],
+    names: [
+      {k:"en", label:"Mamasaurus & Dadasaurus", mom:"Mamasaurus", dad:"Dadasaurus"},
+      {k:"local", label:"Ammasaurus & Appasaurus", mom:"Ammasaurus", dad:"Appasaurus"}
+    ],
+    members: {
+      mom: {label:"Mom", sizes:["XS","S","M","L","XL","XXL"], chart:"oversized"},
+      dad: {label:"Dad", sizes:["XS","S","M","L","XL","XXL"], chart:"oversized"},
+      kid: {label:"Kid", sizes:["0-12M","12-23M","24-35M","36-47M","5Y","7Y","9Y","11Y","13Y"], chart:"kidsBoys"},
+      kid2: {label:"Kid 2", sizes:["0-12M","12-23M","24-35M","36-47M","5Y","7Y","9Y","11Y","13Y"], chart:"kidsBoys"}
+    },
+    kidFits: [
+      {k:"boy", label:"Boy", chart:"kidsBoys", note:"Boys cut: straight and roomy."},
+      {k:"girl", label:"Girl", chart:"kidsGirls", note:"Girls cut: slightly fitted, a little shorter, softer neckline. Fewer colours.",
+       colours:["1","4","2","3"], soloColours:["1","4","2","3","28","10","9"]}
+    ],
+    colours: [
+      {c:"1", name:"White", hex:"#FFFFFF"},
+      {c:"4", name:"Grey", hex:"#C3C3C3"},
+      {c:"45", name:"Pink", hex:"#FFD5DB"},
+      {c:"49", name:"Lavender", hex:"#BBB1D2"},
+      {c:"51", name:"Beige", hex:"#EBCD8B"},
+      {c:"2", name:"Black", hex:"#151515"},
+      {c:"3", name:"Navy", hex:"#2D314A"},
+      {c:"28", name:"Pink (girls)", hex:"#CC2867", girlOnly:true},
+      {c:"10", name:"Red", hex:"#A50303", girlOnly:true},
+      {c:"9", name:"Royal blue", hex:"#1F286A", girlOnly:true}
+    ],
+    image: function(c, set, name, fit){ return "img/dino-" + c + "-" + (set||"family") + "-" + (name||"en") + (fit==="girl" && set!=="mom" && set!=="dad" ? "-g" : "") + ".webp"; }
   }
 ];
 /* ================================================================ */
@@ -1445,7 +1445,7 @@ var REVIEWS = [
       ids.forEach(function(id){grid.appendChild(cards[id]);});
     });
   })();
-  var setSection;
+  var setSection, curSec='adult', SEC_HASH={adult:'#grown-ups',kids:'#kids'};
   (function(){
     var box=$('vibes'), btns=[], sec='adult';
     var tabs=Array.prototype.slice.call($('who').querySelectorAll('button'));
@@ -1466,9 +1466,10 @@ var REVIEWS = [
       });
       pick(SECTIONS[sec].vibes[0]);
     }
-    setSection=function(k){ if(!SECTIONS[k]) return; sec=k;
+    setSection=function(k){ if(!SECTIONS[k]) return; sec=k; curSec=k;
       tabs.forEach(function(t){t.setAttribute('aria-selected',t.getAttribute('data-k')===k?'true':'false');}); build(); };
-    tabs.forEach(function(t){ t.addEventListener('click',function(){setSection(t.getAttribute('data-k'));}); });
+    tabs.forEach(function(t){ t.addEventListener('click',function(){ var k=t.getAttribute('data-k'); setSection(k);
+      try{history.replaceState(null,'',SEC_HASH[k]);}catch(e){} }); });
     build();
   })();
 
@@ -1704,7 +1705,7 @@ var REVIEWS = [
   }
   function closeProduct(){
     pm.hidden=true; document.body.style.overflow='';
-    if(location.hash){ try{history.replaceState(null,'','#shop');}catch(e){} }
+    if(location.hash){ try{history.replaceState(null,'',SEC_HASH[curSec]);}catch(e){} }
     if(lastFocus) lastFocus.focus();
   }
   $('sideBack').addEventListener('click',function(){side='back';render();});
@@ -1794,6 +1795,8 @@ var REVIEWS = [
 
   function fromHash(){
     var id=location.hash.replace('#','');
+    if(id==='kids'||id==='grown-ups'){ setSection(id==='kids'?'kids':'adult');
+      var sh=document.getElementById('shop'); if(sh) setTimeout(function(){sh.scrollIntoView();},50); return; }
     var p=PRODUCTS.filter(function(x){return x.id===id;})[0];
     if(p && KIDS.indexOf(p.id)>-1 && p.id!=='dino-family') setSection('kids');
     if(p && pm.hidden) openProduct(p,true);
