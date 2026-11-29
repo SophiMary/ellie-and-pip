@@ -1758,7 +1758,7 @@ var REVIEWS = [
       {transform:'translate('+dx*.12+'px,8px) rotate(5deg)',offset:.82},
       {transform:'translate(0,-8px) rotate(-4deg)',offset:.93},
       {transform:'translate(0,0) rotate(0)'}
-    ],{duration:2200,delay:600,easing:'ease-out',fill:'backwards'});
+    ],{duration:3400,delay:600,easing:'cubic-bezier(.33,.6,.45,1)',fill:'backwards'});
     f.onfinish=function(){ pip.classList.add('sit'); heart(); };
   })();
   (function(){ /* Ellie peeks when the bottom of the page comes into view */
