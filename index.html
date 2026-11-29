@@ -515,6 +515,18 @@ body{overflow-x:clip}
 .review .who{display:block;padding:0;margin:0;background:none;border:0;border-radius:0;gap:0}
 .review .who b{display:block;font-size:17px}
 .hero h1{margin-bottom:26px}
+
+/* colour-block tiles + featured tile */
+#productGrid .pimg.cut img{object-fit:contain;padding:9% 7%;filter:drop-shadow(0 16px 18px rgba(0,0,0,.30))}
+#productGrid .pcard:hover .pimg.cut img{transform:scale(1.06) rotate(-2deg)}
+@media (min-width:900px){
+  #productGrid{grid-auto-flow:dense}
+  #productGrid .pcard.feat{grid-column:span 2;grid-row:span 2}
+  #productGrid .pcard.feat .pimg{aspect-ratio:auto;flex:1 1 auto;min-height:0}
+  #productGrid .pcard.feat .pbody h3{font-size:34px}
+  #productGrid .pcard.feat .prow strong{font-size:22px}
+}
+@media (max-width:899px){#productGrid .pcard.feat{grid-column:1/-1}#productGrid .pcard.feat .pimg{aspect-ratio:1/1}}
 </style>
 </head>
 <body>
@@ -1371,10 +1383,12 @@ var REVIEWS = [
     if(mate){ var seen={}; cols=cols.concat(mate.colours).filter(function(x){var k=x.hex.toUpperCase(); if(seen[k])return false; seen[k]=1; return true;}); }
     var start=p.colours.filter(function(x){return x.c===p.startColour;})[0]||p.colours[0];
     var card=document.createElement('button');
+    var CUT={'beep-boys':'#D9A441','cats':'#8E9C7F','dino-boys':'#D9A441','dino-girls':'#C9838A','dino':'#8E9C7F','espresso':'#4E3328','favthings':'#C9838A','shankar':'#8E9C7F','smile-boys':'#4E3328','smile-girls':'#8E9C7F','tomorrow':'#4E3328','trouble-boys':'#D9A441','trouble':'#D9A441','yogaov':'#D9A441'};
+    var cutK=(p.cover||'').replace(/^img\/cover-|\.webp$/g,''), cutBg=p.cover&&CUT[cutK];
     var cname=mate?p.name.replace(/Girls Tee$/,'Kids Tee'):p.name, chtml=mate?p.nameHtml.replace(/Girls Tee$/,'Kids Tee'):p.nameHtml;
     card.type='button'; card.className='pcard'; card.setAttribute('aria-label','View '+cname);
     var bd=BADGES[p.id];
-    card.innerHTML=(bd?'<span class="pbadge '+bd[1]+'">'+bd[0]+'</span>':'')+'<div class="pimg'+(p.cover?' pcover':'')+'"><img src="'+(p.cover||p.image(start.c,(p.sides||['back','front'])[0]))+'" alt="'+p.name+' by Ellie &amp; Pip" loading="lazy"><span class="qv" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>Quick view</span></div>'+
+    card.innerHTML=(bd?'<span class="pbadge '+bd[1]+'">'+bd[0]+'</span>':'')+'<div class="pimg'+(p.cover?' pcover':'')+(cutBg?' cut':'')+'"'+(cutBg?' style="background:'+cutBg+'"':'')+'><img src="'+(cutBg?'img/cut/'+cutK+'.webp':(p.cover||p.image(start.c,(p.sides||['back','front'])[0])))+'" alt="'+p.name+' by Ellie &amp; Pip" loading="lazy"><span class="qv" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>Quick view</span></div>'+
       '<div class="pbody"><span class="ptype pill">'+(mate?'Girls & Boys':pill(p))+'</span><h3>'+chtml+'</h3>'+
       '<div class="prow"><strong>'+(p.mrp?'<s class="mrp">'+rupee(p.mrp)+'</s>':'')+(p.cardPrice||rupee(p.price))+'</strong><span class="dots">'+
       cols.map(function(x){return '<i style="background:'+x.hex+'"></i>';}).join('')+
@@ -1383,7 +1397,7 @@ var REVIEWS = [
     (function(){ /* second image on hover: the other side of the start colour, only if it loads */
       var shown=p.cover||p.image(start.c,(p.sides||['back','front'])[0]);
       var alt=(p.sides||['back','front']).map(function(sd){try{return p.image(start.c,sd);}catch(e){return null;}}).filter(function(u){return u&&u!==shown;})[0];
-      if(!alt) return; var pi=card.querySelector('.pimg');
+      if(!alt||cutBg) return; var pi=card.querySelector('.pimg');
       var im=new Image(); im.alt=''; im.className='alt';
       im.onload=function(){pi.insertBefore(im,pi.querySelector('.qv')); requestAnimationFrame(function(){pi.classList.add('has-alt');});};
       card.addEventListener('mouseenter',function(){ if(!im.src) im.src=alt; },{once:true});
@@ -1391,6 +1405,7 @@ var REVIEWS = [
     var off=p.mrp?Math.round((p.mrp-p.price)/p.mrp*100):0;
     if(off>=5){var ob=document.createElement('span'); ob.className='poff'; ob.textContent=off+'% off'; card.appendChild(ob);}
     card._order=Object.keys(cards).length;
+    if(p.id==='filter-coffee') card.classList.add('feat');
     grid.appendChild(card); cards[p.id]=card;
   });
   (function(){
