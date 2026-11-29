@@ -469,6 +469,16 @@ nav{text-transform:uppercase;font-weight:700;font-size:13.5px;letter-spacing:.14
   .hero h1{font-size:52px}
   .section-head h2{font-size:40px}
 }
+
+/* hover second image, % off badge, sort */
+#productGrid .pimg img.alt{position:absolute;inset:0;opacity:0;transition:opacity .35s}
+@media (hover:hover){#productGrid .pcard:hover .pimg.has-alt img.alt{opacity:1}}
+.poff{position:absolute;top:0;right:0;z-index:1;background:var(--rose);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px}
+.shop-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:-6px 0 16px}
+.shop-tools .shop-count{margin:0}
+.sort{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.sort select{font:600 14px var(--body);color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:0;padding:7px 10px;letter-spacing:0;text-transform:none;cursor:pointer}
+@media (max-width:560px){.sort{font-size:0;gap:0}.sort select{font-size:13.5px;padding:6px 8px}}
 </style>
 </head>
 <body>
@@ -530,7 +540,7 @@ nav{text-transform:uppercase;font-weight:700;font-size:13.5px;letter-spacing:.14
       </div>
       <div class="who" id="who" role="tablist" aria-label="Shop for"><button type="button" role="tab" data-k="adult" aria-selected="true">Grown-ups</button><button type="button" role="tab" data-k="kids" aria-selected="false">Kids</button></div>
       <div class="vibes" id="vibes" role="group" aria-label="Shop by vibe"></div>
-      <p class="shop-count" id="shopCount" aria-live="polite"></p>
+      <div class="shop-tools"><p class="shop-count" id="shopCount" aria-live="polite"></p><label class="sort">Sort <select id="shopSort"><option value="featured">Featured</option><option value="new">Newest</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label></div>
       <div class="grid" id="productGrid"></div>
       <div class="more">
         <div class="soon"><span class="soon-tag">Coming soon</span><h3>Cozy hoodies</h3><p>Same soft feel, made for Bengaluru evenings.</p></div>
@@ -1330,8 +1340,32 @@ var REVIEWS = [
       cols.map(function(x){return '<i style="background:'+x.hex+'"></i>';}).join('')+
       '</span></div><span class="pcount">'+cols.length+' colours · '+p.sizes[0]+'–'+p.sizes[p.sizes.length-1]+'</span></div>';
     card.addEventListener('click',function(){openProduct(mate&&lastVibe==='boys'?mate:p);});
+    (function(){ /* second image on hover: the other side of the start colour, only if it loads */
+      var shown=p.cover||p.image(start.c,(p.sides||['back','front'])[0]);
+      var alt=(p.sides||['back','front']).map(function(sd){try{return p.image(start.c,sd);}catch(e){return null;}}).filter(function(u){return u&&u!==shown;})[0];
+      if(!alt) return; var pi=card.querySelector('.pimg');
+      var im=new Image(); im.alt=''; im.className='alt';
+      im.onload=function(){pi.insertBefore(im,pi.querySelector('.qv')); requestAnimationFrame(function(){pi.classList.add('has-alt');});};
+      card.addEventListener('mouseenter',function(){ if(!im.src) im.src=alt; },{once:true});
+    })();
+    var off=p.mrp?Math.round((p.mrp-p.price)/p.mrp*100):0;
+    if(off>=5){var ob=document.createElement('span'); ob.className='poff'; ob.textContent=off+'% off'; card.appendChild(ob);}
+    card._order=Object.keys(cards).length;
     grid.appendChild(card); cards[p.id]=card;
   });
+  (function(){
+    var sel=document.getElementById('shopSort'); if(!sel) return;
+    sel.addEventListener('change',function(){
+      var v=sel.value, ids=Object.keys(cards);
+      ids.sort(function(a,b){
+        var A=BYID[a],B=BYID[b], pa=A.sets?Math.min.apply(null,A.sets.map(function(x){return x.price;})):A.price, pb=B.sets?Math.min.apply(null,B.sets.map(function(x){return x.price;})):B.price;
+        if(v==='low') return pa-pb; if(v==='high') return pb-pa;
+        if(v==='new'){var na=BADGES[a]?1:0, nb=BADGES[b]?1:0; if(na!==nb) return nb-na;}
+        return cards[a]._order-cards[b]._order;
+      });
+      ids.forEach(function(id){grid.appendChild(cards[id]);});
+    });
+  })();
   var setSection;
   (function(){
     var box=$('vibes'), btns=[], sec='adult';
