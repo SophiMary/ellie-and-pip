@@ -43,7 +43,7 @@
 <title>Ellie &amp; Pip | Filter Coffee, Chaya &amp; Biryani T-Shirts, Kids Tees | Bengaluru</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lora:ital,wght@0,400;0,500;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;700&family=Lora:ital,wght@0,400;0,500;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
   /* Ellie & Pip brand world: cream paper, cocoa ink, dusty rose, sage. Single theme by choice. */
@@ -421,6 +421,54 @@ section{scroll-margin-top:64px}
 /* idea form collapsed */
 .idea-open{margin-top:18px}
 .idea.collapsed{grid-template-columns:1fr}
+
+/* ===== Streetwear layout layer (Nov 2026): condensed caps, edge-to-edge tiles, quick view. Palette unchanged. ===== */
+:root{--cond:"Anton", Impact, "Arial Narrow", sans-serif}
+h1,h2,.section-head h2,.drop-info h3,.pm-info h3,.modal-card h3{font-family:var(--cond);font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.98}
+h1 em,h2 em,h3 em{font-family:var(--display);font-style:italic;text-transform:none;letter-spacing:0}
+.hero h1{font-size:clamp(54px,8.4vw,96px)}
+.brand{font-family:var(--cond);font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:26px}
+.brand .amp{font-family:var(--display)}
+nav{text-transform:uppercase;font-weight:700;font-size:13.5px;letter-spacing:.14em}
+.section-head{border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:22px}
+.section-head h2{font-size:clamp(38px,6vw,60px)}
+.btn{border-radius:0;text-transform:uppercase;letter-spacing:.12em;font-size:14px;padding:15px 24px}
+.hero-slider,.drop,.idea,.story-card,.review,.step,.soon,.modal-card{border-radius:4px}
+.hs-cap{border-radius:2px}.hs-cap b{font-family:var(--cond);font-weight:400;text-transform:uppercase;letter-spacing:.02em}
+.hs-cap .go{border-radius:0;text-transform:uppercase;letter-spacing:.1em;font-size:12.5px}
+.who{border-radius:0;padding:0;background:none;border:2px solid var(--ink);gap:0}
+.who button{border-radius:0;text-transform:uppercase;letter-spacing:.12em;font-size:14px}
+/* product tiles */
+#productGrid{gap:4px}
+@media (min-width:900px){#productGrid{grid-template-columns:repeat(4,1fr)}}
+#productGrid .pcard{background:transparent;border:0;border-radius:0}
+#productGrid .pcard:hover{transform:none;box-shadow:none}
+#productGrid .pimg{position:relative;overflow:hidden;background:#EDEDED}
+#productGrid .pimg img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+#productGrid .pcard:hover .pimg img{transform:scale(1.045)}
+.qv{position:absolute;right:0;bottom:0;display:flex;align-items:center;gap:7px;background:rgba(46,32,26,.88);color:var(--paper);font:700 11.5px var(--body);letter-spacing:.16em;text-transform:uppercase;padding:9px 13px;transform:translateY(100%);transition:transform .25s}
+#productGrid .pcard:hover .qv,#productGrid .pcard:focus-visible .qv{transform:none}
+@media (hover:none){.qv{transform:none;padding:7px 10px;font-size:10px;letter-spacing:.12em}}
+#productGrid .pbody{padding:12px 6px 22px;gap:3px}
+#productGrid .pbody h3{font-family:var(--cond);font-weight:400;text-transform:uppercase;font-size:21px;letter-spacing:.02em;line-height:1.05}
+#productGrid .pbody h3 em{font-family:inherit;font-style:normal;color:inherit;font-weight:inherit;text-transform:inherit;letter-spacing:inherit}
+#productGrid .ptype.pill{background:none;padding:0;border-radius:0;color:var(--rose);font-size:11px;letter-spacing:.18em}
+#productGrid .prow{flex-direction:column;align-items:flex-start;gap:0}
+#productGrid .prow strong{font-family:var(--body);font-weight:700;font-size:17px}
+#productGrid .dots{display:none}
+.mrp{display:block;font-size:13px;opacity:.55;text-decoration:line-through;font-weight:400}
+#pPrice .mrp{display:inline;font-size:.7em;margin-right:8px}
+#productGrid .pcount{font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.6}
+.pbadge{border-radius:0;background:var(--ink);top:0;left:0;letter-spacing:.16em;box-shadow:none}
+.pbadge.fam{background:var(--sage)}
+@media (max-width:560px){
+  #productGrid{gap:3px}
+  #productGrid .pbody{padding:10px 4px 18px}
+  #productGrid .pbody h3{font-size:17px}
+  #productGrid .prow strong{font-size:15.5px}
+  .hero h1{font-size:52px}
+  .section-head h2{font-size:40px}
+}
 </style>
 </head>
 <body>
@@ -1258,6 +1306,9 @@ var REVIEWS = [
     if(p.sets) return 'Family set'; if(t.indexOf('crop')>-1) return 'Crop top';
     if(t.indexOf('girls')>-1||t.indexOf('boys')>-1) return 'Kids'; if(t.indexOf('unisex')>-1) return 'Oversized'; return p.type;}
   var PAIRS=[['ellie-pip-girls','ellie-pip-boys'],['here-comes-trouble','here-comes-trouble-boys'],['beep-girls','beep-boys'],['smile-girls','smile-boys'],['dino-want-girls','dino-want-boys']];
+  /* Real MRPs (original prices). Fill in a number to show it struck through, e.g. 'filter-coffee': 999 */
+  var MRP={};
+  PRODUCTS.forEach(function(p){ if(MRP[p.id]&&MRP[p.id]>p.price) p.mrp=MRP[p.id]; });
   var BYID={}; PRODUCTS.forEach(function(p){BYID[p.id]=p;});
   var PRIMARY={};  /* any id -> id of the card that shows it */
   PAIRS.forEach(function(pr){ if(!BYID[pr[0]]||!BYID[pr[1]]) return; BYID[pr[0]].pair=pr[1]; BYID[pr[0]].fitK='girl'; BYID[pr[1]].pair=pr[0]; BYID[pr[1]].fitK='boy'; PRIMARY[pr[1]]=pr[0]; });
@@ -1273,9 +1324,9 @@ var REVIEWS = [
     var cname=mate?p.name.replace(/Girls Tee$/,'Kids Tee'):p.name, chtml=mate?p.nameHtml.replace(/Girls Tee$/,'Kids Tee'):p.nameHtml;
     card.type='button'; card.className='pcard'; card.setAttribute('aria-label','View '+cname);
     var bd=BADGES[p.id];
-    card.innerHTML=(bd?'<span class="pbadge '+bd[1]+'">'+bd[0]+'</span>':'')+'<div class="pimg'+(p.cover?' pcover':'')+'"><img src="'+(p.cover||p.image(start.c,(p.sides||['back','front'])[0]))+'" alt="'+p.name+' by Ellie &amp; Pip" loading="lazy"></div>'+
+    card.innerHTML=(bd?'<span class="pbadge '+bd[1]+'">'+bd[0]+'</span>':'')+'<div class="pimg'+(p.cover?' pcover':'')+'"><img src="'+(p.cover||p.image(start.c,(p.sides||['back','front'])[0]))+'" alt="'+p.name+' by Ellie &amp; Pip" loading="lazy"><span class="qv" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>Quick view</span></div>'+
       '<div class="pbody"><span class="ptype pill">'+(mate?'Girls & Boys':pill(p))+'</span><h3>'+chtml+'</h3>'+
-      '<div class="prow"><strong>'+(p.cardPrice||rupee(p.price))+'</strong><span class="dots">'+
+      '<div class="prow"><strong>'+(p.mrp?'<s class="mrp">'+rupee(p.mrp)+'</s>':'')+(p.cardPrice||rupee(p.price))+'</strong><span class="dots">'+
       cols.map(function(x){return '<i style="background:'+x.hex+'"></i>';}).join('')+
       '</span></div><span class="pcount">'+cols.length+' colours · '+p.sizes[0]+'–'+p.sizes[p.sizes.length-1]+'</span></div>';
     card.addEventListener('click',function(){openProduct(mate&&lastVibe==='boys'?mate:p);});
@@ -1493,7 +1544,7 @@ var REVIEWS = [
     $('vNav').hidden=!p.views;
     colour=p.colours.filter(function(x){return x.c===p.startColour;})[0]||p.colours[0];
     $('pType').textContent=p.type; $('pName').innerHTML=p.nameHtml; $('pDesc').textContent=p.desc;
-    $('pPrice').textContent=rupee(p.price); $('pFit').textContent=p.fit;
+    $('pPrice').innerHTML=(p.mrp?'<s class="mrp">'+rupee(p.mrp)+'</s>':'')+rupee(p.price); $('pFit').textContent=p.fit;
     size=null; colourPicked=false; $('pNeed').hidden=true; var sz=$('pSizes'); sz.innerHTML='';
     msz={}; $('pSizeOpt').hidden=!!p.sets; $('pSetOpts').hidden=true; $('pMemberSizes').hidden=true; $('pSetOpts').innerHTML=''; $('pMemberSizes').innerHTML='';
     if(p.sets){ setK=p.sets[0].k; nameK=p.names[0].k; var sf=p.startFit||p.kidFits[0].k; kfit={kid:sf,kid2:sf}; mixK=p.startMix?'mix':'same'; mcol=p.startMix?JSON.parse(JSON.stringify(p.startMix)):{}; compKey=''; buildSetOpts(); }
