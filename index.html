@@ -1383,7 +1383,7 @@ var REVIEWS = [
     if(mate){ var seen={}; cols=cols.concat(mate.colours).filter(function(x){var k=x.hex.toUpperCase(); if(seen[k])return false; seen[k]=1; return true;}); }
     var start=p.colours.filter(function(x){return x.c===p.startColour;})[0]||p.colours[0];
     var card=document.createElement('button');
-    var CUT={'beep-boys':'#D9A441','cats':'#8E9C7F','dino-boys':'#D9A441','dino-girls':'#C9838A','dino':'#8E9C7F','espresso':'#4E3328','favthings':'#C9838A','shankar':'#8E9C7F','smile-boys':'#4E3328','smile-girls':'#8E9C7F','tomorrow':'#4E3328','trouble-boys':'#D9A441','trouble':'#D9A441','yogaov':'#D9A441'};
+    var CUT={'beep-boys':'#EADCCB','cats':'#EADCCB','dino-boys':'#EADCCB','dino-girls':'#EADCCB','dino':'#EADCCB','espresso':'#EADCCB','favthings':'#EADCCB','shankar':'#EADCCB','smile-boys':'#EADCCB','smile-girls':'#EADCCB','tomorrow':'#EADCCB','trouble-boys':'#EADCCB','trouble':'#EADCCB','yogaov':'#EADCCB'};
     var cutK=(p.cover||'').replace(/^img\/cover-|\.webp$/g,''), cutBg=p.cover&&CUT[cutK];
     var cname=mate?p.name.replace(/Girls Tee$/,'Kids Tee'):p.name, chtml=mate?p.nameHtml.replace(/Girls Tee$/,'Kids Tee'):p.nameHtml;
     card.type='button'; card.className='pcard'; card.setAttribute('aria-label','View '+cname);
