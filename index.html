@@ -1330,6 +1330,8 @@ var REVIEWS = [
     text: "Got the t-shirt, fits well \uD83D\uDE04 Going to go have filter coffee. Thank you for the cool print!",
     later: "Also whatever material u used it's really nice on the skin" },
   { name: "Aswini", product: "I'll Start Tomorrow Tee",
+    photo: "img/review-aswini-chat.webp", photoLabel: "Her Instagram messages to us",
+    photoAlt: "Aswini\u2019s Instagram messages: she loved the colour, the softness of the material and the print quality; no issues with the product, really happy",
     text: "Opened the product and really loved the colour, the softness of the material and the quality of the printing. It's definitely a really good one. Thanks for the print that suits my character \uD83D\uDE1D" }
 ];
 /* ================================================================ */
@@ -1470,7 +1472,7 @@ var REVIEWS = [
     el.innerHTML='<div class="rslider"><div class="rtrack"></div><button type="button" class="rarrow rprev" aria-label="Previous photo">&#8249;</button><button type="button" class="rarrow rnext" aria-label="Next photo">&#8250;</button><div class="rdots"></div></div><figcaption class="review-body"><q></q><span class="who"><b></b><span></span></span></figcaption>';
     if(!r.photo){var rs=el.querySelector('.rslider'); rs.parentNode.removeChild(rs); el.classList.add('no-photo');}
     else (function(){
-    var slides=[[r.photo,r.photoAlt,'His Instagram story']].concat(r.chat?[[r.chat,r.name+'\u2019s Instagram chat with us: photo of the tee and \u201cGot the tshirt fits well, going to go have filter coffee\u201d, then on WhatsApp \u201cAlso whatever material u used it\u2019s really nice on the skin\u201d','Our chats']]:[]);
+    var slides=[[r.photo,r.photoAlt,r.photoLabel||'His Instagram story']].concat(r.chat?[[r.chat,r.name+'\u2019s Instagram chat with us: photo of the tee and \u201cGot the tshirt fits well, going to go have filter coffee\u201d, then on WhatsApp \u201cAlso whatever material u used it\u2019s really nice on the skin\u201d','Our chats']]:[]);
     var tr=el.querySelector('.rtrack'), dots=el.querySelector('.rdots'), idx=0;
     slides.forEach(function(sl,k){var im=document.createElement('img');im.src=sl[0];im.alt=sl[1];im.loading='lazy';tr.appendChild(im);
       var d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Show '+sl[2]);d.addEventListener('click',function(){go(k);});dots.appendChild(d);});
