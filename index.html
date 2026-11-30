@@ -1332,6 +1332,24 @@ var PRODUCTS = [
       {c:"9", name:"Royal blue", hex:"#1F286A", girlOnly:true}
     ],
     image: function(c, set, name, fit){ return "img/dino-" + c + "-" + (set||"family") + "-" + (name||"en") + (fit==="girl" && set!=="mom" && set!=="dad" ? "-g" : "") + ".webp"; }
+  },
+  {
+    id: "happy-abc-book",
+    book: true,
+    name: "Let's Sing Our Happy ABC with Ellie & Pip",
+    nameHtml: "Let\u2019s Sing Our <em>Happy ABC</em> Book",
+    type: "Picture book",
+    cover: "img/cover-book-abc.webp",
+    price: 300,
+    fit: "ages 1\u20135",
+    cardInfo: "32 pages \u00B7 8\u00D78 in",
+    desc: "Sing, clap and learn the alphabet with Ellie the elephant and Pip the bird! From a shiny red Apple to a stripy Zebra, every page pairs a big capital and small letter with a fun rhyme little ones love to say out loud. Scan the QR code inside to sing along with the animated Happy ABC song. Written by Sophia Mary for her daughter Skye.",
+    specs: [["Book","32 full-colour pages, 8 \u00D7 8 inches, soft cover, centre-stitched."],["Ages","1 to 5 years. Big letters, simple rhymes, friendly animals."],["Sing along","QR code inside opens the animated Happy ABC song video."],["ISBN","978-93-346-3308-5"]],
+    sizes: ["Paperback"],
+    views: [["cover","Front cover"],["intro","Meet Ellie & Pip"],["a","A is for Apple"],["p","P is for Penguin"],["bye","Bye-bye page"],["back","Back cover"]],
+    startColour: "pb",
+    colours: [{c:"pb", name:"Paperback", hex:"#EBCD8B"}],
+    image: function(c, view){ return "img/book-abc-" + view + ".webp"; }
   }
 ];
 /* ================================================================ */
@@ -1362,7 +1380,7 @@ var REVIEWS = [
   function $(id){return document.getElementById(id);}
   function rupee(n){return "\u20B9"+n;}
 
-  var KIDS=['dino-want-boys','dino-want-girls','smile-boys','smile-girls','beep-boys','beep-girls','here-comes-trouble','here-comes-trouble-boys','ellie-pip-girls','ellie-pip-boys','dino-family'];
+  var KIDS=['dino-want-boys','dino-want-girls','smile-boys','smile-girls','beep-boys','beep-girls','here-comes-trouble','here-comes-trouble-boys','ellie-pip-girls','ellie-pip-boys','dino-family','happy-abc-book'];
   var SECTIONS={
     adult:{label:'Grown-ups', vibes:[
       {k:'all',label:'All tees'},
@@ -1374,14 +1392,15 @@ var REVIEWS = [
     ]},
     kids:{label:'Kids', vibes:[
       {k:'all',label:'All kids'},
+      {k:'books',label:'Books',img:'img/cover-book-abc.webp',ids:['happy-abc-book']},
       {k:'fam',label:'Family sets',img:'img/cover-dino.webp',ids:['dino-family']}
     ]}
   };
   SECTIONS.adult.ids=PRODUCTS.map(function(p){return p.id;}).filter(function(id){return KIDS.indexOf(id)<0||id==='dino-family';});
   SECTIONS.kids.ids=KIDS.slice();
-  var BADGES={'dino-family':['New','fam'],'shankar-nag':['New',''],'pawsitive-energy':['New',''],'coffee-dosa-drama':['New','']};
+  var BADGES={'happy-abc-book':['New book',''],'dino-family':['New','fam'],'shankar-nag':['New',''],'pawsitive-energy':['New',''],'coffee-dosa-drama':['New','']};
   function pill(p){var t=(p.type||'').toLowerCase();
-    if(p.sets) return 'Family set'; if(t.indexOf('crop')>-1) return 'Crop top';
+    if(p.book) return 'Book'; if(p.sets) return 'Family set'; if(t.indexOf('crop')>-1) return 'Crop top';
     if(t.indexOf('girls')>-1||t.indexOf('boys')>-1) return 'Kids'; if(t.indexOf('unisex')>-1) return 'Oversized'; return p.type;}
   var PAIRS=[['ellie-pip-girls','ellie-pip-boys'],['here-comes-trouble','here-comes-trouble-boys'],['beep-girls','beep-boys'],['smile-girls','smile-boys'],['dino-want-girls','dino-want-boys']];
   /* Real MRPs (original prices). Fill in a number to show it struck through, e.g. 'filter-coffee': 999 */
@@ -1407,8 +1426,8 @@ var REVIEWS = [
     card.innerHTML=(bd?'<span class="pbadge '+bd[1]+'">'+bd[0]+'</span>':'')+'<div class="pimg'+(p.cover?' pcover':'')+(cutBg?' cut':'')+'"'+(cutBg?' style="background:'+cutBg+'"':'')+'><img src="'+(cutBg?'img/cut/'+cutK+'.webp':(p.cover||p.image(start.c,(p.sides||['back','front'])[0])))+'" alt="'+p.name+' by Ellie &amp; Pip" loading="lazy"><span class="qv" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>Quick view</span></div>'+
       '<div class="pbody"><span class="ptype pill">'+(mate?'Girls & Boys':pill(p))+'</span><h3>'+chtml+'</h3>'+
       '<div class="prow"><strong>'+(p.mrp?'<s class="mrp">'+rupee(p.mrp)+'</s>':'')+(p.cardPrice||rupee(p.price))+'</strong><span class="dots">'+
-      cols.map(function(x){return '<i style="background:'+x.hex+'"></i>';}).join('')+
-      '</span></div><span class="pcount">'+cols.length+' colours · '+p.sizes[0]+'–'+p.sizes[p.sizes.length-1]+'</span></div>';
+      (p.book?'':cols.map(function(x){return '<i style="background:'+x.hex+'"></i>';}).join(''))+
+      '</span></div><span class="pcount">'+(p.cardInfo||(cols.length+' colours · '+p.sizes[0]+'–'+p.sizes[p.sizes.length-1]))+'</span></div>';
     card.addEventListener('click',function(){openProduct(mate&&lastVibe==='boys'?mate:p);});
     (function(){ /* second image on hover: the other side of the start colour, only if it loads */
       var shown=p.cover||p.image(start.c,(p.sides||['back','front'])[0]);
@@ -1539,7 +1558,7 @@ var REVIEWS = [
     $('pSizeName').textContent=size||'pick one';
     var ready=colourPicked&&!!size;
     if(ready){
-      $('pWa').href='https://wa.me/918892181354?text='+encodeURIComponent("Hi Ellie & Pip! I'd like to order the "+cur.name+" in "+colour.name+", size "+size+". My location: ");
+      $('pWa').href='https://wa.me/918892181354?text='+encodeURIComponent(cur.book?"Hi Ellie & Pip! I'd like to order the book \""+cur.name+"\". Copies: 1. My location: ":"Hi Ellie & Pip! I'd like to order the "+cur.name+" in "+colour.name+", size "+size+". My location: ");
       $('pDm').href='https://ig.me/m/ellie_n_pip';
     } else {
       $('pWa').removeAttribute('href'); $('pDm').removeAttribute('href');
@@ -1689,6 +1708,7 @@ var REVIEWS = [
       pr.appendChild(b);
     });
     if(p.fitImg){$('pFitImg').src=p.fitImg;$('pFitImg').hidden=false;}else{$('pFitImg').hidden=true;}
+    if(p.book){ colourPicked=true; size=p.sizes[0]; $('pSizeOpt').hidden=true; }
     var sw=$('pSwatches'); sw.innerHTML='';
     p.colours.forEach(function(x){
       var b=document.createElement('button'); b.type='button'; b.className='sw'; b.dataset.c=x.c;
@@ -1697,6 +1717,7 @@ var REVIEWS = [
       sw.appendChild(b);
       if(!p.sets)(p.views?p.views.map(function(v){return v[0];}):(p.sides||['front','back'])).forEach(function(sd){var i=new Image();i.src=p.image(x.c,sd);});
     });
+    if(p.book) $('pSwatches').parentNode.hidden=true;
     var kf=$('pKidFit'), kb=$('pKidFits'); kb.innerHTML=''; kf.hidden=!p.pair;
     if(p.pair){
       var mates=p.fitK==='girl'?[p,BYID[p.pair]]:[BYID[p.pair],p];
