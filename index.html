@@ -1345,7 +1345,12 @@ var REVIEWS = [
   { name: "Aswini", product: "I'll Start Tomorrow Tee · Pink",
     photo: "img/review-aswini-chat.webp", photoLabel: "Her Instagram messages to us",
     photoAlt: "Aswini\u2019s Instagram messages: she loved the colour, the softness of the material and the print quality",
-    text: "Opened the product and really loved the colour, the softness of the material and the quality of the printing. It's definitely a really good one. Thanks for the print that suits my character \uD83D\uDE1D" }
+    text: "Opened the product and really loved the colour, the softness of the material and the quality of the printing. It's definitely a really good one. Thanks for the print that suits my character \uD83D\uDE1D" },
+  { name: "Priyanka", product: "Filter Coffee Tee · Pink",
+    photo: "img/review-3-photo.webp", photoLabel: "Unboxing photo", photoAlt: "Unboxing photo: the pink Filter Coffee tee with the small coffee-cup print on the front",
+    chat: "img/review-3-chat.webp", chatLabel: "Our WhatsApp chat", chatAlt: "WhatsApp chat: \u201cIt looks good. I will share picture when i style it\u201d, then \u201cFit is good, thanks for suggesting xs\u201d",
+    text: "It looks good \u2014 I will share picture when i style it",
+    laterLabel: "On the fit", later: "Fit is good, thanks for suggesting XS \uD83D\uDE1D" }
 ];
 /* ================================================================ */
 
@@ -1485,7 +1490,7 @@ var REVIEWS = [
     el.innerHTML='<div class="rslider"><div class="rtrack"></div><button type="button" class="rarrow rprev" aria-label="Previous photo">&#8249;</button><button type="button" class="rarrow rnext" aria-label="Next photo">&#8250;</button><div class="rdots"></div></div><figcaption class="review-body"><q></q><span class="who"><b></b><span></span></span></figcaption>';
     if(!r.photo){var rs=el.querySelector('.rslider'); rs.parentNode.removeChild(rs); el.classList.add('no-photo');}
     else (function(){
-    var slides=[[r.photo,r.photoAlt,r.photoLabel||'His Instagram story']].concat(r.chat?[[r.chat,r.name+'\u2019s Instagram chat with us: photo of the tee and \u201cGot the tshirt fits well, going to go have filter coffee\u201d, then on WhatsApp \u201cAlso whatever material u used it\u2019s really nice on the skin\u201d','Our chats']]:[]);
+    var slides=[[r.photo,r.photoAlt,r.photoLabel||'His Instagram story']].concat(r.chat?[[r.chat,r.chatAlt||r.name+'\u2019s Instagram chat with us: photo of the tee and \u201cGot the tshirt fits well, going to go have filter coffee\u201d, then on WhatsApp \u201cAlso whatever material u used it\u2019s really nice on the skin\u201d',r.chatLabel||'Our chats']]:[]);
     var tr=el.querySelector('.rtrack'), dots=el.querySelector('.rdots'), idx=0;
     slides.forEach(function(sl,k){var im=document.createElement('img');im.src=sl[0];im.alt=sl[1];im.loading='lazy';tr.appendChild(im);
       var d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Show '+sl[2]);d.addEventListener('click',function(){go(k);});dots.appendChild(d);});
@@ -1499,7 +1504,7 @@ var REVIEWS = [
     go(0);
     })();
     el.querySelector('q').textContent=r.text;
-    if(r.later){var lp=document.createElement('p');lp.className='r-later';lp.innerHTML='<span>Later he added</span><q></q>';lp.querySelector('q').textContent=r.later;
+    if(r.later){var lp=document.createElement('p');lp.className='r-later';lp.innerHTML='<span></span><q></q>';lp.querySelector('span').textContent=r.laterLabel||'Later he added';lp.querySelector('q').textContent=r.later;
       var qq=el.querySelector('q'); qq.parentNode.insertBefore(lp,qq.nextSibling);}
     el.querySelector('.who b').textContent=r.name; el.querySelector('.who span').textContent=r.product;
     if(r.handle){var hl=document.createElement('a');hl.className='story-link';hl.href='https://instagram.com/'+r.handle;hl.target='_blank';hl.rel='noopener';
