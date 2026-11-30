@@ -1757,7 +1757,7 @@ var REVIEWS = [
   })();
 
   function fromHash(){
-    var id=location.hash.replace('#','');
+    var id=decodeURIComponent(location.hash.replace('#','')).split(/[?&]/)[0];
     if(id==='kids'||id==='grown-ups'){ setSection(id==='kids'?'kids':'adult');
       var sh=document.getElementById('shop'); if(sh) setTimeout(function(){sh.scrollIntoView();},50); return; }
     var p=PRODUCTS.filter(function(x){return x.id===id;})[0];
