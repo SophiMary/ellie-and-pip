@@ -163,7 +163,7 @@ section{padding:56px 0;scroll-margin-top:90px}
 .product-card{max-width:940px;padding:0;overflow:hidden;max-height:calc(100% - 20px);overflow-y:auto}
 .pm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .pm .gallery{position:relative;padding:56px 24px 28px;min-height:100%;justify-content:flex-start}
-@media (min-width:761px){.pm .gallery img{position:sticky;top:70px}}
+@media (min-width:761px){.pm{background:linear-gradient(to right,#F2F2F2 50%,transparent 50%)}.pm .gallery{position:sticky;top:0;align-self:start;min-height:0;background:transparent}.pm .gallery img{max-height:calc(100vh - 220px);width:auto;max-width:min(380px,100%)}}
 .pm .gallery img{width:min(380px,100%);height:auto}
 .pm-info{padding:40px 34px 30px;display:flex;flex-direction:column;gap:16px}
 .pm-info h3{font-size:38px;padding-right:40px}.pm-info h3 em{font-weight:400;color:var(--rose)}
@@ -648,7 +648,7 @@ body{overflow-x:clip}
       <div class="section-head"><h2>How to order</h2><span class="hand">three easy steps</span></div>
       <div class="steps">
         <div class="step"><h3>Pick your size</h3><p>It's an oversized fit. If you like it less roomy, go one size down.</p></div>
-        <div class="step"><h3>Message us</h3><p>Tap <a href="https://wa.me/918892181354?text=Hi%20Ellie%20%26%20Pip!%20I%27d%20like%20to%20order" target="_blank" rel="noopener">Order on WhatsApp</a> or DM <a href="https://instagram.com/ellie_n_pip" target="_blank" rel="noopener">@ellie_n_pip</a> with your size and pincode.</p></div>
+        <div class="step"><h3>Message us</h3><p>Tap <a href="https://wa.me/918892181354?text=Hi%20Ellie%20%26%20Pip!%20I%27d%20like%20to%20order%3A%0A%0ATee%3A%20%0AColour%3A%20%0ASize%3A%20%0A%0ADeliver%20to%3A%0AName%3A%20%0AFull%20address%3A%20%0APincode%3A%20%0APhone%3A%20" target="_blank" rel="noopener">Order on WhatsApp</a> or DM <a href="https://instagram.com/ellie_n_pip" target="_blank" rel="noopener">@ellie_n_pip</a> with your size and location details.</p></div>
         <div class="step"><h3>We print &amp; ship</h3><p>Each tee is printed fresh for you and sent to your door, with a little thank-you inside. Pay online, or choose Cash on Delivery for ₹50 extra.</p></div>
       </div>
     </div>
@@ -1538,7 +1538,7 @@ var REVIEWS = [
     $('pSizeName').textContent=size||'pick one';
     var ready=colourPicked&&!!size;
     if(ready){
-      $('pWa').href='https://wa.me/918892181354?text='+encodeURIComponent(cur.book?"Hi Ellie & Pip! I'd like to order the book \""+cur.name+"\". Copies: 1. My location: ":"Hi Ellie & Pip! I'd like to order the "+cur.name+" in "+colour.name+", size "+size+". My location: ");
+      $('pWa').href='https://wa.me/918892181354?text='+encodeURIComponent(cur.book?"Hi Ellie & Pip! I'd like to order the book \""+cur.name+"\". Copies: 1. \n\nDeliver to:\nName: \nFull address: \nPincode: \nPhone: ":"Hi Ellie & Pip! I'd like to order the "+cur.name+" in "+colour.name+", size "+size+". \n\nDeliver to:\nName: \nFull address: \nPincode: \nPhone: ");
       $('pDm').href='https://ig.me/m/ellie_n_pip';
     } else {
       $('pWa').removeAttribute('href'); $('pDm').removeAttribute('href');
@@ -1654,7 +1654,7 @@ var REVIEWS = [
     var ready=!missing().length;
     if(ready){$('pNeed').hidden=true;
       var parts=st.members.map(function(m){return memberLabel(m)+' ('+(isKid(m)?curFit(m).label.toLowerCase()+' fit':cur.members[m].label)+') size '+msz[m]+(mix?' in '+colObj(mcol[m]).name:'');});
-      $('pWa').href='https://wa.me/918892181354?text='+encodeURIComponent("Hi Ellie & Pip! I'd like to order the "+cur.name+": "+st.label+" ("+rupee(st.price)+")"+(mix?'':' in '+colour.name)+". "+parts.join(', ')+". My location: ");
+      $('pWa').href='https://wa.me/918892181354?text='+encodeURIComponent("Hi Ellie & Pip! I'd like to order the "+cur.name+": "+st.label+" ("+rupee(st.price)+")"+(mix?'':' in '+colour.name)+". "+parts.join(', ')+". \n\nDeliver to:\nName: \nFull address: \nPincode: \nPhone: ");
       $('pDm').href='https://ig.me/m/ellie_n_pip';
     } else { $('pWa').removeAttribute('href'); $('pDm').removeAttribute('href'); }
     ['pWa','pDm'].forEach(function(id){var a=$(id);a.setAttribute('aria-disabled',ready?'false':'true');a.setAttribute('role','button');a.tabIndex=0;a.classList.toggle('not-ready',!ready);});
