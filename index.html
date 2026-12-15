@@ -181,6 +181,7 @@ section{padding:56px 0;scroll-margin-top:90px}
 .photos-row button{border:1.5px solid var(--blush);background:#fff;border-radius:12px;padding:0;overflow:hidden;cursor:pointer;width:76px;aspect-ratio:4/5}
 .photos-row button.on{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}
 .photos-row img{width:100%;height:100%;object-fit:cover}
+.photos-row img[src*="drama-photo-back-worn"]{object-fit:contain;background:#F2F2F2}
 .sz.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 /* story */
 .story{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:start}
@@ -1272,6 +1273,7 @@ var REVIEWS = [
     laterLabel: "On the fit", later: "Fit is good, thanks for suggesting XS \uD83D\uDE1D" },
   { name: "Hari Priya", product: "Coffee, Dosa & Drama Tee \u00B7 Beige \u00B7 Creator collab",
     photo: "img/drama-photo-back-worn.webp", photoLabel: "From her Instagram reel",
+    chat: "img/review-haripriya-chat.webp", chatLabel: "Her Instagram message", chatAlt: "Hari Priya\u2019s Instagram message: \u201cHey! I really liked the T-shirt, and it was lovely collaborating with you\u201d",
     photoAlt: "Back of the beige Coffee, Dosa & Drama tee, worn by Hari Priya in her Instagram reel",
     text: "Hey! I really liked the T-shirt" }
 ];
