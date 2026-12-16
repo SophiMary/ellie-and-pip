@@ -73,7 +73,7 @@
         '<div class="co-item"><img src="'+esc(it.img)+'" alt=""><div><b>'+esc(it.name)+'</b><small>'+esc(it.opts)+'</small>'+
           '<div class="co-qty"><button type="button" data-q="-1" aria-label="Fewer">−</button><span id="coQty">1</span><button type="button" data-q="1" aria-label="More">+</button></div></div>'+
           '<div class="co-pr" id="coLine"></div></div>'+
-        '<h3>Deliver to</h3>'+
+        '<h3>Deliver to'+(a.name?' <a href="#" id="coClr" style="float:right;font:13px Lora,serif;text-transform:none;letter-spacing:0;color:#C9838A">Not you? Clear</a>':'')+'</h3>'+
         '<label for="coName">Full name</label><input id="coName" name="name" autocomplete="name" required value="'+esc(a.name)+'">'+
         '<label for="coPhone">Phone (for delivery updates)</label><input id="coPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit mobile" required value="'+esc(a.phone)+'">'+
         '<label for="coEmail">Email (for your receipt, optional)</label><input id="coEmail" name="email" type="email" autocomplete="email" value="'+esc(a.email)+'">'+
@@ -83,7 +83,7 @@
         '<div><label for="coCity">City</label><input id="coCity" name="city" autocomplete="address-level2" required value="'+esc(a.city)+'"></div></div>'+
         '<label for="coState">State</label><select id="coState" name="state" autocomplete="address-level1" required><option value="">Select state</option>'+
           STATES.map(function(s){return '<option'+(s===(a.state||'')?' selected':'')+'>'+s+'</option>';}).join('')+'</select>'+
-        '<h3>Coupon</h3><div class="co-cp"><input id="coCode" placeholder="e.g. KERALA10" autocapitalize="characters"><button type="button" id="coApply">Apply</button></div><div class="co-cpmsg" id="coCpMsg"></div>'+
+        '<h3>Coupon</h3><div class="co-cp"><input id="coCode" placeholder="Have a code? Enter it here" autocapitalize="characters"><button type="button" id="coApply">Apply</button></div><div class="co-cpmsg" id="coCpMsg"></div>'+
         '<h3>Payment</h3><div class="co-pay">'+
           '<label><input type="radio" name="pm" value="online" checked><span><b>Pay online</b> · UPI, cards, netbanking<small>Free shipping · secured by Razorpay</small></span></label>'+
           '<label><input type="radio" name="pm" value="cod"><span><b>Cash on Delivery</b><small>₹70 extra · pay when it arrives</small></span></label>'+
@@ -98,6 +98,8 @@
     ov.querySelectorAll('[data-q]').forEach(function(b){b.onclick=function(){qty=Math.max(1,Math.min(MAX_QTY,qty+(+b.dataset.q)));paint();};});
     ov.querySelectorAll('input[name=pm]').forEach(function(r){r.onchange=function(){method=r.value;paint();};});
     ov.querySelector('#coApply').onclick=applyCoupon;
+    var clr=ov.querySelector('#coClr'); if(clr) clr.onclick=function(e){e.preventDefault();try{localStorage.removeItem('ep_addr')}catch(x){}
+      ['coName','coPhone','coEmail','coAddr','coArea','coPin','coCity'].forEach(function(id){ov.querySelector('#'+id).value='';}); ov.querySelector('#coState').value=''; clr.remove(); ov.querySelector('#coName').focus();};
     ov.querySelector('#coGo').onclick=submit;
     paint();
     document.addEventListener('keydown',esc_);
@@ -110,7 +112,7 @@
     if(!code){coupon=null;msg.textContent='';paint();return;}
     var done=function(r){ if(r&&r.ok){coupon={code:code,pct:r.pct};msg.style.color='#3E7A3E';msg.textContent=r.pct+'% off applied';}
       else {coupon=null;msg.style.color='#B4463A';msg.textContent='That code isn’t valid';} paint(); };
-    if(!API) return done((code==='KERALA10'||code==='HELLOWORLD10')?{ok:true,pct:10}:null);
+    if(!API) return done(null);
     fetch(API+'/api/coupon?code='+encodeURIComponent(code)).then(function(r){return r.json()}).then(done).catch(function(){done(null)});
   }
 
