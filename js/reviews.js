@@ -53,9 +53,13 @@ window.EPReviews = (function(){
           (im.length>1?'<div class="eprv-dots">'+im.map(function(_,i){return '<i'+(i?'':' class="on"')+'></i>';}).join('')+'<span>Swipe for more</span></div>':''):'')+
         '<p>“'+esc(r.text)+'”</p><b>'+esc(r.name)+'</b><small>'+esc(r.product)+'</small></div>';}).join('')+'</div></div>';
     var de=document.documentElement, bo=de.style.overflow, bb=document.body.style.overflow;
-    function close(){ov.remove();document.removeEventListener('keydown',k);de.style.overflow=bo;document.body.style.overflow=bb;}
+    var pushed=false;
+    function shut(){ if(!ov.parentNode) return; ov.remove();document.removeEventListener('keydown',k);window.removeEventListener('popstate',onPop);de.style.overflow=bo;document.body.style.overflow=bb;}
+    function onPop(){ pushed=false; shut(); }
+    function close(){ if(pushed){ pushed=false; history.back(); } else shut(); }
     function k(e){if(e.key==='Escape')close();}
     ov.addEventListener('click',function(e){if(e.target===ov||e.target.closest('.eprv-x'))close();});
+    try{ history.pushState({eprv:1},'',location.href); pushed=true; window.addEventListener('popstate',onPop); }catch(e){}
     ov.querySelectorAll('.eprv-sl').forEach(function(sl){var d=sl.nextElementSibling; if(!d||!d.classList.contains('eprv-dots')) return;
       sl.addEventListener('scroll',function(){var i=Math.round(sl.scrollLeft/sl.clientWidth); d.querySelectorAll('i').forEach(function(e,j){e.className=j===i?'on':'';});});});
     document.addEventListener('keydown',k); de.style.overflow='hidden'; document.body.style.overflow='hidden'; document.body.appendChild(ov);

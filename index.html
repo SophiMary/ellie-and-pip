@@ -754,7 +754,7 @@ body{overflow-x:clip}
   </div>
 </div>
 
-<script src="/js/reviews.js"></script>
+<script src="/js/reviews.js?v=4"></script>
 <script>
 /* ===== PRODUCTS: add a new product by adding one entry here ===== */
 var SIZE_CHARTS = {
@@ -1649,18 +1649,21 @@ var REVIEWS = window.REVIEWS || [];
     render();
     if(keepOpen) return;
     lastFocus=document.activeElement; pm.hidden=false; document.body.style.overflow='hidden'; $('productClose').focus();
-    if(!fromHash && location.hash!=='#'+p.id){ try{history.replaceState(null,'','#'+p.id);}catch(e){} }
+    if(!fromHash && location.hash!=='#'+p.id){ try{history.pushState({ep:'p'},'','#'+p.id); pushedP=true;}catch(e){} }
   }
-  function closeProduct(){
+  var pushedP=false, skipHash=false;
+  function closeProduct(viaBack){
     pm.hidden=true; document.body.style.overflow='';
-    if(location.hash){ try{history.replaceState(null,'',SEC_HASH[curSec]);}catch(e){} }
+    if(viaBack===true){ pushedP=false; }
+    else if(pushedP){ pushedP=false; skipHash=true; history.back(); }
+    else if(location.hash){ try{history.replaceState(null,'',SEC_HASH[curSec]);}catch(e){} }
     if(lastFocus) lastFocus.focus();
   }
   $('sideBack').addEventListener('click',function(){side='back';render();});
   $('sideFront').addEventListener('click',function(){side='front';render();});
   $('vPrev').addEventListener('click',function(){stepView(-1);});
   $('vNext').addEventListener('click',function(){stepView(1);});
-  $('productClose').addEventListener('click',closeProduct);
+  $('productClose').addEventListener('click',function(){closeProduct();});
   function needChoices(e){
     var miss=missing();
     if(miss.length){e.preventDefault(); e.stopPropagation(); $('pNeed').textContent='Please pick a '+(miss.length>1?miss.slice(0,-1).join(', ')+' and '+miss[miss.length-1]:miss[0])+' first.'; $('pNeed').hidden=false; return true;}
@@ -1744,7 +1747,9 @@ var REVIEWS = window.REVIEWS || [];
   })();
 
   function fromHash(){
+    if(skipHash){ skipHash=false; return; }
     var id=decodeURIComponent(location.hash.replace('#','')).split(/[?&]/)[0];
+    if(!pm.hidden && !PRODUCTS.some(function(x){return x.id===id;})){ closeProduct(true); return; }
     if(id==='kids'||id==='grown-ups'){ setSection(id==='kids'?'kids':'adult');
       var sh=document.getElementById('shop'); if(sh) setTimeout(function(){sh.scrollIntoView();},50); return; }
     var p=PRODUCTS.filter(function(x){return x.id===id;})[0];
