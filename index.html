@@ -595,6 +595,24 @@ body{overflow-x:clip}
   html body .sort select{font-size:12.5px;padding:5px 8px;border-width:1px}
   html body #who{border:0!important;border-bottom:1px solid var(--blush)!important;box-shadow:none!important;outline:0}
   html body #who button{border-top:0!important;border-left:0!important;border-right:0!important}
+
+  /* footer: compact, centred */
+  html body footer{padding:22px 0 calc(18px + env(safe-area-inset-bottom));margin-top:0}
+  html body .foot{flex-direction:column;align-items:center;text-align:center;gap:12px}
+  html body .foot > div:first-child{flex-direction:column;gap:6px!important}
+  html body .foot img{width:72px}
+  html body .foot .tagline{font-size:11px;letter-spacing:.22em;margin:0}
+  html body .foot small{font-size:12px}
+  html body .foot-links{justify-content:center;gap:8px}
+  html body .foot-links a{font-size:13px;font-weight:600;gap:6px;padding:8px 12px;border:1px solid var(--blush);border-radius:999px;background:#fff8f0}
+  html body .foot-links a svg{width:16px;height:16px}
+  html body .foot-legal{margin-top:16px;padding-top:12px;text-align:center;font-size:11.5px;line-height:1.6;opacity:.7}
+  html body .foot-legal p{margin:0 0 6px}
+  html body .foot-legal a{text-decoration:underline;text-underline-offset:2px}
+  /* Ellie peek: smaller */
+  html body .peek{height:136px}
+  html body .peek .ellie{width:120px}
+  html body .peek .bubble{right:calc(2% + 100px);left:12px;bottom:40px;font-size:12.5px;max-width:none;padding:8px 11px}
   html body .more{display:none}
   /* reviews: smaller proof */
   html body #reviews{padding-top:34px;padding-bottom:34px}
