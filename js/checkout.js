@@ -168,7 +168,7 @@
       '<p>We\u2019ll share the tracking details soon.</p>'+
       '<p style="margin-top:18px"><a class="co-go" style="display:block;text-decoration:none" href="'+wa+'" target="_blank" rel="noopener">Questions? WhatsApp us</a></p>'+
       '<p><button type="button" class="co-x" style="width:auto;border-radius:10px;padding:8px 16px;font:600 14px Lora,serif" id="coClose">Keep shopping</button></p></div>';
-    box.querySelector('#coClose').onclick=close;
+    box.querySelector('#coClose').onclick=function(){close(); location.href='/';};
   }
   window.EPCheckout={open:open,close:close};
 })();
