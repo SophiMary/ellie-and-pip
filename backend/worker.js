@@ -71,7 +71,7 @@ const NAMES = {
  "dino-family": "Dino Family Tees",
  "happy-abc-book": "Let's Sing Our Happy ABC with Ellie & Pip"
 };
-const COUPONS = { KERALA10: 10 };          // code: % off
+const COUPONS = { KERALA10: 10, HELLOWORLD10: 10 };          // code: % off
 const COD_FEE = 50, MAX_QTY = 5;
 const ORIGINS = ['https://ellieandpip.co.in', 'https://www.ellieandpip.co.in', 'http://localhost:8844'];
 
