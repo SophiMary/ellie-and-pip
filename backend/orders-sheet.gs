@@ -23,6 +23,14 @@ function doPost(e) {
       '🐘 New order ' + d.ref + ' · ' + d.status + ' · ₹' + d.total,
       d.product + '\n' + d.options + '\nQty: ' + d.qty + (d.coupon ? '\nCoupon: ' + d.coupon : '') + '\nTotal: ₹' + d.total + ' (' + d.status + ')\n\nShip to:\n' + addr +
       (d.email ? '\nEmail: ' + d.email : '') + '\n\nOpen the sheet: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl());
+    if (d.email && d.status !== 'Awaiting payment') {
+      MailApp.sendEmail(d.email, 'Your Ellie & Pip order ' + d.ref,
+        'Hi ' + d.name + ',\n\nThank you for your order! 🐘💛\n\nOrder number: ' + d.ref + '\n' + d.product + ' (' + d.options + ') × ' + d.qty +
+        '\nTotal: ₹' + d.total + (d.method === 'cod' ? ' (pay on delivery)' : ' (paid)') +
+        '\n\nShipping to:\n' + addr + '\n\nYour tee is printed fresh and dispatched in 3–5 working days. We\'ll send the tracking link on WhatsApp.' +
+        '\nQuestions? Reply to this email or WhatsApp +91 88921 81354.\n\nLittle things, big love,\nEllie & Pip\nhttps://ellieandpip.co.in',
+        { name: 'Ellie & Pip', replyTo: 'support@ellieandpip.co.in' });
+    }
     return out({ ok: true });
   } finally { lock.releaseLock(); }
 }
