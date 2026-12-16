@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Checkout test · Ellie &amp; Pip</title>
+<style>body{font:17px Georgia,serif;background:#FDF6EC;color:#4E3328;max-width:520px;margin:40px auto;padding:0 20px}button{background:#2B1C16;color:#FDF6EC;border:0;padding:14px 20px;border-radius:12px;font-size:16px;cursor:pointer;margin:6px 0;width:100%}code{background:#fff;padding:2px 6px;border-radius:6px}</style>
+</head><body>
+<h1>Checkout test</h1>
+<p>Private test page (not linked anywhere). Uses Razorpay <b>test</b> keys, so no real money moves.</p>
+<button id="t1">Test online payment · Filter Coffee · Pink M (₹699)</button>
+<button id="t2">Test COD · Kids BEEEP tee (₹449 + ₹50)</button>
+<p style="font-size:14px">In the Razorpay popup choose <b>UPI</b> and enter <code>success@razorpay</code>, or use card <code>4100 2800 0000 1007</code>, any future expiry, any CVV, OTP <code>1234</code> if asked.</p>
+<script src="/js/checkout.js"></script>
+<script>
+document.getElementById('t1').onclick=function(){EPCheckout.open({id:'filter-coffee',name:'Filter Coffee Tee',opts:'Pink · Size M',price:699,img:'/img/tee-45-front.webp',meta:{colour:'Pink',size:'M'}});};
+document.getElementById('t2').onclick=function(){EPCheckout.open({id:'beep-boys',name:"BEEEP Let's Do It Boys Tee",opts:'Blue · Size 2-3Y',price:449,img:'/img/logo.webp',meta:{colour:'Blue',size:'2-3Y'}});};
+</script>
+</body></html>
