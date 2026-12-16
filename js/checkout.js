@@ -2,7 +2,7 @@
    EPCheckout.open({id, name, opts, price, img, meta})  */
 (function(){
   var API = 'https://ellie-pay.sofy-ajo.workers.dev';                       // Cloudflare Worker URL, e.g. https://pay.ellieandpip.co.in  ('' = preview mode)
-  var COD_FEE = 50, MAX_QTY = 5;
+  var COD_FEE = 70, MAX_QTY = 5;
   var STATES = ['Andaman and Nicobar Islands','Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chandigarh','Chhattisgarh','Dadra and Nagar Haveli and Daman and Diu','Delhi','Goa','Gujarat','Haryana','Himachal Pradesh','Jammu and Kashmir','Jharkhand','Karnataka','Kerala','Ladakh','Lakshadweep','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Puducherry','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal'];
   var css = `
   .co-ov{position:fixed;inset:0;z-index:9999;background:rgba(43,28,22,.55);display:flex;align-items:flex-end;justify-content:center}
@@ -86,7 +86,7 @@
         '<h3>Coupon</h3><div class="co-cp"><input id="coCode" placeholder="e.g. KERALA10" autocapitalize="characters"><button type="button" id="coApply">Apply</button></div><div class="co-cpmsg" id="coCpMsg"></div>'+
         '<h3>Payment</h3><div class="co-pay">'+
           '<label><input type="radio" name="pm" value="online" checked><span><b>Pay online</b> · UPI, cards, netbanking<small>Free shipping · secured by Razorpay</small></span></label>'+
-          '<label><input type="radio" name="pm" value="cod"><span><b>Cash on Delivery</b><small>₹50 extra · pay when it arrives</small></span></label>'+
+          '<label><input type="radio" name="pm" value="cod"><span><b>Cash on Delivery</b><small>₹70 extra · pay when it arrives</small></span></label>'+
         '</div>'+
         '<div class="co-sum" id="coSum"></div>'+
       '</form>'+
