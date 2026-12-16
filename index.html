@@ -530,6 +530,7 @@ body{overflow-x:clip}
 </style>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e9398c3df4da457e8820f1b7957a245a"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/js/track.js" defer></script>
+<script src="/js/checkout.js" defer></script>
 </head>
 <body id="top">
 
@@ -721,8 +722,8 @@ body{overflow-x:clip}
         <img id="pFitImg" alt="Girls fit compared with boys fit" hidden style="width:100%;border-radius:16px;border:1.5px solid var(--blush)">
         <p class="note" id="pNeed" role="alert" hidden style="color:#B4463A;font-weight:700;opacity:1"></p>
         <div class="cta pm-cta" style="margin-top:4px">
-          <a class="btn btn-primary" id="pWa" href="#"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Order on WhatsApp</a>
-          <a class="btn btn-ghost" id="pDm" href="https://ig.me/m/ellie_n_pip">DM on Instagram</a>
+          <a class="btn btn-primary" id="pDm" href="#">Place order</a>
+          <a class="btn btn-ghost" id="pWa" href="#"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Order on WhatsApp</a>
         </div>
         
       </div>
@@ -1470,8 +1471,9 @@ var REVIEWS = [
     $('pSizeName').textContent=size||'pick one';
     var ready=colourPicked&&!!size;
     if(ready){
+      curItem={id:cur.id,name:cur.name,opts:cur.book?'Book · 1 copy':colour.name+' · Size '+size,price:cur.price,img:$('pImg').src,meta:{colour:colour.name,size:size}};
       $('pWa').href='https://wa.me/918892181354?text='+encodeURIComponent(cur.book?"Hi Ellie & Pip! I'd like to order the book \""+cur.name+"\". Copies: 1. \n\nDeliver to:\nName: \nFull address: \nPincode: \nPhone: ":"Hi Ellie & Pip! I'd like to order the "+cur.name+" in "+colour.name+", size "+size+". \n\nDeliver to:\nName: \nFull address: \nPincode: \nPhone: ");
-      $('pDm').href='https://ig.me/m/ellie_n_pip';
+      $('pDm').href='#';
     } else {
       $('pWa').removeAttribute('href'); $('pDm').removeAttribute('href');
     }
@@ -1587,7 +1589,8 @@ var REVIEWS = [
     if(ready){$('pNeed').hidden=true;
       var parts=st.members.map(function(m){return memberLabel(m)+' ('+(isKid(m)?curFit(m).label.toLowerCase()+' fit':cur.members[m].label)+') size '+msz[m]+(mix?' in '+colObj(mcol[m]).name:'');});
       $('pWa').href='https://wa.me/918892181354?text='+encodeURIComponent("Hi Ellie & Pip! I'd like to order the "+cur.name+": "+st.label+" ("+rupee(st.price)+")"+(mix?'':' in '+colour.name)+". "+parts.join(', ')+". \n\nDeliver to:\nName: \nFull address: \nPincode: \nPhone: ");
-      $('pDm').href='https://ig.me/m/ellie_n_pip';
+      curItem={id:cur.id,name:cur.name,opts:st.label+(mix?'':' · '+colour.name)+' · '+parts.join(', '),price:st.price,img:$('pImg').src,meta:{set:st.k}};
+      $('pDm').href='#';
     } else { $('pWa').removeAttribute('href'); $('pDm').removeAttribute('href'); }
     ['pWa','pDm'].forEach(function(id){var a=$(id);a.setAttribute('aria-disabled',ready?'false':'true');a.setAttribute('role','button');a.tabIndex=0;a.classList.toggle('not-ready',!ready);});
     Array.prototype.forEach.call($('pSwatches').children,function(b){var on=colourPicked&&b.dataset.c===colour.c;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
@@ -1663,6 +1666,8 @@ var REVIEWS = [
     if(miss.length){e.preventDefault(); e.stopPropagation(); $('pNeed').textContent='Please pick a '+(miss.length>1?miss.slice(0,-1).join(', ')+' and '+miss[miss.length-1]:miss[0])+' first.'; $('pNeed').hidden=false; return true;}
     return false;
   }
+  var curItem=null;
+  $('pDm').addEventListener('click',function(e){e.preventDefault(); if($('pDm').getAttribute('aria-disabled')==='true')return; if(curItem&&window.EPCheckout) EPCheckout.open(curItem);});
   ['pWa','pDm'].forEach(function(id){
     $(id).addEventListener('click',needChoices,true);
     $(id).addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){if(!needChoices(e)&&e.key===' '){e.preventDefault();$(id).click();}}});

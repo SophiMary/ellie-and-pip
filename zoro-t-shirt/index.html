@@ -43,8 +43,8 @@ footer{text-align:center;font-size:13px;padding:24px;border-top:1px solid #F3D9D
 <p class="price">₹699<small>Free shipping · COD +₹70</small></p>
 <p class="desc">For everyone who&#x27;s ever taken a wrong turn and called it the scenic route. A grinning skull with three swords on the pocket, and the laughing swordsman across the back saying &quot;Nothing happened.&quot;<br>Three swords. No map. Nothing happened.</p>
 <p class="row"><b>Colour</b> <span id="cn">pick one</span></p><div class="sw"><button type="button" aria-label="White #FFFFFF" data-c="1" data-n="White" data-h="#FFFFFF" style="background:#FFFFFF"></button><button type="button" aria-label="Grey #C3C3C3" data-c="4" data-n="Grey" data-h="#C3C3C3" style="background:#C3C3C3"></button><button type="button" aria-label="Black #151515" data-c="2" data-n="Black" data-h="#151515" style="background:#151515"></button><button type="button" aria-label="Navy #2D314A" data-c="3" data-n="Navy" data-h="#2D314A" style="background:#2D314A"></button></div><p class="row"><b>Size</b> <span id="sn">pick one</span></p><div class="sz"><button type="button" data-s="XS">XS</button><button type="button" data-s="S">S</button><button type="button" data-s="M">M</button><button type="button" data-s="L">L</button><button type="button" data-s="XL">XL</button><button type="button" data-s="XXL">XXL</button></div><details class="chart"><summary>Size chart</summary><p class="cs">Oversized standard tee · inches</p><table><tr><th>Size</th><th>Chest</th><th>Length</th></tr><tr><td>XS</td><td>40</td><td>27</td></tr><tr><td>S</td><td>42</td><td>28</td></tr><tr><td>M</td><td>44</td><td>29</td></tr><tr><td>L</td><td>46</td><td>30</td></tr><tr><td>XL</td><td>48</td><td>31</td></tr><tr><td>XXL</td><td>50</td><td>32</td></tr></table><p class="cs">Measured on the tee, not your body. For a less roomy look, pick one size down.</p></details>
-<div class="btns"><a class="btn wa off" id="wa" href="https://wa.me/918892181354?text=Hi%20Ellie%20%26%20Pip%21%20I%27d%20like%20to%20order%20the%20Roronoa%20Zoro%20Oversized%20T-Shirt.%20Colour%3A%20%2C%20Size%3A%20.%20My%20location%3A%20" target="_blank" rel="noopener" aria-disabled="true">Order on WhatsApp</a>
-<a class="btn all off" id="dm" href="https://ig.me/m/ellie_n_pip" target="_blank" rel="noopener">DM on Instagram</a>
+<div class="btns"><a class="btn wa off" id="dm" href="#" role="button">Place order</a>
+<a class="btn all off" id="wa" href="https://wa.me/918892181354?text=Hi%20Ellie%20%26%20Pip%21%20I%27d%20like%20to%20order%20the%20Roronoa%20Zoro%20Oversized%20T-Shirt.%20Colour%3A%20%2C%20Size%3A%20.%20My%20location%3A%20" target="_blank" rel="noopener" aria-disabled="true">Order on WhatsApp</a>
 <p class="hint" id="hint">Pick a colour and size to order</p></div>
 <p class="perk">Printed fresh for your order and shipped across India</p>
 <dl class="specs"><div><dt>Fabric</dt><dd>100% cotton, 180 GSM. Structured drape without the bulk.</dd></div><div><dt>Fit</dt><dd>Unisex oversized, with extra length and a dropped sleeve.</dd></div><div><dt>Print</dt><dd>Pocket and back print in durable DTF, made fresh for your order.</dd></div><div><dt>Care</dt><dd>Wash inside out in cold water. Do not iron directly on the print. Do not tumble dry.</dd></div></dl>
@@ -64,5 +64,15 @@ C=b.dataset.n;CC=b.dataset.c;img();cn.textContent=C+' · '+b.dataset.h;upd();}})
 document.querySelectorAll('.sz button').forEach(function(b){b.onclick=function(){
 document.querySelectorAll('.sz button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
 S=b.dataset.s;sn.textContent=S;upd();}});
+</script>
+<script src="/js/checkout.js" defer></script>
+<script>
+document.getElementById('dm').addEventListener('click',function(e){e.preventDefault();
+ if(this.classList.contains('off')||!window.EPCheckout)return;
+ var ld=JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent);
+ var on=document.querySelector('.sw button.on'),sz=document.querySelector('.sz button.on');
+ var col=on?on.dataset.n:'',size=sz?sz.dataset.s:'',book=!document.querySelector('.sz');
+ EPCheckout.open({id:ld.sku,name:ld.name,opts:book?'Book · 1 copy':col+' · Size '+size,price:+ld.offers.price,img:(document.getElementById('mi')||{}).src,meta:{colour:col,size:size}});
+});
 </script>
 </body></html>

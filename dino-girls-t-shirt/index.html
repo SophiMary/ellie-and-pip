@@ -43,8 +43,8 @@ footer{text-align:center;font-size:13px;padding:24px;border-top:1px solid #F3D9D
 <p class="price">₹449<small>Free shipping · COD +₹70</small></p>
 <p class="desc">A cheeky green dino peeks over big bold “I DO WHAT I WANT!” letters. For the little ones who run the house.</p>
 <p class="row"><b>Colour</b> <span id="cn">pick one</span></p><div class="sw"><button type="button" aria-label="White #FFFFFF" data-c="1" data-n="White" data-h="#FFFFFF" style="background:#FFFFFF"></button><button type="button" aria-label="Pink #CC2867" data-c="28" data-n="Pink" data-h="#CC2867" style="background:#CC2867"></button><button type="button" aria-label="Grey #C3C3C3" data-c="4" data-n="Grey" data-h="#C3C3C3" style="background:#C3C3C3"></button><button type="button" aria-label="Royal blue #1F286A" data-c="9" data-n="Royal blue" data-h="#1F286A" style="background:#1F286A"></button><button type="button" aria-label="Navy #2D314A" data-c="3" data-n="Navy" data-h="#2D314A" style="background:#2D314A"></button><button type="button" aria-label="Black #151515" data-c="2" data-n="Black" data-h="#151515" style="background:#151515"></button></div><p class="row"><b>Size</b> <span id="sn">pick one</span></p><div class="sz"><button type="button" data-s="0-12M">0-12M</button><button type="button" data-s="12-23M">12-23M</button><button type="button" data-s="24-35M">24-35M</button><button type="button" data-s="36-47M">36-47M</button><button type="button" data-s="5Y">5Y</button><button type="button" data-s="7Y">7Y</button><button type="button" data-s="9Y">9Y</button><button type="button" data-s="11Y">11Y</button><button type="button" data-s="13Y">13Y</button></div><details class="chart"><summary>Size chart</summary><p class="cs">Girls crew neck tee · inches</p><table><tr><th>Size</th><th>Chest</th><th>Length</th></tr><tr><td>0-12M</td><td>18</td><td>11.5</td></tr><tr><td>12-23M</td><td>20</td><td>13</td></tr><tr><td>24-35M</td><td>22</td><td>14.5</td></tr><tr><td>36-47M</td><td>24</td><td>16</td></tr><tr><td>5Y</td><td>26</td><td>17.5</td></tr><tr><td>7Y</td><td>28</td><td>19</td></tr><tr><td>9Y</td><td>30</td><td>20.5</td></tr><tr><td>11Y</td><td>32</td><td>22</td></tr><tr><td>13Y</td><td>34</td><td>23.5</td></tr></table><p class="cs">Measured flat on the tee, in inches. Between sizes? Pick the bigger one so they can grow into it.</p></details>
-<div class="btns"><a class="btn wa off" id="wa" href="https://wa.me/918892181354?text=Hi%20Ellie%20%26%20Pip%21%20I%27d%20like%20to%20order%20the%20I%20Do%20What%20I%20Want%20Girls%20Tee.%20Colour%3A%20%2C%20Size%3A%20.%20My%20location%3A%20" target="_blank" rel="noopener" aria-disabled="true">Order on WhatsApp</a>
-<a class="btn all off" id="dm" href="https://ig.me/m/ellie_n_pip" target="_blank" rel="noopener">DM on Instagram</a>
+<div class="btns"><a class="btn wa off" id="dm" href="#" role="button">Place order</a>
+<a class="btn all off" id="wa" href="https://wa.me/918892181354?text=Hi%20Ellie%20%26%20Pip%21%20I%27d%20like%20to%20order%20the%20I%20Do%20What%20I%20Want%20Girls%20Tee.%20Colour%3A%20%2C%20Size%3A%20.%20My%20location%3A%20" target="_blank" rel="noopener" aria-disabled="true">Order on WhatsApp</a>
 <p class="hint" id="hint">Pick a colour and size to order</p></div>
 <p class="perk">Printed fresh for your order and shipped across India</p>
 <dl class="specs"><div><dt>Fit</dt><dd>Girls cut: slightly fitted, a little shorter, with short sleeves and a softer, wider neckline.</dd></div><div><dt>Print</dt><dd>Front print, made fresh for your order.</dd></div><div><dt>Care</dt><dd>Wash inside out in cold water, tumble dry low, iron inside out.</dd></div></dl>
@@ -64,5 +64,15 @@ C=b.dataset.n;CC=b.dataset.c;img();cn.textContent=C+' · '+b.dataset.h;upd();}})
 document.querySelectorAll('.sz button').forEach(function(b){b.onclick=function(){
 document.querySelectorAll('.sz button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
 S=b.dataset.s;sn.textContent=S;upd();}});
+</script>
+<script src="/js/checkout.js" defer></script>
+<script>
+document.getElementById('dm').addEventListener('click',function(e){e.preventDefault();
+ if(this.classList.contains('off')||!window.EPCheckout)return;
+ var ld=JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent);
+ var on=document.querySelector('.sw button.on'),sz=document.querySelector('.sz button.on');
+ var col=on?on.dataset.n:'',size=sz?sz.dataset.s:'',book=!document.querySelector('.sz');
+ EPCheckout.open({id:ld.sku,name:ld.name,opts:book?'Book · 1 copy':col+' · Size '+size,price:+ld.offers.price,img:(document.getElementById('mi')||{}).src,meta:{colour:col,size:size}});
+});
 </script>
 </body></html>

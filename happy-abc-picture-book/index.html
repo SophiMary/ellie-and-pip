@@ -43,8 +43,8 @@ footer{text-align:center;font-size:13px;padding:24px;border-top:1px solid #F3D9D
 <p class="price">₹300<small>Free shipping · COD +₹70</small></p>
 <p class="desc">Sing, clap and learn the alphabet with Ellie the elephant and Pip the bird! From a shiny red Apple to a stripy Zebra, every page pairs a big capital and small letter with a fun rhyme little ones love to say out loud. Scan the QR code inside to sing along with the animated Happy ABC song. Written by Sophia Mary for her daughter Skye.</p>
 
-<div class="btns"><a class="btn wa" id="wa" href="https://wa.me/918892181354?text=Hi%20Ellie%20%26%20Pip%21%20I%27d%20like%20to%20order%20the%20Let%27s%20Sing%20Our%20Happy%20ABC%20with%20Ellie%20%26%20Pip.%20Copies%3A%201.%20My%20location%3A%20" target="_blank" rel="noopener">Order on WhatsApp</a>
-<a class="btn all" id="dm" href="https://ig.me/m/ellie_n_pip" target="_blank" rel="noopener">DM on Instagram</a>
+<div class="btns"><a class="btn wa" id="dm" href="#" role="button">Place order</a>
+<a class="btn all" id="wa" href="https://wa.me/918892181354?text=Hi%20Ellie%20%26%20Pip%21%20I%27d%20like%20to%20order%20the%20Let%27s%20Sing%20Our%20Happy%20ABC%20with%20Ellie%20%26%20Pip.%20Copies%3A%201.%20My%20location%3A%20" target="_blank" rel="noopener">Order on WhatsApp</a>
 </div>
 <p class="perk">Printed fresh for your order and shipped across India</p>
 <dl class="specs"><div><dt>Book</dt><dd>32 full-colour pages, 8 × 8 inches, soft cover, centre-stitched.</dd></div><div><dt>Ages</dt><dd>1 to 5 years. Big letters, simple rhymes, friendly animals.</dd></div><div><dt>Sing along</dt><dd>QR code inside opens the animated Happy ABC song video.</dd></div><div><dt>ISBN</dt><dd>978-93-346-3308-5</dd></div></dl>
@@ -64,5 +64,15 @@ C=b.dataset.n;CC=b.dataset.c;img();cn.textContent=C+' · '+b.dataset.h;upd();}})
 document.querySelectorAll('.sz button').forEach(function(b){b.onclick=function(){
 document.querySelectorAll('.sz button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
 S=b.dataset.s;sn.textContent=S;upd();}});
+</script>
+<script src="/js/checkout.js" defer></script>
+<script>
+document.getElementById('dm').addEventListener('click',function(e){e.preventDefault();
+ if(this.classList.contains('off')||!window.EPCheckout)return;
+ var ld=JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent);
+ var on=document.querySelector('.sw button.on'),sz=document.querySelector('.sz button.on');
+ var col=on?on.dataset.n:'',size=sz?sz.dataset.s:'',book=!document.querySelector('.sz');
+ EPCheckout.open({id:ld.sku,name:ld.name,opts:book?'Book · 1 copy':col+' · Size '+size,price:+ld.offers.price,img:(document.getElementById('mi')||{}).src,meta:{colour:col,size:size}});
+});
 </script>
 </body></html>
