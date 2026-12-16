@@ -163,9 +163,9 @@
     var box=ov.querySelector('.co'); busy=false;
     var wa='https://wa.me/918892181354?text='+encodeURIComponent('Hi Ellie & Pip! About my order '+o.ref+' ('+item.name+', '+item.opts+').');
     box.innerHTML=(API?'':'<div class="co-test">Preview · no real payment was taken</div>')+
-      '<div class="co-done"><div class="big">🐘💛</div><h2>'+(o.method==='cod'?'Order placed!':'Thank you!')+'</h2>'+
+      '<div class="co-done"><img src="/img/logo.webp" alt="Ellie &amp; Pip" style="width:110px;height:110px;border-radius:50%;margin:0 auto 6px;display:block"><h2>Thank you for your order!</h2>'+
       '<p>Order <b>'+esc(o.ref)+'</b> · '+rupee(o.total)+(o.method==='cod'?' to pay on delivery':' paid')+'</p>'+
-      '<p>We’ll print your tee and send the tracking link on WhatsApp'+(o.method==='cod'?'. We may call to confirm your COD order.':'.')+'</p>'+
+      '<p>We\u2019ll share the tracking details soon.</p>'+
       '<p style="margin-top:18px"><a class="co-go" style="display:block;text-decoration:none" href="'+wa+'" target="_blank" rel="noopener">Questions? WhatsApp us</a></p>'+
       '<p><button type="button" class="co-x" style="width:auto;border-radius:10px;padding:8px 16px;font:600 14px Lora,serif" id="coClose">Keep shopping</button></p></div>';
     box.querySelector('#coClose').onclick=close;
