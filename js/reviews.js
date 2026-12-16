@@ -31,9 +31,10 @@ window.EPReviews = (function(){
     st.textContent='.eprv-link{display:flex;align-items:center;gap:8px;width:100%;background:#fff;border:1.5px solid #F3D9D5;border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;color:inherit;cursor:pointer;text-align:left}'+
     '.eprv-link .st{font-size:16px}.eprv-link b{font-weight:700}.eprv-link .go{margin-left:auto;color:#C9787B;font-weight:700}'+
     '.eprv-ov{position:fixed;inset:0;z-index:9999;background:rgba(30,20,18,.55);display:flex;align-items:flex-end;justify-content:center}'+
-    '.eprv-box{background:#FDF6EE;width:min(520px,100%);max-height:86vh;overflow:auto;border-radius:20px 20px 0 0;padding:0 16px 24px;box-shadow:0 -8px 30px rgba(0,0,0,.2)}'+
+    '.eprv-box{background:#FDF6EE;width:min(520px,100%);max-height:86vh;max-height:86dvh;display:flex;flex-direction:column;overflow:hidden;border-radius:20px 20px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.2)}'+
+    '.eprv-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:4px 16px calc(24px + env(safe-area-inset-bottom))}'+
     '@media(min-width:700px){.eprv-ov{align-items:center}.eprv-box{border-radius:20px}}'+
-    '.eprv-hd{position:sticky;top:0;z-index:3;background:#FDF6EE;display:flex;align-items:center;justify-content:space-between;padding:14px 0 10px;margin-bottom:4px}.eprv-hd h3{margin:0;font-size:18px}'+
+    '.eprv-hd{flex:0 0 auto;background:#FDF6EE;display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;border-bottom:1px solid #F3D9D5}.eprv-hd h3{margin:0;font-size:18px}'+
     '.eprv-x{border:0;background:#fff;color:#4A2E22;box-shadow:0 1px 4px rgba(0,0,0,.12);border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer}'+
     '.eprv-c{background:#fff;border:1.5px solid #F3D9D5;border-radius:14px;padding:12px;margin-bottom:12px}'+
     '.eprv-sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin-bottom:8px;scrollbar-width:none}.eprv-sl::-webkit-scrollbar{display:none}'+
@@ -46,17 +47,18 @@ window.EPReviews = (function(){
   function open(id){
     var rs=list(id); if(!rs.length) return; css();
     var ov=document.createElement('div'); ov.className='eprv-ov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-label','Customer reviews');
-    ov.innerHTML='<div class="eprv-box"><div class="eprv-hd"><h3>What customers say</h3><button type="button" class="eprv-x" aria-label="Close">×</button></div>'+
+    ov.innerHTML='<div class="eprv-box"><div class="eprv-hd"><h3>What customers say</h3><button type="button" class="eprv-x" aria-label="Close">×</button></div><div class="eprv-body">'+
       rs.map(function(r){var im=[[r.photo,r.photoAlt||('Review from '+r.name)]].concat(r.chat?[[r.chat,r.chatAlt||(r.name+'\u2019s chat with us')]]:[]).filter(function(x){return x[0];});
         return '<div class="eprv-c">'+(im.length?'<div class="eprv-sl">'+im.map(function(x){return '<img src="/'+x[0]+'" alt="'+esc(x[1])+'" loading="lazy">';}).join('')+'</div>'+
           (im.length>1?'<div class="eprv-dots">'+im.map(function(_,i){return '<i'+(i?'':' class="on"')+'></i>';}).join('')+'<span>Swipe for more</span></div>':''):'')+
-        '<p>“'+esc(r.text)+'”</p><b>'+esc(r.name)+'</b><small>'+esc(r.product)+'</small></div>';}).join('')+'</div>';
-    function close(){ov.remove();document.removeEventListener('keydown',k);}
+        '<p>“'+esc(r.text)+'”</p><b>'+esc(r.name)+'</b><small>'+esc(r.product)+'</small></div>';}).join('')+'</div></div>';
+    var de=document.documentElement, bo=de.style.overflow, bb=document.body.style.overflow;
+    function close(){ov.remove();document.removeEventListener('keydown',k);de.style.overflow=bo;document.body.style.overflow=bb;}
     function k(e){if(e.key==='Escape')close();}
     ov.addEventListener('click',function(e){if(e.target===ov||e.target.closest('.eprv-x'))close();});
     ov.querySelectorAll('.eprv-sl').forEach(function(sl){var d=sl.nextElementSibling; if(!d||!d.classList.contains('eprv-dots')) return;
       sl.addEventListener('scroll',function(){var i=Math.round(sl.scrollLeft/sl.clientWidth); d.querySelectorAll('i').forEach(function(e,j){e.className=j===i?'on':'';});});});
-    document.addEventListener('keydown',k); document.body.appendChild(ov);
+    document.addEventListener('keydown',k); de.style.overflow='hidden'; document.body.style.overflow='hidden'; document.body.appendChild(ov);
   }
   function link(id){
     var n=list(id).length; if(!n) return null; css();
