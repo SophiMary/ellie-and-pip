@@ -31,10 +31,10 @@ window.EPReviews = (function(){
     st.textContent='.eprv-link{display:flex;align-items:center;gap:8px;width:100%;background:#fff;border:1.5px solid #F3D9D5;border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;color:inherit;cursor:pointer;text-align:left}'+
     '.eprv-link .st{font-size:16px}.eprv-link b{font-weight:700}.eprv-link .go{margin-left:auto;color:#C9787B;font-weight:700}'+
     '.eprv-ov{position:fixed;inset:0;z-index:9999;background:rgba(30,20,18,.55);display:flex;align-items:flex-end;justify-content:center}'+
-    '.eprv-box{background:#FDF6EE;width:min(520px,100%);max-height:86vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px 24px;box-shadow:0 -8px 30px rgba(0,0,0,.2)}'+
+    '.eprv-box{background:#FDF6EE;width:min(520px,100%);max-height:86vh;overflow:auto;border-radius:20px 20px 0 0;padding:0 16px 24px;box-shadow:0 -8px 30px rgba(0,0,0,.2)}'+
     '@media(min-width:700px){.eprv-ov{align-items:center}.eprv-box{border-radius:20px}}'+
-    '.eprv-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.eprv-hd h3{margin:0;font-size:18px}'+
-    '.eprv-x{border:0;background:#fff;border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer}'+
+    '.eprv-hd{position:sticky;top:0;z-index:3;background:#FDF6EE;display:flex;align-items:center;justify-content:space-between;padding:14px 0 10px;margin-bottom:4px}.eprv-hd h3{margin:0;font-size:18px}'+
+    '.eprv-x{border:0;background:#fff;color:#4A2E22;box-shadow:0 1px 4px rgba(0,0,0,.12);border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer}'+
     '.eprv-c{background:#fff;border:1.5px solid #F3D9D5;border-radius:14px;padding:12px;margin-bottom:12px}'+
     '.eprv-sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin-bottom:8px;scrollbar-width:none}.eprv-sl::-webkit-scrollbar{display:none}'+
     '.eprv-sl img{flex:0 0 100%;scroll-snap-align:center;width:100%;height:420px;max-height:60vh;object-fit:contain;background:#0d1015;border-radius:10px;display:block}'+
