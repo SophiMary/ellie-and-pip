@@ -49,6 +49,7 @@ footer{text-align:center;font-size:13px;padding:24px;border-top:1px solid #F3D9D
 <p class="hint" id="hint">Pick a colour and size to order</p></div>
 <p class="perk">Printed fresh for your order and shipped across India</p>
 <dl class="specs"><div><dt>Fit</dt><dd>Girls cut: slightly fitted, a little shorter, with short sleeves and a softer, wider neckline.</dd></div><div><dt>Print</dt><dd>Front print, made fresh for your order.</dd></div><div><dt>Care</dt><dd>Wash inside out in cold water, tumble dry low, iron inside out.</dd></div></dl>
+<section class="rv" id="rvBox" hidden></section>
 </div></main>
 <footer>Ellie &amp; Pip · Little things, big love · <a href="mailto:support@ellieandpip.co.in">support@ellieandpip.co.in</a><br><span style="opacity:.8">Owned by Sophia Mary, Bengaluru · <a href="/contact/">Contact</a> · <a href="/shipping-policy/">Shipping</a> · <a href="/refund-policy/">Refunds</a> · <a href="/terms/">Terms</a> · <a href="/privacy-policy/">Privacy</a></span></footer>
 <script>
@@ -75,5 +76,10 @@ document.getElementById('dm').addEventListener('click',function(e){e.preventDefa
  var col=on?on.dataset.n:'',size=sz?sz.dataset.s:'',book=!document.querySelector('.sz');
  EPCheckout.open({id:ld.sku,name:ld.name,opts:book?'Book · 1 copy':col+' · Size '+size,price:+ld.offers.price,img:(document.getElementById('mi')||{}).src,meta:{colour:col,size:size}});
 });
+</script>
+<script src="/js/reviews.js"></script>
+<script>
+(function(){var ld=JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent);
+var box=document.getElementById('rvBox'), l=box&&window.EPReviews&&EPReviews.link(ld.sku); if(!l) return; box.appendChild(l); box.hidden=false;})();
 </script>
 </body></html>

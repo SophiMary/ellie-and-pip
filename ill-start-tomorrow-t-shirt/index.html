@@ -48,7 +48,8 @@ footer{text-align:center;font-size:13px;padding:24px;border-top:1px solid #F3D9D
 <a class="btn all off" id="wa" href="https://wa.me/918892181354?text=Hi%20Ellie%20%26%20Pip%21%20I%27d%20like%20to%20order%20the%20I%27ll%20Start%20Tomorrow%20Oversized%20T-Shirt.%20Colour%3A%20%2C%20Size%3A%20.%20My%20location%3A%20" target="_blank" rel="noopener" aria-disabled="true">Order on WhatsApp</a>
 <p class="hint" id="hint">Pick a colour and size to order</p></div>
 <p class="perk">Printed fresh for your order and shipped across India</p>
-<dl class="specs"><div><dt>Fabric</dt><dd>100% cotton, 180 GSM. Structured drape without the bulk.</dd></div><div><dt>Fit</dt><dd>Unisex oversized, with extra length and a dropped sleeve.</dd></div><div><dt>Print</dt><dd>Front chest print in durable DTF, made fresh for your order.</dd></div><div><dt>Care</dt><dd>Wash inside out in cold water. Do not iron directly on the print. Do not tumble dry.</dd></div></dl><section class="rv"><h2>What customers say</h2><blockquote><p>“Opened the product and really loved the colour, the softness of the material and the quality of the printing. It&#x27;s definitely a really good one. Thanks for the print that suits my character 😝”</p><cite>Aswini · I&#x27;ll Start Tomorrow Tee · Pink</cite></blockquote></section>
+<dl class="specs"><div><dt>Fabric</dt><dd>100% cotton, 180 GSM. Structured drape without the bulk.</dd></div><div><dt>Fit</dt><dd>Unisex oversized, with extra length and a dropped sleeve.</dd></div><div><dt>Print</dt><dd>Front chest print in durable DTF, made fresh for your order.</dd></div><div><dt>Care</dt><dd>Wash inside out in cold water. Do not iron directly on the print. Do not tumble dry.</dd></div></dl>
+<section class="rv" id="rvBox" hidden></section>
 </div></main>
 <footer>Ellie &amp; Pip · Little things, big love · <a href="mailto:support@ellieandpip.co.in">support@ellieandpip.co.in</a><br><span style="opacity:.8">Owned by Sophia Mary, Bengaluru · <a href="/contact/">Contact</a> · <a href="/shipping-policy/">Shipping</a> · <a href="/refund-policy/">Refunds</a> · <a href="/terms/">Terms</a> · <a href="/privacy-policy/">Privacy</a></span></footer>
 <script>
@@ -75,5 +76,10 @@ document.getElementById('dm').addEventListener('click',function(e){e.preventDefa
  var col=on?on.dataset.n:'',size=sz?sz.dataset.s:'',book=!document.querySelector('.sz');
  EPCheckout.open({id:ld.sku,name:ld.name,opts:book?'Book · 1 copy':col+' · Size '+size,price:+ld.offers.price,img:(document.getElementById('mi')||{}).src,meta:{colour:col,size:size}});
 });
+</script>
+<script src="/js/reviews.js"></script>
+<script>
+(function(){var ld=JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent);
+var box=document.getElementById('rvBox'), l=box&&window.EPReviews&&EPReviews.link(ld.sku); if(!l) return; box.appendChild(l); box.hidden=false;})();
 </script>
 </body></html>

@@ -176,6 +176,17 @@ section{padding:56px 0;scroll-margin-top:90px}
 @media (max-width:760px){.pm{grid-template-columns:1fr}.pm-info{padding:26px 22px}.pm .gallery{padding-top:60px}}
 .sz{border:1.5px solid var(--blush);background:#fff;border-radius:10px;padding:7px 13px;font:600 15px var(--body);color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
 .sz:hover{border-color:var(--rose)}
+.pm-rv{display:grid;gap:10px;margin:6px 0 4px}.pm-rv .opt-label{margin-bottom:0}
+.pm-rv .rv-strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.pm-rv .rv-card{flex:0 0 250px;scroll-snap-align:start;display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--blush);border-radius:12px;padding:8px}
+.pm-rv .rv-card.no-pic{grid-template-columns:1fr}
+.pm-rv .rv-pic{border:0;padding:0;background:#0d1015;border-radius:8px;overflow:hidden;cursor:pointer;width:52px;height:65px}
+.pm-rv .rv-pic img{width:100%;height:100%;object-fit:cover}
+.pm-rv .rv-txt p{margin:0 0 3px;font-style:italic;line-height:1.35;font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pm-rv .rv-txt b{font-size:12.5px}.pm-rv .rv-txt small{display:none}
+.pm-rv .rv-fig{margin:0;display:grid;gap:4px;width:110px}.pm-rv figcaption{font-size:12.5px;line-height:1.3}.pm-rv .rv-row button{width:110px;background:#0d1015}.pm-rv .rv-row img{object-fit:contain}.pm-rv blockquote{margin:0;background:#fff;border:1.5px solid var(--blush);border-radius:14px;padding:12px 14px;font-style:italic;line-height:1.5}
+.pm-rv cite{display:block;font-style:normal;font-size:13px;opacity:.8;margin-top:6px}.pm-rv cite b{font-weight:700}
+.pm-rv .rv-proof{background:none;border:0;padding:0;margin-left:6px;color:var(--rose);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
 .photos{display:grid;gap:8px}
 .photos-row{display:flex;gap:10px;flex-wrap:wrap}
 .photos-row button{border:1.5px solid var(--blush);background:#fff;border-radius:12px;padding:0;overflow:hidden;cursor:pointer;width:76px;aspect-ratio:4/5}
@@ -719,6 +730,7 @@ body{overflow-x:clip}
         <div id="pMemberSizes" style="display:grid;gap:18px" hidden></div>
         <div class="price"><strong id="pPrice"></strong><span class="hand" id="pFit" style="font-size:26px"></span></div>
         <div class="specs" id="pSpecs"></div>
+        <div class="pm-rv" id="pReviews" hidden></div>
         <div class="photos" id="pPhotos" hidden><span class="opt-label" id="pPhotosLabel">Real photos</span><div class="photos-row" id="pPhotoRow" role="group" aria-label="Real photos"></div></div>
         <img id="pFitImg" alt="Girls fit compared with boys fit" hidden style="width:100%;border-radius:16px;border:1.5px solid var(--blush)">
         <p class="note" id="pNeed" role="alert" hidden style="color:#B4463A;font-weight:700;opacity:1"></p>
@@ -742,6 +754,7 @@ body{overflow-x:clip}
   </div>
 </div>
 
+<script src="/js/reviews.js"></script>
 <script>
 /* ===== PRODUCTS: add a new product by adding one entry here ===== */
 var SIZE_CHARTS = {
@@ -1263,28 +1276,7 @@ var PRODUCTS = [
 /* ================================================================ */
 
 /* ===== REVIEWS: real customer reviews only, shared with their permission ===== */
-var REVIEWS = [
-  { name: "Sudeep", product: "Filter Coffee Tee · White", photo: "img/review-sudeep-story.webp", chat: "img/review-sudeep-chat.webp",
-    photoAlt: "Sudeep\u2019s Instagram story: wearing the white Filter Coffee tee with his cat, tagging @ellie_n_pip",
-    text: "Got the t-shirt, fits well \uD83D\uDE04 Going to go have filter coffee. Thank you for the cool print!",
-    later: "Also whatever material u used it's really nice on the skin" },
-  { name: "Aswini", product: "I'll Start Tomorrow Tee · Pink",
-    photo: "img/review-aswini-chat.webp", photoLabel: "Her Instagram messages to us",
-    photoAlt: "Aswini\u2019s Instagram messages: she loved the colour, the softness of the material and the print quality",
-    text: "Opened the product and really loved the colour, the softness of the material and the quality of the printing. It's definitely a really good one. Thanks for the print that suits my character \uD83D\uDE1D" },
-  { name: "Priyanka", product: "Filter Coffee Tee · Pink",
-    photo: "img/review-3-chat.webp", photoLabel: "Our WhatsApp chat", photoAlt: "WhatsApp chat: \u201cIt looks good. I will share picture when i style it\u201d, then \u201cFit is good, thanks for suggesting xs\u201d",
-    text: "It looks good \u2014 I will share picture when i style it",
-    laterLabel: "On the fit", later: "Fit is good, thanks for suggesting XS \uD83D\uDE1D" },
-  { name: "Hari Priya", product: "Coffee, Dosa & Drama Tee \u00B7 Beige",
-    photo: "img/review-haripriya.webp", photoLabel: "Her reel and Instagram message",
-    photoAlt: "Hari Priya wearing the beige Coffee, Dosa & Drama tee in her Instagram reel, with her message: \u201cHey! I really liked the T-shirt\u201d",
-    text: "Hey! I really liked the T-shirt" },
-  { name: "Baby Trisha", product: "Here Comes Trouble Girls Tee \u00B7 Navy",
-    photo: "img/review-trisha-chat.webp", photoLabel: "Her Instagram message",
-    photoAlt: "Her Instagram message: the fabric is really good, she loves the print, the quality looks lovely and her daughter liked it too",
-    text: "The fabric is really good, and I absolutely love the print! The quality looks lovely, and my daughter liked it too \u2764\uFE0F" }
-];
+var REVIEWS = window.REVIEWS || [];
 /* ================================================================ */
 
 (function(){
@@ -1616,6 +1608,9 @@ var REVIEWS = [
     p.sizes.forEach(function(z){var b=document.createElement('button');b.type='button';b.className='sz';b.dataset.s=z;b.textContent=z;b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){size=z;render();});sz.appendChild(b);});
     $('pSpecs').innerHTML=p.specs.map(function(r){return '<div class="spec"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>';}).join('');
     $('chartOpen').hidden=!p.chart||!!p.sets;
+
+    var rb=$('pReviews'), rl=window.EPReviews&&EPReviews.link(p.id);
+    rb.innerHTML=''; rb.hidden=!rl; if(rl) rb.appendChild(rl);
     var pr=$('pPhotoRow'); pr.innerHTML=''; $('pPhotos').hidden=!p.photos; $('pPhotosLabel').textContent=p.photosLabel||'Real photos'; pr.setAttribute('aria-label',p.photosLabel||'Real photos');
     (p.photos||[]).forEach(function(ph){
       var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label',ph[1]);
