@@ -126,7 +126,7 @@ async function createOrder(b, env, ctx) {
   const code = clean(b.coupon, 20).toUpperCase(), pct = COUPONS[code] || 0;
   const method = b.method === 'cod' ? 'cod' : 'online';
   const sub = unit * qty, disc = Math.round(sub * pct / 100), total = sub - disc + (method === 'cod' ? COD_FEE : 0);
-  const ref = 'EP-' + Date.now().toString(36).toUpperCase().slice(-6);
+  const ref = await nextRef(env);
   const order = { ref, product: NAMES[b.item.id] || b.item.id, options: clean(b.item.opts, 250), qty, unit, coupon: pct ? code : '',
                   discount: disc, total, method, ...c };
   if (method === 'cod') {
@@ -187,7 +187,21 @@ async function hmacOk(secret, msg, sig) {
 }
 
 async function toSheet(env, row) {
-  if (!env.SHEET_URL) return;
-  await fetch(env.SHEET_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ token: env.SHEET_TOKEN, ...row }), redirect: 'follow' });
+  if (!env.SHEET_URL) { console.log('SHEET_URL missing'); return; }
+  try {
+    const r = await fetch(env.SHEET_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: env.SHEET_TOKEN, ...row }), redirect: 'follow' });
+    console.log('sheet', row.ref, r.status, (await r.text()).slice(0, 300));
+  } catch (e) { console.log('sheet error', row.ref, e.message); }
+}
+
+// Order numbers come from the sheet script: EP-13, EP-14, ... Falls back to a time-based one if the sheet is unreachable.
+async function nextRef(env) {
+  try {
+    const r = await fetch(env.SHEET_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: env.SHEET_TOKEN, action: 'next' }), redirect: 'follow' });
+    const j = await r.json();
+    if (j.ok && j.n) return 'EP-' + j.n;
+  } catch (e) { console.log('nextRef error', e.message); }
+  return 'EP-' + Date.now().toString(36).toUpperCase().slice(-6);
 }

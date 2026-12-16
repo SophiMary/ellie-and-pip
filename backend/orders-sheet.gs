@@ -8,6 +8,12 @@ function doPost(e) {
   if (d.token !== TOKEN) return out({ ok: false });
   const lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
+    if (d.action === 'next') {   // hand out the next order number (first one is 13)
+      const props = PropertiesService.getScriptProperties();
+      const n = Number(props.getProperty('seq') || 12) + 1;
+      props.setProperty('seq', String(n));
+      return out({ ok: true, n: n });
+    }
     const sh = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
     if (sh.getLastRow() === 0) { sh.appendRow(COLS); sh.setFrozenRows(1); sh.getRange(1,1,1,COLS.length).setFontWeight('bold'); }
     // skip duplicates (payment confirmed by both the browser and the webhook)
@@ -27,7 +33,7 @@ function doPost(e) {
       MailApp.sendEmail(d.email, 'Your Ellie & Pip order ' + d.ref,
         'Hi ' + d.name + ',\n\nThank you for your order! 🐘💛\n\nOrder number: ' + d.ref + '\n' + d.product + ' (' + d.options + ') × ' + d.qty +
         '\nTotal: ₹' + d.total + (d.method === 'cod' ? ' (pay on delivery)' : ' (paid)') +
-        '\n\nShipping to:\n' + addr + '\n\nYour tee is printed fresh and dispatched in 3–5 working days. We\'ll send the tracking link on WhatsApp.' +
+        '\n\nShipping to:\n' + addr + '\n\nYour order is printed fresh and dispatched in 3–5 working days. We\'ll send the tracking link on WhatsApp.' +
         '\nQuestions? Reply to this email or WhatsApp +91 88921 81354.\n\nLittle things, big love,\nEllie & Pip\nhttps://ellieandpip.co.in',
         { name: 'Ellie & Pip', replyTo: 'support@ellieandpip.co.in' });
     }
