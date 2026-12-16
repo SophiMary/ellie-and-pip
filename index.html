@@ -538,6 +538,79 @@ body{overflow-x:clip}
 .rv-btn{width:46px;height:46px;border-radius:50%;border:2px solid var(--paper);background:transparent;color:var(--paper);font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center}
 .rv-btn:hover{background:var(--paper);color:#2B1C16}
 .rv-count{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--paper);min-width:120px;text-align:center}
+
+/* ===== PHONE REDESIGN (app-style, tees first) ===== */
+@media (max-width:600px){
+  html body .announce{height:30px;font-size:12px;letter-spacing:.02em}
+  html body header .bar{padding-top:8px;padding-bottom:8px}
+  /* hero = short swipe banner, no text block, no arrows */
+  html body .hero{display:block;padding:10px 12px 0}
+  html body .hero > div:first-child{display:none}
+  html body .hero-slider{aspect-ratio:16/11;border:0;border-radius:14px;box-shadow:none;transform:none}
+  html body .hs-arrow{display:none}
+  html body .hs-cap{padding:8px 10px}
+  html body .marquee{display:none}
+  /* perks = one slim row */
+  html body .perks{grid-template-columns:repeat(3,1fr);margin:10px 12px 0;border:0;background:var(--paper-deep);border-radius:12px}
+  html body .perk{padding:8px 6px;text-align:center;gap:0}
+  html body .perk+.perk{border:0;border-left:1px solid rgba(78,51,40,.15)}
+  html body .perk b{font-size:12px;letter-spacing:.02em;line-height:1.2}
+  html body .perk span{display:none}
+  /* shop */
+  html body #shop{padding-top:18px}
+  html body #shop > .wrap{padding-left:12px;padding-right:12px}
+  html body #shop .section-head{display:none}
+  html body .who{display:flex;width:100%;margin:0 0 12px;padding:4px}
+  html body .who button{flex:1;padding:9px 0;font-size:13px}
+  html body .vibes{display:flex;overflow-x:auto;flex-wrap:nowrap;gap:12px;margin:0 -12px 10px;padding:2px 12px 6px;scrollbar-width:none}
+  html body .vibes::-webkit-scrollbar{display:none}
+  html body .vibe{width:64px;flex:none;gap:4px;font-size:11.5px;line-height:1.2}
+  html body .vibe .ring{width:58px;height:58px}
+  html body .shop-tools{margin:0 0 10px;font-size:12.5px}
+  html body #productGrid{grid-template-columns:1fr 1fr;gap:10px 8px}
+  html body #productGrid .pcard.feat{grid-column:auto;grid-row:auto}
+  html body #productGrid .pcard{border:0;border-radius:10px;background:transparent;box-shadow:none}
+  html body #productGrid .pimg{border-radius:10px;aspect-ratio:4/5}
+  html body #productGrid .qv{display:none}
+  html body .pbadge{top:6px;left:6px;font-size:9.5px;padding:3px 7px}
+  html body .pbody{padding:6px 2px 4px;gap:1px}
+  html body .pbody .ptype{font-size:9.5px;letter-spacing:.12em}
+  html body .pbody h3{font-size:14px;line-height:1.2;margin:1px 0 2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  html body .prow strong{font-size:15px}
+  html body .pcount{font-size:10.5px}
+
+  html body #productGrid .pcard .pimg,html body #productGrid .pcard.feat .pimg{aspect-ratio:4/5;height:auto;min-height:0}
+  html body #productGrid .pcard .pimg img{width:100%;height:100%;object-fit:cover}
+  html body #productGrid .pcard .pimg.cut img{object-fit:contain;padding:6%}
+  html body #productGrid .pbody .ptype{font-size:9.5px;letter-spacing:.1em;margin:0}
+  html body #productGrid .pbody h3{font-size:14.5px;line-height:1.2;margin:2px 0}
+  html body #productGrid .prow strong{font-size:15px}
+  html body #productGrid .pcount{font-size:10.5px;letter-spacing:.04em;margin-top:1px}
+  html body .who{background:none;border:0;border-bottom:1px solid var(--blush);border-radius:0;padding:0;gap:0}
+  html body .who button{background:none!important;color:var(--ink)!important;border:0;border-radius:0;font-size:13px;letter-spacing:.14em;padding:10px 0;border-bottom:3px solid transparent;opacity:.6}
+  html body .who button[aria-selected="true"]{border-bottom-color:var(--rose);opacity:1;font-weight:700}
+  html body .vibe,html body .vibe *:not(.ring):not(img){font-size:11.5px!important;line-height:1.2}
+  html body .shop-tools{font-size:12px}
+  html body .shop-tools .shop-count{font-size:12px;margin:0}
+  html body .sort select{font-size:12.5px;padding:5px 8px;border-width:1px}
+  html body #who{border:0!important;border-bottom:1px solid var(--blush)!important;box-shadow:none!important;outline:0}
+  html body #who button{border-top:0!important;border-left:0!important;border-right:0!important}
+  html body .more{display:none}
+  /* reviews: smaller proof */
+  html body #reviews{padding-top:34px;padding-bottom:34px}
+  html body .review > img{max-height:330px;width:100%;object-fit:contain;background:#0d1015}
+  html body .review q{font-size:16px}
+  /* story: text only */
+  html body .story-card{display:none}
+  html body #story{padding-top:30px;padding-bottom:20px}
+  /* how to order: swipe cards */
+  html body #order{padding-top:30px}
+  html body .steps{display:flex;overflow-x:auto;gap:10px;margin:0 -20px;padding:0 20px 8px;scroll-snap-type:x mandatory;scrollbar-width:none}
+  html body .steps::-webkit-scrollbar{display:none}
+  html body .step{flex:0 0 78%;scroll-snap-align:start;padding:16px}
+  html body .step p{font-size:14px;line-height:1.5}
+  html body .section-head h2{font-size:30px}
+}
 </style>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e9398c3df4da457e8820f1b7957a245a"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/js/track.js" defer></script>
