@@ -19,6 +19,7 @@
 <meta name="twitter:image" content="https://ellieandpip.co.in/img/og-ellie-pip.jpg">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Ellie & Pip t-shirts", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://ellieandpip.co.in/filter-coffee-t-shirt/"}, {"@type": "ListItem", "position": 2, "url": "https://ellieandpip.co.in/coffee-dosa-drama-t-shirt/"}, {"@type": "ListItem", "position": 3, "url": "https://ellieandpip.co.in/give-me-a-huge-scoop-of-protein-t-shirt/"}, {"@type": "ListItem", "position": 4, "url": "https://ellieandpip.co.in/zoro-t-shirt/"}, {"@type": "ListItem", "position": 5, "url": "https://ellieandpip.co.in/luffy-t-shirt/"}, {"@type": "ListItem", "position": 6, "url": "https://ellieandpip.co.in/shankar-nag-t-shirt/"}, {"@type": "ListItem", "position": 7, "url": "https://ellieandpip.co.in/ill-start-tomorrow-t-shirt/"}, {"@type": "ListItem", "position": 8, "url": "https://ellieandpip.co.in/yoga-crop-top/"}, {"@type": "ListItem", "position": 9, "url": "https://ellieandpip.co.in/yoga-oversized-t-shirt/"}, {"@type": "ListItem", "position": 10, "url": "https://ellieandpip.co.in/biryani-t-shirt/"}, {"@type": "ListItem", "position": 11, "url": "https://ellieandpip.co.in/chaya-kudicho-t-shirt/"}, {"@type": "ListItem", "position": 12, "url": "https://ellieandpip.co.in/do-more-of-your-fav-things-t-shirt/"}, {"@type": "ListItem", "position": 13, "url": "https://ellieandpip.co.in/more-espresso-less-depresso-t-shirt/"}, {"@type": "ListItem", "position": 14, "url": "https://ellieandpip.co.in/pawsitive-energy-cat-t-shirt/"}, {"@type": "ListItem", "position": 15, "url": "https://ellieandpip.co.in/dino-boys-t-shirt/"}, {"@type": "ListItem", "position": 16, "url": "https://ellieandpip.co.in/dino-girls-t-shirt/"}, {"@type": "ListItem", "position": 17, "url": "https://ellieandpip.co.in/my-smile-boys-t-shirt/"}, {"@type": "ListItem", "position": 18, "url": "https://ellieandpip.co.in/my-smile-girls-t-shirt/"}, {"@type": "ListItem", "position": 19, "url": "https://ellieandpip.co.in/beeep-trucks-boys-t-shirt/"}, {"@type": "ListItem", "position": 20, "url": "https://ellieandpip.co.in/beeep-trucks-girls-t-shirt/"}, {"@type": "ListItem", "position": 21, "url": "https://ellieandpip.co.in/here-comes-trouble-girls-t-shirt/"}, {"@type": "ListItem", "position": 22, "url": "https://ellieandpip.co.in/here-comes-trouble-boys-t-shirt/"}, {"@type": "ListItem", "position": 23, "url": "https://ellieandpip.co.in/elephant-girls-t-shirt/"}, {"@type": "ListItem", "position": 24, "url": "https://ellieandpip.co.in/elephant-boys-t-shirt/"}, {"@type": "ListItem", "position": 25, "url": "https://ellieandpip.co.in/dino-family-matching-t-shirts/"}, {"@type": "ListItem", "position": 26, "url": "https://ellieandpip.co.in/happy-abc-picture-book/"}]}</script>
 <link rel="canonical" href="https://ellieandpip.co.in/">
+<script>var COLL=({'/grown-ups/':'adult','/kids/':'kids','/books/':'books'})[location.pathname]||null, HERE=location.pathname+location.search; if(COLL) document.documentElement.classList.add('coll','coll-'+COLL);</script>
 <title>Ellie &amp; Pip | Filter Coffee, Chaya &amp; Biryani T-Shirts, Kids Tees | Bengaluru</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -629,6 +630,46 @@ body{overflow-x:clip}
   html body .step p{font-size:14px;line-height:1.5}
   html body .section-head h2{font-size:30px}
 }
+
+/* ===== Collections: home tiles + collection pages ===== */
+.colls{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:4px 0 8px}
+.coll-tile{display:grid;gap:6px;text-decoration:none;color:var(--ink);text-align:center}
+.coll-tile .ct-img{display:block;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:var(--paper-deep)}
+.coll-tile .ct-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.coll-tile:hover .ct-img img{transform:scale(1.04)}
+.coll-tile b{font-family:var(--display,inherit);font-size:20px;letter-spacing:.02em;text-transform:uppercase;margin-top:4px}
+.coll-tile small{font-size:13px;opacity:.65}
+html:not(.coll) #who,html:not(.coll) #vibes,html:not(.coll) .shop-tools,html:not(.coll) #productGrid,html:not(.coll) #shop .more{display:none!important}
+html.coll .colls{display:none}
+html.coll main > :not(#shop),html.coll .peek,html.coll .announce{display:none!important}
+html.coll #who,html.coll #vibes,html.coll .shop-tools,html.coll #shop .more,html.coll #shop .section-head .hand{display:none!important}
+html.coll #shop{padding-top:22px}
+html.coll body{padding-bottom:64px}
+.collbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border-top:1px solid var(--blush);box-shadow:0 -4px 16px rgba(78,51,40,.08);padding-bottom:env(safe-area-inset-bottom)}
+.collbar button{display:flex;align-items:center;justify-content:center;gap:8px;background:none;border:0;font:700 13px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);padding:16px 8px;cursor:pointer}
+.collbar button+button{border-left:1px solid var(--blush)}
+.collbar button.act{color:var(--rose)}
+.collbar button:disabled{opacity:.35;cursor:default}
+.csheet-ov{position:fixed;inset:0;z-index:9998;background:rgba(30,20,18,.45);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .2s}
+.csheet-ov.in{opacity:1}
+.csheet{background:var(--paper);width:min(520px,100%);border-radius:18px 18px 0 0;padding:6px 0 calc(14px + env(safe-area-inset-bottom));transform:translateY(30px);transition:transform .25s}
+.csheet-ov.in .csheet{transform:none}
+.csh-hd{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--blush)}
+.csh-hd b{font-size:15px;letter-spacing:.12em;text-transform:uppercase}
+.csh-x{border:0;background:#fff;color:var(--ink);border-radius:50%;width:34px;height:34px;font-size:20px;cursor:pointer}
+.csh-list{max-height:60vh;overflow:auto}
+.csh-opt{display:flex;width:100%;align-items:center;justify-content:space-between;background:none;border:0;border-bottom:1px solid rgba(78,51,40,.07);padding:15px 18px;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;text-align:left}
+.csh-opt i{width:18px;height:18px;border-radius:50%;border:2px solid var(--blush)}
+.csh-opt.on{font-weight:700}.csh-opt.on i{border:5px solid var(--rose)}
+@media (max-width:600px){
+  html body .colls{gap:8px;margin:2px 0 4px}
+  html body .coll-tile .ct-img{border-radius:12px}
+  html body .coll-tile b{font-size:14px}
+  html body .coll-tile small{font-size:11px}
+  html.coll body #shop{padding-top:14px}
+  html.coll body #shop .section-head{display:block;margin-bottom:10px}
+  html.coll body #shop .section-head h2{font-size:26px}
+}
 </style>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e9398c3df4da457e8820f1b7957a245a"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/js/track.js" defer></script>
@@ -694,6 +735,11 @@ body{overflow-x:clip}
       <div class="section-head">
         <h2>Shop</h2>
         <span class="hand">little things, made to love</span>
+      </div>
+      <div class="colls" id="colls">
+        <a class="coll-tile" href="/grown-ups/" data-same-tab><span class="ct-img"><img src="img/coffee-photo-back.webp" alt="Grown-ups tees" loading="lazy"></span><b>Grown-ups</b><small data-c="adult"></small></a>
+        <a class="coll-tile" href="/kids/" data-same-tab><span class="ct-img"><img src="img/cover-kids-girls.webp" alt="Kids tees" loading="lazy"></span><b>Kids</b><small data-c="kids"></small></a>
+        <a class="coll-tile" href="/books/" data-same-tab><span class="ct-img"><img src="img/cover-book-abc.webp" alt="Books for kids" loading="lazy"></span><b>Books</b><small data-c="books"></small></a>
       </div>
       <div class="who" id="who" role="tablist" aria-label="Shop for"><button type="button" role="tab" data-k="adult" aria-selected="true">Grown-ups</button><button type="button" role="tab" data-k="kids" aria-selected="false">Kids</button></div>
       <div class="vibes" id="vibes" role="group" aria-label="Shop by vibe"></div>
@@ -763,7 +809,7 @@ body{overflow-x:clip}
   </section>
 </main>
 <div class="peek" id="peek" aria-hidden="false">
-  <div class="bubble">Psst… found one you like? <a href="#grown-ups"><b>Tap it and Place order</b></a>, or <a href="#ideas" id="bubbleIdea"><b>fill the form to customise</b></a> 🎨</div>
+  <div class="bubble">Psst… found one you like? <a href="/grown-ups/" data-same-tab><b>Tap it and Place order</b></a>, or <a href="#ideas" id="bubbleIdea"><b>fill the form to customise</b></a> 🎨</div>
   <div class="ellie"><img src="img/ellie-peek.webp" alt="Ellie the elephant peeking up" width="600" height="325" loading="lazy"></div>
 </div>
 
@@ -1391,12 +1437,13 @@ var REVIEWS = window.REVIEWS || [];
     ]},
     kids:{label:'Kids', vibes:[
       {k:'all',label:'All kids'},
-      {k:'books',label:'Books',img:'img/cover-book-abc.webp',ids:['happy-abc-book']},
       {k:'fam',label:'Family sets',img:'img/cover-dino.webp',ids:['dino-family']}
-    ]}
+    ]},
+    books:{label:'Books', vibes:[{k:'all',label:'All books'}]}
   };
   SECTIONS.adult.ids=PRODUCTS.map(function(p){return p.id;}).filter(function(id){return KIDS.indexOf(id)<0||id==='dino-family';});
-  SECTIONS.kids.ids=KIDS.slice();
+  SECTIONS.books.ids=PRODUCTS.filter(function(p){return p.book;}).map(function(p){return p.id;});
+  SECTIONS.kids.ids=KIDS.filter(function(id){return SECTIONS.books.ids.indexOf(id)<0;});
   var BADGES={'huge-scoop':['New',''],'happy-abc-book':['New book',''],'dino-family':['New','fam'],'shankar-nag':['New',''],'pawsitive-energy':['New',''],'coffee-dosa-drama':['New',''],'zoro':['New',''],'luffy':['New','']};
   function pill(p){var t=(p.type||'').toLowerCase();
     if(p.book) return 'Book'; if(p.sets) return 'Family set'; if(t.indexOf('crop')>-1) return 'Crop top';
@@ -1456,6 +1503,7 @@ var REVIEWS = window.REVIEWS || [];
     });
   })();
   var setSection, curSec='adult', SEC_HASH={adult:'#grown-ups',kids:'#kids'};
+  var COLL_PATH={adult:'/grown-ups/',kids:'/kids/',books:'/books/'};
   (function(){
     var box=$('vibes'), btns=[], sec='adult';
     var tabs=Array.prototype.slice.call($('who').querySelectorAll('button'));
@@ -1480,11 +1528,48 @@ var REVIEWS = window.REVIEWS || [];
     setSection=function(k){ if(!SECTIONS[k]) return; sec=k; curSec=k;
       tabs.forEach(function(t){t.setAttribute('aria-selected',t.getAttribute('data-k')===k?'true':'false');}); build(); };
     tabs.forEach(function(t){ t.addEventListener('click',function(){ var k=t.getAttribute('data-k'); setSection(k);
-      try{history.replaceState(null,'',SEC_HASH[k]);}catch(e){} }); });
+      try{if(!COLL)history.replaceState(null,'',SEC_HASH[k]);}catch(e){} }); });
     build();
   })();
 
 
+
+
+  /* Collection pages (/grown-ups/, /kids/, /books/): products only, fixed Filter | Sort bar. Home: tile counts. */
+  (function(){
+    Array.prototype.forEach.call(document.querySelectorAll('.colls small[data-c]'),function(el){
+      var k=el.getAttribute('data-c'), n=SECTIONS[k].ids.filter(function(id){return !PRIMARY[id];}).length; el.textContent=n+(n===1?' design':' designs'); });
+    if(!COLL) return;
+    var S=SECTIONS[COLL]; setSection(COLL); curSec=COLL;
+    var hd=document.querySelector('#shop .section-head');
+    if(hd){ hd.querySelector('h2').textContent=S.label; var hs=hd.querySelector('.hand'); if(hs) hs.textContent=''; }
+    var bar=document.createElement('div'); bar.className='collbar';
+    bar.innerHTML='<button type="button" id="cbFilter"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filter</span></button>'+
+      '<button type="button" id="cbSort"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg><span>Sort</span></button>';
+    document.body.appendChild(bar);
+    var fb=bar.querySelector('#cbFilter'), sb=bar.querySelector('#cbSort'), sel=$('shopSort');
+    var vibes=S.vibes.filter(function(v){return v.k==='all'||v.ids.some(function(id){return BYID[id];});});
+    if(vibes.length<2) fb.disabled=true;
+    function sheet(title,opts,cur,onPick){
+      var ov=document.createElement('div'); ov.className='csheet-ov';
+      ov.innerHTML='<div class="csheet" role="dialog" aria-label="'+title+'"><div class="csh-hd"><b>'+title+'</b><button type="button" class="csh-x" aria-label="Close">\u00D7</button></div><div class="csh-list"></div></div>';
+      var list=ov.querySelector('.csh-list');
+      opts.forEach(function(o){ var b=document.createElement('button'); b.type='button'; b.className='csh-opt'+(o.v===cur?' on':'');
+        b.innerHTML='<span>'+o.label+'</span><i></i>'; b.addEventListener('click',function(){ onPick(o); close(); }); list.appendChild(b); });
+      var de=document.documentElement; function close(){ ov.remove(); de.style.overflow=''; }
+      ov.addEventListener('click',function(e){ if(e.target===ov||e.target.closest('.csh-x')) close(); });
+      de.style.overflow='hidden'; document.body.appendChild(ov);
+      requestAnimationFrame(function(){ ov.classList.add('in'); });
+    }
+    function label(){ var v=vibes.filter(function(x){return x.k===lastVibe;})[0];
+      fb.querySelector('span').textContent=(v&&v.k!=='all')?'Filter \u00B7 '+v.label:'Filter'; fb.classList.toggle('act',!!(v&&v.k!=='all'));
+      var o=sel.options[sel.selectedIndex]; sb.querySelector('span').textContent=sel.value==='featured'?'Sort':'Sort \u00B7 '+o.text; sb.classList.toggle('act',sel.value!=='featured'); }
+    fb.addEventListener('click',function(){ sheet('Filter',vibes.map(function(v){return {v:v.k,label:v.label};}),lastVibe,function(o){
+      var b=[].filter.call($('vibes').children,function(x){return x._k===o.v;})[0]; if(b) b.click(); label(); window.scrollTo({top:0,behavior:'smooth'}); }); });
+    sb.addEventListener('click',function(){ sheet('Sort by',[].map.call(sel.options,function(o){return {v:o.value,label:o.text};}),sel.value,function(o){
+      sel.value=o.v; sel.dispatchEvent(new Event('change')); label(); window.scrollTo({top:0,behavior:'smooth'}); }); });
+    label();
+  })();
 
   (function(){ /* a Google Form reloads its frame after submit: shrink the box to fit the thank-you note */
     var fr=document.getElementById('ideaFrame'), loads=0;
@@ -1733,21 +1818,21 @@ var REVIEWS = window.REVIEWS || [];
           openProduct(m,true,true);
           if(keepSize&&m.sizes.indexOf(keepSize)>-1) size=keepSize;
           var mc=keepCol&&m.colours.filter(function(x){return x.name===keepCol;})[0]; if(mc){colour=mc;colourPicked=true;}
-          render(); try{history.replaceState(null,'','#'+m.id);}catch(e){}
+          render(); try{history.replaceState(null,'',HERE+'#'+m.id);}catch(e){}
           var nb=Array.prototype.filter.call($('pKidFits').children,function(x){return x.textContent===(m.fitK==='girl'?'Girl':'Boy');})[0]; if(nb) nb.focus(); });
         kb.appendChild(b);});
     }
     render();
     if(keepOpen) return;
     lastFocus=document.activeElement; pm.hidden=false; document.body.style.overflow='hidden'; $('productClose').focus();
-    if(!fromHash && location.hash!=='#'+p.id){ try{history.pushState({ep:'p'},'','#'+p.id); pushedP=true;}catch(e){} }
+    if(!fromHash && location.hash!=='#'+p.id){ try{history.pushState({ep:'p'},'',HERE+'#'+p.id); pushedP=true;}catch(e){} }
   }
   var pushedP=false, skipHash=false;
   function closeProduct(viaBack){
     pm.hidden=true; document.body.style.overflow='';
     if(viaBack===true){ pushedP=false; }
     else if(pushedP){ pushedP=false; skipHash=true; history.back(); }
-    else if(location.hash){ try{history.replaceState(null,'',SEC_HASH[curSec]);}catch(e){} }
+    else if(location.hash){ try{history.replaceState(null,'',COLL?HERE:SEC_HASH[curSec]);}catch(e){} }
     if(lastFocus) lastFocus.focus();
   }
   $('sideBack').addEventListener('click',function(){side='back';render();});
@@ -1841,10 +1926,11 @@ var REVIEWS = window.REVIEWS || [];
     if(skipHash){ skipHash=false; return; }
     var id=decodeURIComponent(location.hash.replace('#','')).split(/[?&]/)[0];
     if(!pm.hidden && !PRODUCTS.some(function(x){return x.id===id;})){ closeProduct(true); return; }
+    if(!COLL && (id==='kids'||id==='grown-ups'||id==='books')){ location.replace(COLL_PATH[id==='grown-ups'?'adult':id]); return; }
     if(id==='kids'||id==='grown-ups'){ setSection(id==='kids'?'kids':'adult');
       var sh=document.getElementById('shop'); if(sh) setTimeout(function(){sh.scrollIntoView();},50); return; }
     var p=PRODUCTS.filter(function(x){return x.id===id;})[0];
-    if(p && KIDS.indexOf(p.id)>-1 && p.id!=='dino-family') setSection('kids');
+    if(p && !COLL && KIDS.indexOf(p.id)>-1 && p.id!=='dino-family') setSection('kids');
     if(p && pm.hidden) openProduct(p,true);
   }
   window.addEventListener('hashchange',fromHash); fromHash();

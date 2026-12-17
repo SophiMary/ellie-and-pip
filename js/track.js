@@ -21,7 +21,7 @@
 
 /* Every link to another page opens in a new tab (in-page jumps like #kids stay put). */
 document.addEventListener('click',function(e){
-  var a=e.target.closest&&e.target.closest('a[href]'); if(!a||a.target==='_blank') return;
+  var a=e.target.closest&&e.target.closest('a[href]'); if(!a||a.target==='_blank'||a.hasAttribute('data-same-tab')) return;
   var h=a.getAttribute('href')||''; if(!h||h.charAt(0)==='#'||/^(mailto|tel|javascript):/i.test(h)||a.hasAttribute('download')) return;
   var u; try{u=new URL(a.href)}catch(x){return}
   if(u.origin===location.origin&&u.pathname===location.pathname&&u.search===location.search) return;
