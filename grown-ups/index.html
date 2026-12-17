@@ -1848,6 +1848,7 @@ var REVIEWS = window.REVIEWS || [];
   function viewIndex(){for(var i=0;i<cur.views.length;i++){if(cur.views[i][0]===side)return i;}return 0;}
   function stepView(d){var n=cur.views.length;side=cur.views[(viewIndex()+d+n)%n][0];render();}
   function openProduct(p,fromHash,keepOpen){
+    if(!keepOpen){ var sc=document.querySelectorAll('#productModal .product-card, #productModal .pm-info'); for(var q=0;q<sc.length;q++) sc[q].scrollTop=0; }
     cur=p; side=p.views?p.views[0][0]:(p.sides||['back','front'])[0];
     document.querySelector('.side').style.display='none';
     $('vNav').hidden=!(p.views||(p.sides||['back','front']).length>1);
@@ -1902,10 +1903,12 @@ var REVIEWS = window.REVIEWS || [];
     render();
     if(keepOpen) return;
     lastFocus=document.activeElement; pm.hidden=false; document.body.style.overflow='hidden'; $('productClose').focus();
+    if(!keepOpen){ var sc2=document.querySelectorAll('#productModal .product-card, #productModal .pm-info'); for(var q2=0;q2<sc2.length;q2++) sc2[q2].scrollTop=0; }
     if(!fromHash && location.hash!=='#'+p.id){ try{history.pushState({ep:'p'},'',HERE+'#'+p.id); pushedP=true;}catch(e){} }
   }
   var pushedP=false, skipHash=false;
   function closeProduct(viaBack){
+    var sc=document.querySelectorAll('#productModal .product-card, #productModal .pm-info'); for(var q=0;q<sc.length;q++) sc[q].scrollTop=0;
     pm.hidden=true; document.body.style.overflow='';
     if(viaBack===true){ pushedP=false; }
     else if(pushedP){ pushedP=false; skipHash=true; history.back(); }
