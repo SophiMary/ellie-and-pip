@@ -17,8 +17,9 @@ window.REVIEWS = [
     photoAlt: "Hari Priya wearing the beige Coffee, Dosa & Drama tee in her Instagram reel, with her message: \u201cHey! I really liked the T-shirt\u201d",
     text: "Hey! I really liked the T-shirt" },
   { id: "here-comes-trouble", name: "Baby Trisha", product: "Here Comes Trouble Girls Tee \u00B7 Navy",
-    photo: "img/review-trisha-chat.webp", photoLabel: "Her Instagram message",
-    photoAlt: "Her Instagram message: the fabric is really good, she loves the print, the quality looks lovely and her daughter liked it too",
+    photo: "img/trouble-photo-trisha.webp", chat: "img/review-trisha-chat.webp",
+    photoAlt: "Baby Trisha wearing the navy Here Comes Trouble tee",
+    chatAlt: "Her Instagram message: the fabric is really good, she loves the print, the quality looks lovely and her daughter liked it too",
     text: "The fabric is really good, and I absolutely love the print! The quality looks lovely, and my daughter liked it too \u2764\uFE0F" }
 ];
 

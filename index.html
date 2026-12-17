@@ -678,7 +678,7 @@ html.coll body{padding-bottom:64px}
   html body .product-card{overflow-y:auto;overflow-x:hidden;display:block;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
   html body .pm{display:block}
   html body .pm .gallery{position:relative;padding:0;display:block;background:#F2F2F2;min-height:0}
-  html body .pm .gallery img#pImg{display:block;width:100%;max-width:none;height:min(125vw,calc(100vh - 272px),calc(100svh - 272px));min-height:300px;max-height:none;object-fit:contain;margin:0}
+  html body .pm .gallery img#pImg{display:block;width:100%;max-width:none;height:min(125vw,calc(100vh - 272px),calc(100svh - 272px));min-height:200px;max-height:none;object-fit:contain;margin:0}
   html body .pm .gallery .tag{position:absolute;top:14px;left:14px;font-size:10px;padding:5px 10px;letter-spacing:.14em;z-index:2}
   html body .pm .gallery .side{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);margin:0;z-index:2;box-shadow:0 2px 10px rgba(0,0,0,.12)}
   html body .pm-info{overflow:visible;padding:16px 16px 0;gap:14px}
@@ -953,7 +953,7 @@ html body .pm .gallery .vnav #vLabel{min-width:96px;text-align:center;font-weigh
   </div>
 </div>
 
-<script src="/js/reviews.js?v=4"></script>
+<script src="/js/reviews.js?v=5"></script>
 <script>
 /* ===== PRODUCTS: add a new product by adding one entry here ===== */
 var SIZE_CHARTS = {
@@ -1343,7 +1343,8 @@ var PRODUCTS = [
     name: "Here Comes Trouble Girls Tee",
     nameHtml: "Here Comes <em>Trouble</em> Girls Tee",
     type: "Girls T-shirt",
-    cover: "img/cover-trouble.webp",
+    cover: "img/cover-trouble-trisha.webp",
+    photos: [["img/trouble-photo-trisha.webp","Navy, worn by Baby Trisha"]],
     fitImg: "img/kids-fit.webp",
     price: 449,
     fit: "girls fit",
@@ -1641,6 +1642,25 @@ var REVIEWS = window.REVIEWS || [];
     var big=$('pImg'), f=$('pFill'); if(!big||!f) return;
     function up(){ var u=big.currentSrc||big.getAttribute('src'); if(u) f.style.backgroundImage='url("'+u.replace(/"/g,'%22')+'")'; }
     new MutationObserver(up).observe(big,{attributes:true,attributeFilter:['src']}); big.addEventListener('load',up);
+  })();
+
+  (function(){ /* phone: size the photo so photo + colours always fit on the first screen */
+    var big=$('pImg'), card=document.querySelector('#productModal .product-card'), g=document.querySelector('#productModal .gallery');
+    if(!big||!card||!g) return;
+    function fit(){
+      if(!window.matchMedia('(max-width:600px)').matches||$('productModal').hidden){ big.style.height=''; return; }
+      var sw=$('pSwatches'); var tgt=(sw&&sw.offsetParent&&sw.children.length)?sw:($('pSizes')&&$('pSizes').offsetParent?$('pSizes'):null);
+      if(!tgt){ big.style.height=''; return; }
+      var cta=document.querySelector('#productModal .pm-cta'), ctaH=cta?cta.getBoundingClientRect().height:70;
+      var below=tgt.getBoundingClientRect().bottom-g.getBoundingClientRect().bottom;   /* info height down to the colours */
+      var vh=window.innerHeight, h=Math.round(vh-ctaH-below-12);
+      h=Math.max(200,Math.min(h,Math.round(window.innerWidth*1.25)));
+      big.style.height=h+'px';
+    }
+    window.EPfit=fit;
+    new MutationObserver(function(){ if(!$('productModal').hidden) requestAnimationFrame(function(){ fit(); requestAnimationFrame(fit); }); }).observe($('productModal'),{attributes:true,attributeFilter:['hidden']});
+    window.addEventListener('resize',fit);
+    ['pKidFits','pSwatches'].forEach(function(id){ var el=$(id); if(el) el.addEventListener('click',function(){ setTimeout(fit,0); }); });
   })();
   (function(){ /* swipe the big photo: next/previous view */
     var g=document.querySelector('#productModal .gallery'); if(!g) return; var sx=null, sy=null;

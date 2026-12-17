@@ -49,7 +49,7 @@ footer{text-align:center;font-size:13px;padding:24px;border-top:1px solid #F3D9D
 <p class="hint" id="hint">Pick a colour and size to order</p></div>
 <p class="desc">Ellie zooms in on her skateboard, trunk up and grinning, with little Pip flapping to keep up. Soft watercolour art with “here comes trouble!” on the front, for your tiny speedster.</p>
 <p class="perk">Printed fresh for your order and shipped across India</p>
-<dl class="specs"><div><dt>Fit</dt><dd>Girls cut: slightly fitted, a little shorter, with short sleeves and a softer, wider neckline.</dd></div><div><dt>Print</dt><dd>Front print, made fresh for your order.</dd></div><div><dt>Care</dt><dd>Wash inside out in cold water, tumble dry low, iron inside out.</dd></div></dl>
+<dl class="specs"><div><dt>Fit</dt><dd>Girls cut: slightly fitted, a little shorter, with short sleeves and a softer, wider neckline.</dd></div><div><dt>Print</dt><dd>Front print, made fresh for your order.</dd></div><div><dt>Care</dt><dd>Wash inside out in cold water, tumble dry low, iron inside out.</dd></div></dl><h2 class="sub">Real photos</h2><div class="real"><img src="/img/trouble-photo-trisha.webp" alt="Navy, worn by Baby Trisha" loading="lazy"></div>
 <section class="rv" id="rvBox" hidden></section>
 </div></main>
 <footer class="ft"><img src="/img/logo.webp" alt="Ellie &amp; Pip"><p class="tg">Little things, big love</p><span style="opacity:.8">Made with love in Bengaluru, India</span><div class="fl"><a href="https://instagram.com/ellie_n_pip">Instagram</a><a class="w" href="https://wa.me/918892181354?text=Hi%20Ellie%20%26%20Pip!">WhatsApp</a><a href="mailto:support@ellieandpip.co.in">Email us</a></div><p class="lg">Ellie &amp; Pip is owned and run by Sophia Mary, Bengaluru. Online payments are received in her name.<br><a href="/contact/">Contact</a> · <a href="/shipping-policy/">Shipping</a> · <a href="/refund-policy/">Refunds</a> · <a href="/terms/">Terms</a> · <a href="/privacy-policy/">Privacy</a></p></footer>
@@ -78,7 +78,7 @@ document.getElementById('dm').addEventListener('click',function(e){e.preventDefa
  EPCheckout.open({id:ld.sku,name:ld.name,opts:book?'Book · 1 copy':col+' · Size '+size,price:+ld.offers.price,img:(document.getElementById('mi')||{}).src,meta:{colour:col,size:size}});
 });
 </script>
-<script src="/js/reviews.js?v=4"></script>
+<script src="/js/reviews.js?v=5"></script>
 <script>
 (function(){var ld=JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent);
 var box=document.getElementById('rvBox'), l=box&&window.EPReviews&&EPReviews.link(ld.sku); if(!l) return; box.appendChild(l); box.hidden=false;})();
