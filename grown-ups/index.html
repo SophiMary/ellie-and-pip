@@ -727,6 +727,11 @@ html body .pm .gallery .vnav #vLabel{min-width:96px;text-align:center;font-weigh
 .eplb-a{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:26px;cursor:pointer;z-index:2}
 .eplb-p{left:10px}.eplb-nx{right:10px}
 .eplb-cap{position:absolute;left:0;right:0;bottom:0;margin:0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));font-size:13.5px;text-align:center;opacity:.85;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+
+/* desktop: popup close button stays visible while scrolling */
+@media (min-width:601px){
+  html body .product-card > .modal-x{position:sticky;top:14px;display:block;margin:14px 16px -52px auto;z-index:10;background:#fff8f0;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+}
 </style>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e9398c3df4da457e8820f1b7957a245a"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/js/track.js" defer></script>
