@@ -645,7 +645,7 @@ html.coll main > :not(#shop),html.coll .peek,html.coll .announce{display:none!im
 html.coll #who,html.coll #vibes,html.coll .shop-tools,html.coll #shop .more,html.coll #shop .section-head .hand{display:none!important}
 html.coll #shop{padding-top:22px}
 html.coll body{padding-bottom:64px}
-.collbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border-top:1px solid var(--blush);box-shadow:0 -4px 16px rgba(78,51,40,.08);padding-bottom:env(safe-area-inset-bottom)}
+.collbar{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border-top:1px solid var(--blush);box-shadow:0 -4px 16px rgba(78,51,40,.08);padding-bottom:env(safe-area-inset-bottom)}
 .collbar button{display:flex;align-items:center;justify-content:center;gap:8px;background:none;border:0;font:700 13px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);padding:16px 8px;cursor:pointer}
 .collbar button+button{border-left:1px solid var(--blush)}
 .collbar button.act{color:var(--rose)}
@@ -670,6 +670,27 @@ html.coll body{padding-bottom:64px}
   html.coll body #shop .section-head{display:block;margin-bottom:10px}
   html.coll body #shop .section-head h2{font-size:26px}
 }
+
+/* ===== Tee popup: app-style on phone ===== */
+.pm-tax{margin:-8px 0 0;font-size:12.5px;opacity:.6}
+@media (max-width:600px){
+  html body .product-card{overflow-y:auto;overflow-x:hidden;display:block;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  html body .pm{display:block}
+  html body .pm .gallery{position:relative;padding:0;display:block;background:#F2F2F2;min-height:0}
+  html body .pm .gallery img#pImg{display:block;width:100%;max-width:none;height:min(125vw,calc(100vh - 330px),calc(100svh - 330px));min-height:300px;max-height:none;object-fit:contain;margin:0}
+  html body .pm .gallery .tag{position:absolute;top:14px;left:14px;font-size:10px;padding:5px 10px;letter-spacing:.14em;z-index:2}
+  html body .pm .gallery .side{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);margin:0;z-index:2;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+  html body .pm-info{overflow:visible;padding:16px 16px 0;gap:14px}
+  html body .pm-info h3{font-size:24px;line-height:1.15;margin:0}
+  html body .pm-info .price{margin:-6px 0 0;display:flex;align-items:baseline;gap:10px}
+  html body .pm-info .price strong{font-size:24px}
+  html body .pm-info .price .hand{font-size:20px!important}
+  html body .pm-info #pDesc{font-size:15px;line-height:1.55;margin:4px 0 0}
+  html body .pm-info .opt-label{font-size:12px}
+  html body .product-card .modal-x{position:fixed;top:12px;right:12px;z-index:30;background:rgba(255,248,240,.92)}
+  html body .pm-cta{position:sticky;bottom:0;margin:10px -16px 0;z-index:5}
+}
+
 </style>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e9398c3df4da457e8820f1b7957a245a"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/js/track.js" defer></script>
@@ -849,7 +870,8 @@ html.coll body{padding-bottom:64px}
       </div>
       <div class="pm-info">
         <h3 id="pName"></h3>
-        <p id="pDesc" style="white-space:pre-line"></p>
+        <div class="price"><strong id="pPrice"></strong><span class="hand" id="pFit" style="font-size:26px"></span></div>
+        <p class="pm-tax">Inclusive of all taxes · Free shipping on prepaid orders</p>
         <div id="pSetOpts" style="display:grid;gap:18px" hidden></div>
         <div class="opt" id="pKidFit" hidden>
           <span class="opt-label">For: <b id="pKidFitName"></b></span>
@@ -865,9 +887,9 @@ html.coll body{padding-bottom:64px}
           <button type="button" class="chart-btn" id="chartOpen" aria-haspopup="dialog">Size chart</button>
         </div>
         <div id="pMemberSizes" style="display:grid;gap:18px" hidden></div>
-        <div class="price"><strong id="pPrice"></strong><span class="hand" id="pFit" style="font-size:26px"></span></div>
-        <div class="specs" id="pSpecs"></div>
         <div class="pm-rv" id="pReviews" hidden></div>
+        <p id="pDesc" style="white-space:pre-line"></p>
+        <div class="specs" id="pSpecs"></div>
         <div class="photos" id="pPhotos" hidden><span class="opt-label" id="pPhotosLabel">Real photos</span><div class="photos-row" id="pPhotoRow" role="group" aria-label="Real photos"></div></div>
         <img id="pFitImg" alt="Girls fit compared with boys fit" hidden style="width:100%;border-radius:16px;border:1.5px solid var(--blush)">
         <p class="note" id="pNeed" role="alert" hidden style="color:#B4463A;font-weight:700;opacity:1"></p>
@@ -1571,6 +1593,16 @@ var REVIEWS = window.REVIEWS || [];
     label();
   })();
 
+
+
+  (function(){ /* swipe the big photo: next/previous view */
+    var g=document.querySelector('#productModal .gallery'); if(!g) return; var sx=null, sy=null;
+    g.addEventListener('touchstart',function(e){sx=e.touches[0].clientX; sy=e.touches[0].clientY;},{passive:true});
+    g.addEventListener('touchend',function(e){ if(sx===null) return; var dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy; sx=null;
+      if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)) return;
+      if(!$('vNav').hidden){ (dx<0?$('vNext'):$('vPrev')).click(); return; }
+      var b=$('sideBack'), f=$('sideFront'); if(!f||f.closest('.side').hidden) return; (b.classList.contains('on')?f:b).click(); });
+  })();
   (function(){ /* a Google Form reloads its frame after submit: shrink the box to fit the thank-you note */
     var fr=document.getElementById('ideaFrame'), loads=0;
     if(fr) fr.addEventListener('load',function(){ loads++; if(loads>1) fr.classList.add('done'); });
