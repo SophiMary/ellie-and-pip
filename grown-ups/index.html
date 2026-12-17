@@ -641,7 +641,8 @@ body{overflow-x:clip}
 .coll-tile:hover .ct-img img{transform:scale(1.04)}
 .coll-tile b{font-family:var(--display,inherit);font-size:20px;letter-spacing:.02em;text-transform:uppercase;margin-top:4px}
 .coll-tile small{font-size:13px;opacity:.65}
-html:not(.coll) #who,html:not(.coll) #vibes,html:not(.coll) .shop-tools,html:not(.coll) #productGrid,html:not(.coll) #shop .more{display:none!important}
+.colls{display:none!important}
+html:not(.coll) #shop .more{display:none!important}
 html.coll .colls{display:none}
 html.coll main > :not(#shop),html.coll .peek,html.coll .announce{display:none!important}
 html.coll #who,html.coll #vibes,html.coll .shop-tools,html.coll #shop .more,html.coll #shop .section-head .hand{display:none!important}
@@ -865,7 +866,7 @@ html body .pm .gallery .vnav #vLabel{min-width:96px;text-align:center;font-weigh
   </section>
 </main>
 <div class="peek" id="peek" aria-hidden="false">
-  <div class="bubble">Psst… found one you like? <a href="/grown-ups/" data-same-tab><b>Tap it and Place order</b></a>, or <a href="#ideas" id="bubbleIdea"><b>fill the form to customise</b></a> 🎨</div>
+  <div class="bubble">Psst… found one you like? <a href="#grown-ups"><b>Tap it and Place order</b></a>, or <a href="#ideas" id="bubbleIdea"><b>fill the form to customise</b></a> 🎨</div>
   <div class="ellie"><img src="img/ellie-peek.webp" alt="Ellie the elephant peeking up" width="600" height="325" loading="lazy"></div>
 </div>
 
@@ -1495,13 +1496,14 @@ var REVIEWS = window.REVIEWS || [];
     ]},
     kids:{label:'Kids', vibes:[
       {k:'all',label:'All kids'},
+      {k:'books',label:'Books',img:'img/cover-book-abc.webp',ids:['happy-abc-book']},
       {k:'fam',label:'Family sets',img:'img/cover-dino.webp',ids:['dino-family']}
     ]},
     books:{label:'Books', vibes:[{k:'all',label:'All books'}]}
   };
   SECTIONS.adult.ids=PRODUCTS.map(function(p){return p.id;}).filter(function(id){return KIDS.indexOf(id)<0||id==='dino-family';});
   SECTIONS.books.ids=PRODUCTS.filter(function(p){return p.book;}).map(function(p){return p.id;});
-  SECTIONS.kids.ids=KIDS.filter(function(id){return SECTIONS.books.ids.indexOf(id)<0;});
+  SECTIONS.kids.ids=KIDS.slice();
   var BADGES={'huge-scoop':['New',''],'happy-abc-book':['New book',''],'dino-family':['New','fam'],'shankar-nag':['New',''],'pawsitive-energy':['New',''],'coffee-dosa-drama':['New',''],'zoro':['New',''],'luffy':['New','']};
   function pill(p){var t=(p.type||'').toLowerCase();
     if(p.book) return 'Book'; if(p.sets) return 'Family set'; if(t.indexOf('crop')>-1) return 'Crop top';
@@ -2007,7 +2009,7 @@ var REVIEWS = window.REVIEWS || [];
     if(skipHash){ skipHash=false; return; }
     var id=decodeURIComponent(location.hash.replace('#','')).split(/[?&]/)[0];
     if(!pm.hidden && !PRODUCTS.some(function(x){return x.id===id;})){ closeProduct(true); return; }
-    if(!COLL && (id==='kids'||id==='grown-ups'||id==='books')){ location.replace(COLL_PATH[id==='grown-ups'?'adult':id]); return; }
+    if(!COLL && id==='books'){ location.replace('/books/'); return; }
     if(id==='kids'||id==='grown-ups'){ setSection(id==='kids'?'kids':'adult');
       var sh=document.getElementById('shop'); if(sh) setTimeout(function(){sh.scrollIntoView();},50); return; }
     var p=PRODUCTS.filter(function(x){return x.id===id;})[0];
