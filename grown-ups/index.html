@@ -679,7 +679,7 @@ html.coll body{padding-bottom:64px}
   html body .product-card{overflow-y:auto;overflow-x:hidden;display:block;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
   html body .pm{display:block}
   html body .pm .gallery{position:relative;padding:0;display:block;background:#F2F2F2;min-height:0}
-  html body .pm .gallery img#pImg{display:block;width:100%;max-width:none;height:min(125vw,calc(100vh - 330px),calc(100svh - 330px));min-height:300px;max-height:none;object-fit:contain;margin:0}
+  html body .pm .gallery img#pImg{display:block;width:100%;max-width:none;height:min(125vw,calc(100vh - 272px),calc(100svh - 272px));min-height:300px;max-height:none;object-fit:contain;margin:0}
   html body .pm .gallery .tag{position:absolute;top:14px;left:14px;font-size:10px;padding:5px 10px;letter-spacing:.14em;z-index:2}
   html body .pm .gallery .side{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);margin:0;z-index:2;box-shadow:0 2px 10px rgba(0,0,0,.12)}
   html body .pm-info{overflow:visible;padding:16px 16px 0;gap:14px}
@@ -693,6 +693,27 @@ html.coll body{padding-bottom:64px}
   html body .pm-cta{position:sticky;bottom:0;margin:10px -16px 0;z-index:5}
 }
 
+
+.g-fill{display:none}
+@media (max-width:600px){
+  html body .pm .gallery{overflow:hidden}
+  html body .g-fill{display:block;position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(22px) saturate(1.1);opacity:.85;transform:scale(1.1)}
+  html body .pm .gallery img#pImg{position:relative;z-index:1;background:transparent}
+}
+
+/* ===== Order buttons: matching pair ===== */
+html body .pm-cta{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+html body .pm-cta .btn{justify-content:center;gap:7px;border-radius:10px;border:0;padding:14px 6px;font-size:14.5px;letter-spacing:.01em;text-transform:none;overflow:visible;font-weight:700;line-height:1.2;white-space:nowrap;transition:opacity .2s,transform .15s}
+html body .pm-cta #pDm{background:var(--ink);color:var(--paper)}
+html body .pm-cta #pWa{background:#1E8E4E;color:#fff}
+html body .pm-cta #pWa svg{width:17px;height:17px;flex:none}
+html body .pm-cta .btn.not-ready{opacity:.45;cursor:not-allowed}
+html body .pm-cta .btn:not(.not-ready):active{transform:scale(.98)}
+@media (max-width:380px){html body .pm-cta .btn{font-size:13px;gap:5px}}
+
+html body .pm .gallery .vnav{gap:4px;padding:4px;font-size:14px}
+html body .pm .gallery .vnav button{width:34px;height:34px;border-radius:50%}
+html body .pm .gallery .vnav #vLabel{min-width:96px;text-align:center;font-weight:700;white-space:pre}
 </style>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e9398c3df4da457e8820f1b7957a245a"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/js/track.js" defer></script>
@@ -858,6 +879,7 @@ html.coll body{padding-bottom:64px}
     <button type="button" class="modal-x" id="productClose" aria-label="Close">&times;</button>
     <div class="pm">
       <div class="gallery">
+        <div class="g-fill" id="pFill" aria-hidden="true"></div>
         <span class="tag" id="pType"></span>
         <img id="pImg" src="" alt="" width="640" height="820">
         <div class="side" role="group" aria-label="View">
@@ -1597,12 +1619,19 @@ var REVIEWS = window.REVIEWS || [];
 
 
 
+
+  (function(){ /* phone: blurred copy of the photo fills the sides */
+    var big=$('pImg'), f=$('pFill'); if(!big||!f) return;
+    function up(){ var u=big.currentSrc||big.getAttribute('src'); if(u) f.style.backgroundImage='url("'+u.replace(/"/g,'%22')+'")'; }
+    new MutationObserver(up).observe(big,{attributes:true,attributeFilter:['src']}); big.addEventListener('load',up);
+  })();
   (function(){ /* swipe the big photo: next/previous view */
     var g=document.querySelector('#productModal .gallery'); if(!g) return; var sx=null, sy=null;
     g.addEventListener('touchstart',function(e){sx=e.touches[0].clientX; sy=e.touches[0].clientY;},{passive:true});
     g.addEventListener('touchend',function(e){ if(sx===null) return; var dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy; sx=null;
       if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)) return;
-      if(!$('vNav').hidden){ (dx<0?$('vNext'):$('vPrev')).click(); return; }
+      if(!$('vNav').hidden){ (dx<0?$('vNext'):$('vPrev')).click(); }
+      return;
       var b=$('sideBack'), f=$('sideFront'); if(!f||f.closest('.side').hidden) return; (b.classList.contains('on')?f:b).click(); });
   })();
   (function(){ /* a Google Form reloads its frame after submit: shrink the box to fit the thank-you note */
@@ -1689,6 +1718,7 @@ var REVIEWS = window.REVIEWS || [];
     Array.prototype.forEach.call($('pSwatches').children,function(b){var on=colourPicked&&b.dataset.c===colour.c;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
     [['sideBack','back'],['sideFront','front']].forEach(function(x){var on=side===x[1];$(x[0]).classList.toggle('on',on);$(x[0]).setAttribute('aria-pressed',on);});
     if(cur.views){var vi=viewIndex(); $('vLabel').textContent=cur.views[vi][1]+'  ·  '+(vi+1)+'/'+cur.views.length; $('pImg').alt=cur.name+', '+colour.name+', '+cur.views[vi][1];}
+    else { var sd=cur.sides||['back','front']; if(sd.length>1){ var si=sd.indexOf(side); if(si<0) si=0; $('vLabel').textContent=(sd[si]==='back'?'Back':'Front')+'  ·  '+(si+1)+'/'+sd.length; } }
   }
   function curSet(){return cur.sets.filter(function(x){return x.k===setK;})[0];}
   function curName(){return cur.names.filter(function(x){return x.k===nameK;})[0];}
@@ -1807,8 +1837,8 @@ var REVIEWS = window.REVIEWS || [];
   function stepView(d){var n=cur.views.length;side=cur.views[(viewIndex()+d+n)%n][0];render();}
   function openProduct(p,fromHash,keepOpen){
     cur=p; side=p.views?p.views[0][0]:(p.sides||['back','front'])[0];
-    document.querySelector('.side').style.display=(p.views||(p.sides||['back','front']).length<2)?'none':'';
-    $('vNav').hidden=!p.views;
+    document.querySelector('.side').style.display='none';
+    $('vNav').hidden=!(p.views||(p.sides||['back','front']).length>1);
     colour=p.colours.filter(function(x){return x.c===p.startColour;})[0]||p.colours[0];
     $('pType').textContent=p.type; $('pName').innerHTML=p.nameHtml; $('pDesc').textContent=p.desc;
     $('pPrice').innerHTML=(p.mrp?'<s class="mrp">'+rupee(p.mrp)+'</s>':'')+rupee(p.price); $('pFit').textContent=p.fit;
@@ -1871,8 +1901,9 @@ var REVIEWS = window.REVIEWS || [];
   }
   $('sideBack').addEventListener('click',function(){side='back';render();});
   $('sideFront').addEventListener('click',function(){side='front';render();});
-  $('vPrev').addEventListener('click',function(){stepView(-1);});
-  $('vNext').addEventListener('click',function(){stepView(1);});
+  function stepAny(d){ if(cur&&cur.views){ stepView(d); return; } side=(side==='back'?'front':'back'); render(); }
+  $('vPrev').addEventListener('click',function(){stepAny(-1);});
+  $('vNext').addEventListener('click',function(){stepAny(1);});
   $('productClose').addEventListener('click',function(){closeProduct();});
   function needChoices(e){
     var miss=missing();
