@@ -2,6 +2,7 @@
 (function(){
   var IDS=["filter-coffee", "coffee-dosa-drama", "one-more-rep", "huge-scoop", "zoro", "luffy", "shankar-nag", "start-tomorrow", "yoga-punching", "yoga-oversized", "tasty-food", "chaya-kudicho", "fav-things", "espresso", "pawsitive-energy", "dino-want-boys", "dino-want-girls", "smile-boys", "smile-girls", "beep-boys", "beep-girls", "here-comes-trouble", "here-comes-trouble-boys", "ellie-pip-girls", "ellie-pip-boys", "dino-family", "happy-abc-book"];
   function product(){
+    var pg=window.PAGES||{}; for(var k in pg) if(pg[k]===location.pathname) return k;
     var h=decodeURIComponent(location.hash.replace('#','')).split(/[?&]/)[0];
     if(IDS.indexOf(h)>-1) return h;
     var ld=document.querySelector('script[type="application/ld+json"]');

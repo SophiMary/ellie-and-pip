@@ -990,6 +990,37 @@ function colours(){
     return o;
   });
 }
+/* Each product's own page. Opening a popup shows this address, so a copied or shared link previews the right tee.
+   Add a line here for every new product. */
+var PAGES = {
+  "filter-coffee": "/filter-coffee-t-shirt/",
+  "coffee-dosa-drama": "/coffee-dosa-drama-t-shirt/",
+  "one-more-rep": "/one-more-rep-t-shirt/",
+  "huge-scoop": "/give-me-a-huge-scoop-of-protein-t-shirt/",
+  "zoro": "/zoro-t-shirt/",
+  "luffy": "/luffy-t-shirt/",
+  "shankar-nag": "/shankar-nag-t-shirt/",
+  "start-tomorrow": "/ill-start-tomorrow-t-shirt/",
+  "yoga-punching": "/yoga-crop-top/",
+  "yoga-oversized": "/yoga-oversized-t-shirt/",
+  "tasty-food": "/biryani-t-shirt/",
+  "chaya-kudicho": "/chaya-kudicho-t-shirt/",
+  "fav-things": "/do-more-of-your-fav-things-t-shirt/",
+  "espresso": "/more-espresso-less-depresso-t-shirt/",
+  "pawsitive-energy": "/pawsitive-energy-cat-t-shirt/",
+  "dino-want-boys": "/dino-boys-t-shirt/",
+  "dino-want-girls": "/dino-girls-t-shirt/",
+  "smile-boys": "/my-smile-boys-t-shirt/",
+  "smile-girls": "/my-smile-girls-t-shirt/",
+  "beep-boys": "/beeep-trucks-boys-t-shirt/",
+  "beep-girls": "/beeep-trucks-girls-t-shirt/",
+  "here-comes-trouble": "/here-comes-trouble-girls-t-shirt/",
+  "here-comes-trouble-boys": "/here-comes-trouble-boys-t-shirt/",
+  "ellie-pip-girls": "/elephant-girls-t-shirt/",
+  "ellie-pip-boys": "/elephant-boys-t-shirt/",
+  "dino-family": "/dino-family-matching-t-shirts/",
+  "happy-abc-book": "/happy-abc-picture-book/"
+};
 var PRODUCTS = [
   {
     id: "filter-coffee",
@@ -1938,7 +1969,7 @@ var REVIEWS = window.REVIEWS || [];
           openProduct(m,true,true);
           if(keepSize&&m.sizes.indexOf(keepSize)>-1) size=keepSize;
           var mc=keepCol&&m.colours.filter(function(x){return x.name===keepCol;})[0]; if(mc){colour=mc;colourPicked=true;}
-          render(); try{history.replaceState(null,'',HERE+'#'+m.id);}catch(e){}
+          render(); try{history.replaceState(history.state,'',PAGES[m.id]);}catch(e){} pageMeta(m);
           var nb=Array.prototype.filter.call($('pKidFits').children,function(x){return x.textContent===(m.fitK==='girl'?'Girl':'Boy');})[0]; if(nb) nb.focus(); });
         kb.appendChild(b);});
     }
@@ -1946,15 +1977,26 @@ var REVIEWS = window.REVIEWS || [];
     if(keepOpen) return;
     lastFocus=document.activeElement; pm.hidden=false; document.body.style.overflow='hidden'; $('productClose').focus();
     if(!keepOpen){ var sc2=document.querySelectorAll('#productModal .product-card, #productModal .pm-info'); for(var q2=0;q2<sc2.length;q2++) sc2[q2].scrollTop=0; }
-    if(!fromHash && location.hash!=='#'+p.id){ try{history.pushState({ep:'p'},'',HERE+'#'+p.id); pushedP=true;}catch(e){} }
+    if(location.pathname!==PAGES[p.id]){ try{
+      if(fromHash) history.replaceState({ep:'p'},'',PAGES[p.id]); else { history.pushState({ep:'p'},'',PAGES[p.id]); pushedP=true; }
+    }catch(e){} }
+    pageMeta(p); wasPage=true;
   }
-  var pushedP=false, skipHash=false;
+  var pushedP=false, pathMoved=false, homeTitle=document.title, canon=document.querySelector('link[rel="canonical"]'), homeCanon=canon&&canon.href, tmpBase=null;
+  /* While a popup is open the address is the product's page: keep title, canonical (used by phone share sheets) and relative image paths in step. */
+  function pageMeta(p){
+    document.title=p?p.name+' | Ellie & Pip':homeTitle;
+    if(canon) canon.href=p?'https://ellieandpip.co.in'+PAGES[p.id]:homeCanon;
+    if(p&&!tmpBase&&!document.querySelector('base')){ tmpBase=document.createElement('base'); tmpBase.href='/'; document.head.insertBefore(tmpBase,document.head.firstChild); }
+    if(!p&&tmpBase){ tmpBase.remove(); tmpBase=null; }
+  }
   function closeProduct(viaBack){
     var sc=document.querySelectorAll('#productModal .product-card, #productModal .pm-info'); for(var q=0;q<sc.length;q++) sc[q].scrollTop=0;
     pm.hidden=true; document.body.style.overflow='';
     if(viaBack===true){ pushedP=false; }
-    else if(pushedP){ pushedP=false; skipHash=true; history.back(); }
-    else if(location.hash){ try{history.replaceState(null,'',COLL?HERE:SEC_HASH[curSec]);}catch(e){} }
+    else if(pushedP){ pushedP=false; history.back(); }
+    else { try{history.replaceState(null,'',COLL?HERE:HERE+SEC_HASH[curSec]);}catch(e){} }
+    pageMeta(null);
     if(lastFocus) lastFocus.focus();
   }
   $('sideBack').addEventListener('click',function(){side='back';render();});
@@ -2046,7 +2088,7 @@ var REVIEWS = window.REVIEWS || [];
   })();
 
   function fromHash(){
-    if(skipHash){ skipHash=false; return; }
+    if(pathMoved){ pathMoved=false; return; }
     var id=decodeURIComponent(location.hash.replace('#','')).split(/[?&]/)[0];
     if(!pm.hidden && !PRODUCTS.some(function(x){return x.id===id;})){ closeProduct(true); return; }
     if(!COLL && id==='books'){ location.replace('/books/'); return; }
@@ -2056,6 +2098,15 @@ var REVIEWS = window.REVIEWS || [];
     if(p && !COLL && KIDS.indexOf(p.id)>-1 && p.id!=='dino-family') setSection('kids');
     if(p && pm.hidden) openProduct(p,true);
   }
+  /* Back/forward between the shop and a product address. */
+  window.addEventListener('popstate',function(){
+    var p=PRODUCTS.filter(function(x){return PAGES[x.id]===location.pathname;})[0];
+    if(p){ if(pm.hidden){ openProduct(p,true); pushedP=true; moved(); } }
+    else { if(!pm.hidden) closeProduct(true); if(wasPage) moved(); }
+    wasPage=!!p;
+  });
+  var wasPage=false;
+  function moved(){ pathMoved=true; setTimeout(function(){pathMoved=false;},0); }
   window.addEventListener('hashchange',fromHash); fromHash();
 })();
 </script>
