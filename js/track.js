@@ -1,6 +1,6 @@
 /* Sends WhatsApp / Instagram taps through /go/<wa|ig>/<product>/ so Cloudflare Web Analytics counts them as page views. */
 (function(){
-  var IDS=["filter-coffee", "coffee-dosa-drama", "huge-scoop", "zoro", "luffy", "shankar-nag", "start-tomorrow", "yoga-punching", "yoga-oversized", "tasty-food", "chaya-kudicho", "fav-things", "espresso", "pawsitive-energy", "dino-want-boys", "dino-want-girls", "smile-boys", "smile-girls", "beep-boys", "beep-girls", "here-comes-trouble", "here-comes-trouble-boys", "ellie-pip-girls", "ellie-pip-boys", "dino-family", "happy-abc-book"];
+  var IDS=["filter-coffee", "coffee-dosa-drama", "one-more-rep", "huge-scoop", "zoro", "luffy", "shankar-nag", "start-tomorrow", "yoga-punching", "yoga-oversized", "tasty-food", "chaya-kudicho", "fav-things", "espresso", "pawsitive-energy", "dino-want-boys", "dino-want-girls", "smile-boys", "smile-girls", "beep-boys", "beep-girls", "here-comes-trouble", "here-comes-trouble-boys", "ellie-pip-girls", "ellie-pip-boys", "dino-family", "happy-abc-book"];
   function product(){
     var h=decodeURIComponent(location.hash.replace('#','')).split(/[?&]/)[0];
     if(IDS.indexOf(h)>-1) return h;

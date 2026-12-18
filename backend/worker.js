@@ -10,6 +10,7 @@
 const PRICES = {
  "filter-coffee": 699,
  "coffee-dosa-drama": 699,
+ "one-more-rep": 699,
  "huge-scoop": 579,
  "zoro": 699,
  "luffy": 649,
@@ -46,6 +47,7 @@ const PRICES = {
 const NAMES = {
  "filter-coffee": "Filter Coffee Tee",
  "coffee-dosa-drama": "Coffee, Dosa & Drama Oversized T-Shirt",
+ "one-more-rep": "One More Rep Oversized T-Shirt",
  "huge-scoop": "Give Me A HUGe Scoop Of Protein Oversized T-Shirt",
  "zoro": "Roronoa Zoro Oversized T-Shirt",
  "luffy": "Monkey D. Luffy Oversized T-Shirt",
