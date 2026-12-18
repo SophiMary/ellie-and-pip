@@ -5,7 +5,9 @@
 //   RZP_WEBHOOK_SECRET (secret, optional) the secret you type when creating the Razorpay webhook
 //   SHEET_URL        your Google Apps Script web-app URL
 //   SHEET_TOKEN      (secret) any long random word; same as TOKEN in the Apps Script
-// Prices live here so nobody can change them in the browser. Update when you change prices.
+// Prices and names come from the website's own prices.json, fetched here on the server, so nobody can change them in the browser.
+// New tees and price changes need no update here. The lists below are only a backup for when the website can't be reached.
+const PRICES_URL = 'https://ellieandpip.co.in/prices.json';
 
 const PRICES = {
  "filter-coffee": 699,
@@ -73,7 +75,18 @@ const NAMES = {
  "dino-family": "Dino Family Tees",
  "happy-abc-book": "Let's Sing Our Happy ABC with Ellie & Pip"
 };
-const COUPONS = { KERALA10: 10, HELLOWORLD10: 10 };          // code: % off
+// Coupon codes come from the website's coupons.json ({"CODE": percent}). Edit that file on GitHub; no update needed here. Max 50%.
+const COUPONS_URL = 'https://ellieandpip.co.in/coupons.json';
+async function couponPct(code) {
+  code = String(code || '').trim().toUpperCase();
+  if (!code) return 0;
+  try {
+    const r = await fetch(COUPONS_URL, { cf: { cacheTtl: 60, cacheEverything: true }, signal: AbortSignal.timeout(4000) });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const list = await r.json(), pct = Object.hasOwn(list, code) ? list[code] : 0;
+    return Number.isInteger(pct) && pct >= 1 && pct <= 50 ? pct : 0;
+  } catch (e) { console.log('coupons.json error', e.message); return 0; }
+}
 const COD_FEE = 70, MAX_QTY = 5;
 const ORIGINS = ['https://ellieandpip.co.in', 'https://www.ellieandpip.co.in', 'http://localhost:8844'];
 
@@ -86,7 +99,7 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
     try {
       if (url.pathname === '/api/coupon') {
-        const pct = COUPONS[(url.searchParams.get('code') || '').trim().toUpperCase()];
+        const pct = await couponPct(url.searchParams.get('code'));
         return json(pct ? { ok: true, pct } : { ok: false });
       }
       if (url.pathname === '/api/order' && req.method === 'POST') return json(await createOrder(await req.json(), env, ctx));
@@ -99,11 +112,27 @@ export default {
   }
 };
 
-function priceFor(item) {
-  const p = PRICES[item.id];
+const okPrice = p => Number.isInteger(p) && p >= 1 && p <= 20000;
+async function product(id) {
+  id = String(id || '');
+  try {
+    const r = await fetch(PRICES_URL, { cf: { cacheTtl: 60, cacheEverything: true }, signal: AbortSignal.timeout(4000) });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const list = await r.json(), x = Object.hasOwn(list, id) ? list[id] : null;
+    if (!x) return { price: null, name: id };
+    const all = typeof x.price === 'object' && x.price ? Object.values(x.price) : [x.price];
+    if (!all.length || !all.every(okPrice)) throw new Error('bad price for ' + id);
+    return { price: x.price, name: clean(x.name, 120) || id };
+  } catch (e) {
+    console.log('prices.json error', e.message);
+    return { price: Object.hasOwn(PRICES, id) ? PRICES[id] : null, name: NAMES[id] || id };
+  }
+}
+
+function priceFor(p, item) {
   if (p == null) throw new Error('This product is not available');
   if (typeof p === 'number') return p;
-  const s = p[(item.meta || {}).set];
+  const k = String((item.meta || {}).set), s = Object.hasOwn(p, k) ? p[k] : null;
   if (s == null) throw new Error('Please pick a set');
   return s;
 }
@@ -123,13 +152,13 @@ function checkCustomer(c) {
 
 async function createOrder(b, env, ctx) {
   const qty = Math.max(1, Math.min(MAX_QTY, parseInt(b.qty, 10) || 1));
-  const unit = priceFor(b.item || {});
-  const c = checkCustomer(b.customer);
-  const code = clean(b.coupon, 20).toUpperCase(), pct = COUPONS[code] || 0;
+  const item = b.item || {}, c = checkCustomer(b.customer);
+  const prod = await product(item.id), unit = priceFor(prod.price, item);
+  const code = clean(b.coupon, 20).toUpperCase(), pct = await couponPct(code);
   const method = b.method === 'cod' ? 'cod' : 'online';
   const sub = unit * qty, disc = Math.round(sub * pct / 100), total = sub - disc + (method === 'cod' ? COD_FEE : 0);
   const ref = await nextRef(env);
-  const order = { ref, product: NAMES[b.item.id] || b.item.id, options: clean(b.item.opts, 250), qty, unit, coupon: pct ? code : '',
+  const order = { ref, product: prod.name, options: clean(item.opts, 250), qty, unit, coupon: pct ? code : '',
                   discount: disc, total, method, ...c };
   if (method === 'cod') {
     ctx.waitUntil(toSheet(env, { ...order, status: 'COD (to collect)' }));

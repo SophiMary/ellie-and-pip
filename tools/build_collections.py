@@ -26,3 +26,17 @@ for slug, (title, desc) in PAGES.items():
     open(os.path.join(ROOT, slug, 'index.html'), 'w', encoding='utf-8').write(
         t)
     print('built', slug)
+
+# prices.json: the checkout Worker reads this, so new tees and price changes need no Cloudflare update.
+import json
+body = src[src.index('var PRODUCTS = ['):]
+prices = {}
+for block in re.split(r'^    id: ', body, flags=re.M)[1:]:
+    block = block.split('\n  }', 1)[0]
+    pid = json.loads(re.match(r'"[^"]+"', block).group(0))
+    name = json.loads(re.search(r'^    name: ("(?:[^"\\]|\\.)*")', block, re.M).group(1))
+    sets = re.findall(r'\{k:"([^"]+)", label:"[^"]*", price:(\d+)', block)
+    price = {k: int(v) for k, v in sets} if sets else int(re.search(r'^    price: (\d+)', block, re.M).group(1))
+    prices[pid] = {'name': name, 'price': price}
+json.dump(prices, open(os.path.join(ROOT, 'prices.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print('built prices.json', len(prices))

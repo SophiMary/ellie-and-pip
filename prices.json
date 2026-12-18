@@ -1,0 +1,118 @@
+{
+ "filter-coffee": {
+  "name": "Filter Coffee Tee",
+  "price": 699
+ },
+ "coffee-dosa-drama": {
+  "name": "Coffee, Dosa & Drama Oversized T-Shirt",
+  "price": 699
+ },
+ "one-more-rep": {
+  "name": "One More Rep Oversized T-Shirt",
+  "price": 699
+ },
+ "huge-scoop": {
+  "name": "Give Me A HUGe Scoop Of Protein Oversized T-Shirt",
+  "price": 579
+ },
+ "zoro": {
+  "name": "Roronoa Zoro Oversized T-Shirt",
+  "price": 699
+ },
+ "luffy": {
+  "name": "Monkey D. Luffy Oversized T-Shirt",
+  "price": 649
+ },
+ "shankar-nag": {
+  "name": "Shankar Nag Tribute Oversized T-Shirt",
+  "price": 649
+ },
+ "start-tomorrow": {
+  "name": "I'll Start Tomorrow Oversized T-Shirt",
+  "price": 629
+ },
+ "yoga-punching": {
+  "name": "Yoga Because Punching People Is Wrong Crop Top",
+  "price": 529
+ },
+ "yoga-oversized": {
+  "name": "Yoga Because Punching People Is Wrong Oversized T-Shirt",
+  "price": 649
+ },
+ "tasty-food": {
+  "name": "Tasty Food Tee",
+  "price": 699
+ },
+ "chaya-kudicho": {
+  "name": "Chaya Kudicho Tee",
+  "price": 699
+ },
+ "fav-things": {
+  "name": "Do More Of Your Fav Things Tee",
+  "price": 519
+ },
+ "espresso": {
+  "name": "More Espresso Tee",
+  "price": 599
+ },
+ "pawsitive-energy": {
+  "name": "Pawsitive Energy Oversized T-Shirt",
+  "price": 629
+ },
+ "dino-want-boys": {
+  "name": "I Do What I Want Boys Tee",
+  "price": 449
+ },
+ "dino-want-girls": {
+  "name": "I Do What I Want Girls Tee",
+  "price": 449
+ },
+ "smile-boys": {
+  "name": "My Smile Keeps Me Out of Trouble Boys Tee",
+  "price": 449
+ },
+ "smile-girls": {
+  "name": "My Smile Keeps Me Out of Trouble Girls Tee",
+  "price": 449
+ },
+ "beep-boys": {
+  "name": "BEEEP Let's Do It Boys Tee",
+  "price": 449
+ },
+ "beep-girls": {
+  "name": "BEEEP Let's Do It Girls Tee",
+  "price": 449
+ },
+ "here-comes-trouble": {
+  "name": "Here Comes Trouble Girls Tee",
+  "price": 449
+ },
+ "here-comes-trouble-boys": {
+  "name": "Here Comes Trouble Boys Tee",
+  "price": 449
+ },
+ "ellie-pip-girls": {
+  "name": "Ellie & Pip Girls Tee",
+  "price": 449
+ },
+ "ellie-pip-boys": {
+  "name": "Ellie & Pip Boys Tee",
+  "price": 449
+ },
+ "dino-family": {
+  "name": "Dino Family Tees",
+  "price": {
+   "family": 1399,
+   "family4": 1699,
+   "momkid": 949,
+   "dadkid": 949,
+   "mom": 599,
+   "dad": 599,
+   "kid": 449
+  }
+ },
+ "happy-abc-book": {
+  "name": "Let's Sing Our Happy ABC with Ellie & Pip",
+  "price": 300
+ }
+}
