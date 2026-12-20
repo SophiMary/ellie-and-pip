@@ -8,9 +8,11 @@ window.REVIEWS = [
     photo: "img/review-aswini-chat.webp", photoLabel: "Her Instagram messages to us",
     photoAlt: "Aswini\u2019s Instagram messages: she loved the colour, the softness of the material and the print quality",
     text: "Opened the product and really loved the colour, the softness of the material and the quality of the printing. It's definitely a really good one. Thanks for the print that suits my character \uD83D\uDE1D" },
-  { id: "filter-coffee", name: "Priyanka", product: "Filter Coffee Tee · Pink",
-    photo: "img/review-3-chat.webp", photoLabel: "Our WhatsApp chat", photoAlt: "WhatsApp chat: \u201cIt looks good. I will share picture when i style it\u201d, then \u201cFit is good, thanks for suggesting xs\u201d",
-    text: "It looks good \u2014 I will share picture when i style it",
+  { id: "filter-coffee", name: "Priyanka", product: "Filter Coffee Tee \u00B7 Pink",
+    photo: "img/coffee-pink-back.webp", photoLabel: "Wearing it", photoAlt: "Priyanka wearing the pink Filter Coffee tee, pointing at the back print",
+    chat: "img/review-priyanka-photos.webp", chatLabel: "Her message to us", chatAlt: "Priyanka\u2019s message with three photos of her in the tee: \u201cFinally, its very comfy and cool. Thanks Sophie\u201d",
+    chat2: "img/review-3-chat.webp", chat2Label: "Our WhatsApp chat", chat2Alt: "WhatsApp chat: \u201cFit is good, thanks for suggesting XS\u201d",
+    text: "Finally, its very comfy and cool. Thanks Sophie",
     laterLabel: "On the fit", later: "Fit is good, thanks for suggesting XS \uD83D\uDE1D" },
   { id: "coffee-dosa-drama", name: "Hari Priya", product: "Coffee, Dosa & Drama Tee \u00B7 Beige",
     photo: "img/review-haripriya.webp", photoLabel: "Her reel and Instagram message",
@@ -49,7 +51,7 @@ window.EPReviews = (function(){
     var rs=list(id); if(!rs.length) return; css();
     var ov=document.createElement('div'); ov.className='eprv-ov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-label','Customer reviews');
     ov.innerHTML='<div class="eprv-box"><div class="eprv-hd"><h3>What customers say</h3><button type="button" class="eprv-x" aria-label="Close">×</button></div><div class="eprv-body">'+
-      rs.map(function(r){var im=[[r.photo,r.photoAlt||('Review from '+r.name)]].concat(r.chat?[[r.chat,r.chatAlt||(r.name+'\u2019s chat with us')]]:[]).filter(function(x){return x[0];});
+      rs.map(function(r){var im=[[r.photo,r.photoAlt||('Review from '+r.name)]].concat(r.chat?[[r.chat,r.chatAlt||(r.name+'\u2019s chat with us')]]:[]).concat(r.chat2?[[r.chat2,r.chat2Alt||(r.name+'\u2019s chat with us')]]:[]).filter(function(x){return x[0];});
         return '<div class="eprv-c">'+(im.length?'<div class="eprv-sl">'+im.map(function(x){return '<img src="/'+x[0]+'" alt="'+esc(x[1])+'" loading="lazy">';}).join('')+'</div>'+
           (im.length>1?'<div class="eprv-dots">'+im.map(function(_,i){return '<i'+(i?'':' class="on"')+'></i>';}).join('')+'<span>Swipe for more</span></div>':''):'')+
         '<p>“'+esc(r.text)+'”</p><b>'+esc(r.name)+'</b><small>'+esc(r.product)+'</small></div>';}).join('')+'</div></div>';
