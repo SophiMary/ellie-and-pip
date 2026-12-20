@@ -1037,10 +1037,13 @@ var PRODUCTS = [
     chart: "oversized",
     startColour: "2",
     cover: "img/coffee-photo-back.webp",
-    photos: [["img/coffee-photo-back.webp","Back print, worn"],["img/cover-coffee.webp","Back print at sunset"],["img/coffee-photo-front.webp","Pocket print with davara-tumbler"],["img/coffee-photo-back-closeup.webp","Back print close-up"],["img/review-sudeep.webp","White tee, worn by a customer"],["img/review-3-photo.webp","Pink tee, a customer\u2019s unboxing photo"]],
+    photos: [["img/coffee-pink-back.webp","Pink, back print, worn by Priyanka"],["img/coffee-pink-front.webp","Pink, pocket print, worn by Priyanka"],["img/coffee-pink-pocket.webp","Pink, worn by Priyanka"],["img/coffee-photo-back.webp","Back print, worn"],["img/cover-coffee.webp","Back print at sunset"],["img/coffee-photo-front.webp","Pocket print with davara-tumbler"],["img/coffee-photo-back-closeup.webp","Back print close-up"],["img/review-sudeep.webp","White tee, worn by a customer"],["img/review-3-photo.webp","Pink tee, a customer\u2019s unboxing photo"]],
     colours: colours("1", "4", "45", "49", "51", "2", "3"),
+    views: [["design","Design"],["back","Back"],["front","Front"]],
     image: function(c, side){
+      if (side === "design") return "img/coffee-design-" + c + ".webp";
       if (c === "2") return side === "back" ? "img/coffee-photo-back.webp" : "img/coffee-photo-front.webp"; // black: real photos
+      if (c === "45") return side === "back" ? "img/coffee-pink-back.webp" : "img/coffee-pink-pocket.webp"; // pink: worn by Priyanka
       return "img/tee-" + c + "-" + side + ".webp";
     }
   },
