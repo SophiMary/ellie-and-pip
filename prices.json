@@ -1,6 +1,6 @@
 {
  "filter-coffee": {
-  "name": "Filter Coffee Tee",
+  "name": "Filter Coffee T-Shirt",
   "price": 699
  },
  "coffee-dosa-drama": {
@@ -23,6 +23,10 @@
   "name": "Monkey D. Luffy Oversized T-Shirt",
   "price": 649
  },
+ "namma-karnataka": {
+  "name": "Namma Karnataka Map Oversized T-Shirt",
+  "price": 679
+ },
  "shankar-nag": {
   "name": "Shankar Nag Tribute Oversized T-Shirt",
   "price": 649
@@ -40,19 +44,19 @@
   "price": 649
  },
  "tasty-food": {
-  "name": "Tasty Food Tee",
+  "name": "Tasty Food T-Shirt",
   "price": 699
  },
  "chaya-kudicho": {
-  "name": "Chaya Kudicho Tee",
+  "name": "Chaya Kudicho T-Shirt",
   "price": 699
  },
  "fav-things": {
-  "name": "Do More Of Your Fav Things Tee",
+  "name": "Do More Of Your Fav Things T-Shirt",
   "price": 519
  },
  "espresso": {
-  "name": "More Espresso Tee",
+  "name": "More Espresso T-Shirt",
   "price": 599
  },
  "pawsitive-energy": {
@@ -60,47 +64,47 @@
   "price": 629
  },
  "dino-want-boys": {
-  "name": "I Do What I Want Boys Tee",
+  "name": "I Do What I Want Boys T-Shirt",
   "price": 449
  },
  "dino-want-girls": {
-  "name": "I Do What I Want Girls Tee",
+  "name": "I Do What I Want Girls T-Shirt",
   "price": 449
  },
  "smile-boys": {
-  "name": "My Smile Keeps Me Out of Trouble Boys Tee",
+  "name": "My Smile Keeps Me Out of Trouble Boys T-Shirt",
   "price": 449
  },
  "smile-girls": {
-  "name": "My Smile Keeps Me Out of Trouble Girls Tee",
+  "name": "My Smile Keeps Me Out of Trouble Girls T-Shirt",
   "price": 449
  },
  "beep-boys": {
-  "name": "BEEEP Let's Do It Boys Tee",
+  "name": "BEEEP Let's Do It Boys T-Shirt",
   "price": 449
  },
  "beep-girls": {
-  "name": "BEEEP Let's Do It Girls Tee",
+  "name": "BEEEP Let's Do It Girls T-Shirt",
   "price": 449
  },
  "here-comes-trouble": {
-  "name": "Here Comes Trouble Girls Tee",
+  "name": "Here Comes Trouble Girls T-Shirt",
   "price": 449
  },
  "here-comes-trouble-boys": {
-  "name": "Here Comes Trouble Boys Tee",
+  "name": "Here Comes Trouble Boys T-Shirt",
   "price": 449
  },
  "ellie-pip-girls": {
-  "name": "Ellie & Pip Girls Tee",
+  "name": "Ellie & Pip Girls T-Shirt",
   "price": 449
  },
  "ellie-pip-boys": {
-  "name": "Ellie & Pip Boys Tee",
+  "name": "Ellie & Pip Boys T-Shirt",
   "price": 449
  },
  "dino-family": {
-  "name": "Dino Family Tees",
+  "name": "Dino Family T-Shirts",
   "price": {
    "family": 1399,
    "family4": 1699,
