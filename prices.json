@@ -3,6 +3,10 @@
   "name": "Filter Coffee T-Shirt",
   "price": 699
  },
+ "namma-karnataka": {
+  "name": "Namma Karnataka Map Oversized T-Shirt",
+  "price": 679
+ },
  "coffee-dosa-drama": {
   "name": "Coffee, Dosa & Drama Oversized T-Shirt",
   "price": 699
@@ -22,10 +26,6 @@
  "luffy": {
   "name": "Monkey D. Luffy Oversized T-Shirt",
   "price": 649
- },
- "namma-karnataka": {
-  "name": "Namma Karnataka Map Oversized T-Shirt",
-  "price": 679
  },
  "shankar-nag": {
   "name": "Shankar Nag Tribute Oversized T-Shirt",
