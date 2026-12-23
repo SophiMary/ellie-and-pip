@@ -6,9 +6,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://ellieandpip.co.in'
 PAGES = {
   'grown-ups': ('Grown-ups T-Shirts | Ellie & Pip, Bengaluru',
-                'Oversized slogan tees for grown-ups: Filter Coffee, Chaya Kudicho, Namma Bengaluru, anime and moods & memes. 180 GSM cotton, printed fresh in Bengaluru. COD available.'),
+                'Oversized slogan T-shirts for grown-ups: Filter Coffee, Chaya Kudicho, Namma Bengaluru, anime and moods & memes. 180 GSM cotton, printed fresh in Bengaluru. COD available.'),
   'kids':      ('Kids T-Shirts | Ellie & Pip, Bengaluru',
-                'Cute kids tees for girls and boys, 0-12 months to 13 years, plus Dino Family matching sets. Printed fresh in Bengaluru. COD available.'),
+                'Cute kids T-shirts for girls and boys, 0-12 months to 13 years, plus Dino Family matching sets. Printed fresh in Bengaluru. COD available.'),
   'books':     ('Kids Books | Ellie & Pip, Bengaluru',
                 'Picture books for little ones from Ellie & Pip, including the Happy ABC book.'),
 }
@@ -27,7 +27,7 @@ for slug, (title, desc) in PAGES.items():
         t)
     print('built', slug)
 
-# prices.json: the checkout Worker reads this, so new tees and price changes need no Cloudflare update.
+# prices.json: the checkout Worker reads this, so new T-shirts and price changes need no Cloudflare update.
 import json
 body = src[src.index('var PRODUCTS = ['):]
 prices = {}

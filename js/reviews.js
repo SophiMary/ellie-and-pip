@@ -1,31 +1,31 @@
 /* Customer reviews: shown on the homepage, in the shop popup and on each product page. Add new ones here. */
 window.REVIEWS = [
-  { id: "filter-coffee", name: "Sudeep", product: "Filter Coffee Tee · White", photo: "img/review-sudeep-story.webp", chat: "img/review-sudeep-chat.webp",
-    photoAlt: "Sudeep\u2019s Instagram story: wearing the white Filter Coffee tee with his cat, tagging @ellie_n_pip",
+  { id: "filter-coffee", name: "Sudeep", product: "Filter Coffee T-Shirt · White", photo: "img/review-sudeep-story.webp", chat: "img/review-sudeep-chat.webp",
+    photoAlt: "Sudeep\u2019s Instagram story: wearing the white Filter Coffee T-shirt with his cat, tagging @ellie_n_pip",
     text: "Got the t-shirt, fits well \uD83D\uDE04 Going to go have filter coffee. Thank you for the cool print!",
     later: "Also whatever material u used it's really nice on the skin" },
-  { id: "start-tomorrow", name: "Aswini", product: "I'll Start Tomorrow Tee · Pink",
+  { id: "start-tomorrow", name: "Aswini", product: "I'll Start Tomorrow T-Shirt · Pink",
     photo: "img/review-aswini-chat.webp", photoLabel: "Her Instagram messages to us",
     photoAlt: "Aswini\u2019s Instagram messages: she loved the colour, the softness of the material and the print quality",
     text: "Opened the product and really loved the colour, the softness of the material and the quality of the printing. It's definitely a really good one. Thanks for the print that suits my character \uD83D\uDE1D" },
-  { id: "filter-coffee", name: "Priyanka", product: "Filter Coffee Tee \u00B7 Pink",
-    photo: "img/coffee-pink-back.webp", photoLabel: "Wearing it", photoAlt: "Priyanka wearing the pink Filter Coffee tee, pointing at the back print",
-    chat: "img/review-priyanka-photos.webp", chatLabel: "Her message to us", chatAlt: "Priyanka\u2019s message with three photos of her in the tee: \u201cFinally, its very comfy and cool. Thanks Sophie\u201d",
+  { id: "filter-coffee", name: "Priyanka", product: "Filter Coffee T-Shirt \u00B7 Pink",
+    photo: "img/coffee-pink-back.webp", photoLabel: "Wearing it", photoAlt: "Priyanka wearing the pink Filter Coffee T-shirt, pointing at the back print",
+    chat: "img/review-priyanka-photos.webp", chatLabel: "Her message to us", chatAlt: "Priyanka\u2019s message with three photos of her in the T-shirt: \u201cFinally, its very comfy and cool. Thanks Sophie\u201d",
     chat2: "img/review-3-chat.webp", chat2Label: "Our WhatsApp chat", chat2Alt: "WhatsApp chat: \u201cFit is good, thanks for suggesting XS\u201d",
     text: "Finally, its very comfy and cool. Thanks Sophie",
     laterLabel: "On the fit", later: "Fit is good, thanks for suggesting XS \uD83D\uDE1D" },
-  { id: "coffee-dosa-drama", name: "Hari Priya", product: "Coffee, Dosa & Drama Tee \u00B7 Beige",
+  { id: "coffee-dosa-drama", name: "Hari Priya", product: "Coffee, Dosa & Drama T-Shirt \u00B7 Beige",
     photo: "img/review-haripriya.webp", photoLabel: "Her reel and Instagram message",
-    photoAlt: "Hari Priya wearing the beige Coffee, Dosa & Drama tee in her Instagram reel, with her message: \u201cHey! I really liked the T-shirt\u201d",
+    photoAlt: "Hari Priya wearing the beige Coffee, Dosa & Drama T-shirt in her Instagram reel, with her message: \u201cHey! I really liked the T-shirt\u201d",
     text: "Hey! I really liked the T-shirt" },
-  { id: "here-comes-trouble", name: "Baby Trisha", product: "Here Comes Trouble Girls Tee \u00B7 Navy",
+  { id: "here-comes-trouble", name: "Baby Trisha", product: "Here Comes Trouble Girls T-Shirt \u00B7 Navy",
     photo: "img/trouble-photo-trisha.webp", chat: "img/review-trisha-chat.webp",
-    photoAlt: "Baby Trisha wearing the navy Here Comes Trouble tee",
+    photoAlt: "Baby Trisha wearing the navy Here Comes Trouble T-shirt",
     chatAlt: "Her Instagram message: the fabric is really good, she loves the print, the quality looks lovely and her daughter liked it too",
     text: "The fabric is really good, and I absolutely love the print! The quality looks lovely, and my daughter liked it too \u2764\uFE0F" }
 ];
 
-/* Reviews popup: EPReviews.link(productId) gives a one-line link; tapping it opens all reviews for that tee. */
+/* Reviews popup: EPReviews.link(productId) gives a one-line link; tapping it opens all reviews for that T-shirt. */
 window.EPReviews = (function(){
   function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
   function css(){

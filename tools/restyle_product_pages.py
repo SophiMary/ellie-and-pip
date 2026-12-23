@@ -1,4 +1,4 @@
-"""Apply the app-style layout to every product page (/<tee>/index.html). Safe to run again."""
+"""Apply the app-style layout to every product page (/<T-shirt>/index.html). Safe to run again."""
 import glob, os, re
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NAV='<nav><a href="/grown-ups/">Grown-ups</a><a href="/kids/">Kids</a><a href="/books/">Books</a></nav>'
