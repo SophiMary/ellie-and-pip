@@ -955,7 +955,7 @@ html body .pm .gallery .vnav #vLabel{min-width:96px;text-align:center;font-weigh
   </div>
 </div>
 
-<script src="/js/reviews.js?v=6"></script>
+<script src="/js/reviews.js?v=7"></script>
 <script>
 /* ===== PRODUCTS: add a new product by adding one entry here ===== */
 var SIZE_CHARTS = {
@@ -1079,9 +1079,10 @@ var PRODUCTS = [
     views: [["back","Back print"],["front","Pocket print"]],
     startColour: "1",
     cover: "img/cover-drama.webp",
-    photos: [["img/drama-photo-back-worn.webp","Back print, worn by Hari Priya"]],
+    photos: [["img/drama-bhagya-back.webp","Black, back print, worn by Bhagya"],["img/drama-bhagya-front.webp","Black, pocket print, worn by Bhagya"],["img/drama-bhagya-sit.webp","Black, worn by Bhagya"],["img/drama-bhagya-sit2.webp","Black, worn by Bhagya"],["img/drama-photo-back-worn.webp","Back print, worn by Hari Priya"]],
     colours: colours("1", "45", "51", "2", "3"),
-    image: function(c, view){ return "img/drama-" + c + "-" + view + ".webp"; }
+    image: function(c, view){ if (c === "2") return view === "back" ? "img/drama-bhagya-back.webp" : "img/drama-bhagya-front.webp"; // black: worn by Bhagya
+      return "img/drama-" + c + "-" + view + ".webp"; }
   },
   {
     id: "one-more-rep",

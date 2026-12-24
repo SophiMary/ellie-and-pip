@@ -78,7 +78,7 @@ document.getElementById('dm').addEventListener('click',function(e){e.preventDefa
  EPCheckout.open({id:ld.sku,name:ld.name,opts:book?'Book · 1 copy':col+' · Size '+size,price:+ld.offers.price,img:(document.getElementById('mi')||{}).src,meta:{colour:col,size:size}});
 });
 </script>
-<script src="/js/reviews.js?v=6"></script>
+<script src="/js/reviews.js?v=7"></script>
 <script>
 (function(){var ld=JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent);
 var box=document.getElementById('rvBox'), l=box&&window.EPReviews&&EPReviews.link(ld.sku); if(!l) return; box.appendChild(l); box.hidden=false;})();

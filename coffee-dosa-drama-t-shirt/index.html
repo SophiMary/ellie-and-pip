@@ -49,12 +49,12 @@ footer{text-align:center;font-size:13px;padding:24px;border-top:1px solid #F3D9D
 <p class="hint" id="hint">Pick a colour and size to order</p></div>
 <p class="desc">For everyone whose best gossip happens over a darshini breakfast. A smirking tumbler on the pocket who clearly knows something, and &quot;Coffee, Dosa &amp; Drama&quot; across the back with the whole gang: two gossiping tumblers and a crispy masala dosa. Strong coffee. Crispy dosa. Hot gossip.</p>
 <p class="perk">Printed fresh for your order and shipped across India</p>
-<dl class="specs"><div><dt>Fabric</dt><dd>100% cotton, 180 GSM. Structured drape without the bulk.</dd></div><div><dt>Fit</dt><dd>Unisex oversized, with extra length and a dropped sleeve.</dd></div><div><dt>Print</dt><dd>Pocket and back print in durable DTF, made fresh for your order.</dd></div><div><dt>Care</dt><dd>Wash inside out in cold water. Do not iron directly on the print. Do not tumble dry.</dd></div></dl><h2 class="sub">Real photos</h2><div class="real"><img src="/img/drama-photo-back-worn.webp" alt="Back print, worn by Hari Priya" loading="lazy" style="object-fit:contain;background:#F1F1F1"></div>
+<dl class="specs"><div><dt>Fabric</dt><dd>100% cotton, 180 GSM. Structured drape without the bulk.</dd></div><div><dt>Fit</dt><dd>Unisex oversized, with extra length and a dropped sleeve.</dd></div><div><dt>Print</dt><dd>Pocket and back print in durable DTF, made fresh for your order.</dd></div><div><dt>Care</dt><dd>Wash inside out in cold water. Do not iron directly on the print. Do not tumble dry.</dd></div></dl><h2 class="sub">Real photos</h2><div class="real"><img src="/img/drama-bhagya-back.webp" alt="Black, back print, worn by Bhagya" loading="lazy"><img src="/img/drama-bhagya-front.webp" alt="Black, pocket print, worn by Bhagya" loading="lazy"><img src="/img/drama-bhagya-sit.webp" alt="Black, worn by Bhagya" loading="lazy"><img src="/img/drama-bhagya-sit2.webp" alt="Black, worn by Bhagya" loading="lazy"><img src="/img/drama-photo-back-worn.webp" alt="Back print, worn by Hari Priya" loading="lazy" style="object-fit:contain;background:#F1F1F1"></div>
 <section class="rv" id="rvBox" hidden></section>
 </div></main>
 <footer class="ft"><img src="/img/logo.webp" alt="Ellie &amp; Pip"><p class="tg">Little things, big love</p><span style="opacity:.8">Made with love in Bengaluru, India</span><div class="fl"><a href="https://instagram.com/ellie_n_pip">Instagram</a><a class="w" href="https://wa.me/918892181354?text=Hi%20Ellie%20%26%20Pip!">WhatsApp</a><a href="mailto:support@ellieandpip.co.in">Email us</a></div><p class="lg">Ellie &amp; Pip is owned and run by Sophia Mary, Bengaluru. Online payments are received in her name.<br><a href="/contact/">Contact</a> · <a href="/shipping-policy/">Shipping</a> · <a href="/refund-policy/">Refunds</a> · <a href="/terms/">Terms</a> · <a href="/privacy-policy/">Privacy</a></p></footer>
 <script>
-var IM={"1": ["img/drama-1-back.webp", "img/drama-1-front.webp"], "2": ["img/drama-2-back.webp", "img/drama-2-front.webp"], "3": ["img/drama-3-back.webp", "img/drama-3-front.webp"], "45": ["img/drama-45-back.webp", "img/drama-45-front.webp"], "51": ["img/drama-51-back.webp", "img/drama-51-front.webp"]},CC='1',V=0,mi=document.getElementById('mi');
+var IM={"1": ["img/drama-1-back.webp", "img/drama-1-front.webp"], "2": ["img/drama-bhagya-back.webp", "img/drama-bhagya-front.webp"], "3": ["img/drama-3-back.webp", "img/drama-3-front.webp"], "45": ["img/drama-45-back.webp", "img/drama-45-front.webp"], "51": ["img/drama-51-back.webp", "img/drama-51-front.webp"]},CC='1',V=0,mi=document.getElementById('mi');
 function img(){var l=IM[CC];if(l&&l[V])mi.src='/'+l[V];}
 document.querySelectorAll('.vt button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.vt button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');V=+b.dataset.v;img();}});
 var wa=document.getElementById('wa'),cn=document.getElementById('cn'),sn=document.getElementById('sn'),C='',S='';
@@ -78,7 +78,7 @@ document.getElementById('dm').addEventListener('click',function(e){e.preventDefa
  EPCheckout.open({id:ld.sku,name:ld.name,opts:book?'Book · 1 copy':col+' · Size '+size,price:+ld.offers.price,img:(document.getElementById('mi')||{}).src,meta:{colour:col,size:size}});
 });
 </script>
-<script src="/js/reviews.js?v=6"></script>
+<script src="/js/reviews.js?v=7"></script>
 <script>
 (function(){var ld=JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent);
 var box=document.getElementById('rvBox'), l=box&&window.EPReviews&&EPReviews.link(ld.sku); if(!l) return; box.appendChild(l); box.hidden=false;})();
