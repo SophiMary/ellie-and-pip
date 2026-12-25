@@ -1079,7 +1079,7 @@ var PRODUCTS = [
     startColour: "51",
     cover: "img/cover-sadhya.webp",
     colours: colours("51", "49", "45", "4", "1", "3", "2"),
-    image: function(c, view){ return "img/sadhya-" + c + "-" + view + ".webp"; }
+    image: function(c, view){ return "img/sadhya-" + c + "-" + (view === "design" ? "art" : view) + ".webp"; }
   },
   {
     id: "coffee-dosa-drama",
