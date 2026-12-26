@@ -1692,6 +1692,7 @@ var REVIEWS = window.REVIEWS || [];
   var SECTIONS={
     adult:{label:'Grown-ups', vibes:[
       {k:'all',label:'All T-shirts'},
+      {k:'mini',label:'Minimalist',img:'img/cover-minimalist.webp',ids:['paper-leaves','chakka','kasavu-hen','peta-elephant','coconut-cat','lungi-duck','sadhya-time']},
       {k:'food',label:'Coffee & Food',img:'img/cover-coffee.webp',ids:['filter-coffee','sadhya-time','coffee-dosa-drama','chaya-kudicho','espresso','tasty-food']},
       {k:'mood',label:'Moods & Memes',img:'img/cover-tomorrow.webp',ids:['paper-leaves','chakka','kasavu-hen','peta-elephant','coconut-cat','lungi-duck','one-more-rep','huge-scoop','start-tomorrow','yoga-punching','yoga-oversized','fav-things','espresso','pawsitive-energy']},
       {k:'blr',label:'Namma Karnataka',img:'img/cover-karnataka.webp',ids:['namma-karnataka','peta-elephant','shankar-nag','filter-coffee','coffee-dosa-drama','chaya-kudicho']},
@@ -1785,7 +1786,7 @@ var REVIEWS = window.REVIEWS || [];
       SECTIONS[sec].vibes.forEach(function(v){
         if(v.k!=='all' && !v.ids.some(function(id){return BYID[id];})) return; /* hide categories with no products yet */
         var b=document.createElement('button'); b.type='button'; b.className='vibe'; b._k=v.k;
-        b.innerHTML='<span class="ring">'+(v.img?'<img src="'+v.img+'" alt="" loading="lazy">':'<span class="all">all</span>')+'</span><span class="lbl">'+v.label+'</span>';
+        b.innerHTML='<span class="ring">'+(v.img?(function(c){return '<img src="'+c+'152.webp" srcset="'+c+'76.webp 1x, '+c+'152.webp 2x, '+c+'228.webp 3x" width="76" height="76" alt="" loading="lazy">';})(v.img.replace('img/cover-','img/circle-').replace('.webp','-')):'<span class="all">all</span>')+'</span><span class="lbl">'+v.label+'</span>';
         b.addEventListener('click',function(){pick(v);}); box.appendChild(b); btns.push(b);
       });
       pick(SECTIONS[sec].vibes[0]);
