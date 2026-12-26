@@ -57,7 +57,7 @@ P.forEach(function(p,i){var e=document.createElement('section');e.className='slo
  e.onclick=function(v){var b=v.target.closest('button');if(!b)return;if(b.dataset.d){p.d=+b.dataset.d;p.c=D[p.d].s}if(b.dataset.c)p.c=b.dataset.c;if(b.dataset.z)p.z=b.dataset.z;paint()};});
 function paint(){P.forEach(function(p){var e=p.e,m=e.querySelector('.ph img');m.src=im(p.d,p.c);m.alt=D[p.d].n+' T-shirt, '+cn(p.c);
   e.querySelectorAll('[data-d]').forEach(function(b){b.classList.toggle('on',+b.dataset.d===p.d)});e.querySelectorAll('[data-c]').forEach(function(b){b.classList.toggle('on',b.dataset.c===p.c);b.hidden=(D[p.d].no||[]).indexOf(b.dataset.c)>-1});e.querySelectorAll('[data-z]').forEach(function(b){b.classList.toggle('on',b.dataset.z===p.z)});
-  e.querySelector('.cn').textContent=cn(p.c);e.querySelector('.sn').textContent=p.z||'pick one'});
+  e.querySelector('.cn').textContent=cn(p.c)+' · '+C.filter(function(x){return x[0]===p.c})[0][2];e.querySelector('.sn').textContent=p.z||'pick one'});
  var over=Date.now()>=Date.parse('2027-01-06T00:00:00+05:30'),ok=!over&&P[0].z&&P[1].z;$('dm').classList.toggle('off',!ok);$('wa').classList.toggle('off',!ok);$('hint').hidden=!!ok;if(over){$('hint').textContent='This offer ended on 5 January';return}$('hint').textContent=!P[0].z&&!P[1].z?'Pick a size for both T-shirts':'Pick a size for T-shirt '+(P[0].z?2:1);
  $('wa').href='https://wa.me/918892181354?text='+encodeURIComponent('Hi Ellie & Pip! I\'d like the New Year offer (any 2 for ₹999).\n1) '+line(P[0])+'\n2) '+line(P[1])+'\nName:\nFull address:\nPincode:\nPhone:');}
 paint();
