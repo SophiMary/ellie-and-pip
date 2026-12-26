@@ -83,7 +83,7 @@
         '<div><label for="coCity">City</label><input id="coCity" name="city" autocomplete="address-level2" required value="'+esc(a.city)+'"></div></div>'+
         '<label for="coState">State</label><select id="coState" name="state" autocomplete="address-level1" required><option value="">Select state</option>'+
           STATES.map(function(s){return '<option'+(s===(a.state||'')?' selected':'')+'>'+s+'</option>';}).join('')+'</select>'+
-        '<h3>Coupon</h3><div class="co-cp"><input id="coCode" placeholder="Have a code? Enter it here" autocapitalize="characters"><button type="button" id="coApply">Apply</button></div><div class="co-cpmsg" id="coCpMsg"></div>'+
+        '<div'+(it.nocoupon?' hidden':'')+'><h3>Coupon</h3><div class="co-cp"><input id="coCode" placeholder="Have a code? Enter it here" autocapitalize="characters"><button type="button" id="coApply">Apply</button></div><div class="co-cpmsg" id="coCpMsg"></div></div>'+
         '<h3>Payment</h3><div class="co-pay">'+
           '<label><input type="radio" name="pm" value="online" checked><span><b>Pay online</b> · UPI, cards, netbanking<small>Free shipping · secured by Razorpay</small></span></label>'+
           '<label><input type="radio" name="pm" value="cod"><span><b>Cash on Delivery</b><small>₹70 extra · pay when it arrives</small></span></label>'+

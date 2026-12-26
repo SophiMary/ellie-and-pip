@@ -38,5 +38,7 @@ for block in re.split(r'^    id: ', body, flags=re.M)[1:]:
     sets = re.findall(r'\{k:"([^"]+)", label:"[^"]*", price:(\d+)', block)
     price = {k: int(v) for k, v in sets} if sets else int(re.search(r'^    price: (\d+)', block, re.M).group(1))
     prices[pid] = {'name': name, 'price': price}
+# Offers sold as one checkout item (page: /new-year-offer/). Remove the line to end the offer.
+prices['new-year-pair'] = {'name': 'New Year Offer: any 2 pocket print T-shirts', 'price': 999}
 json.dump(prices, open(os.path.join(ROOT, 'prices.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('built prices.json', len(prices))

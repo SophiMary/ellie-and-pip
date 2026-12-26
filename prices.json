@@ -7,6 +7,26 @@
   "name": "Namma Karnataka Map Oversized T-Shirt",
   "price": 679
  },
+ "chakka": {
+  "name": "Chakka in Mundu Pocket Print Oversized T-Shirt",
+  "price": 599
+ },
+ "kasavu-hen": {
+  "name": "Hen in Kasavu Saree Pocket Print Oversized T-Shirt",
+  "price": 599
+ },
+ "peta-elephant": {
+  "name": "Peta Elephant Pocket Print Oversized T-Shirt",
+  "price": 599
+ },
+ "coconut-cat": {
+  "name": "Cat in Coconut Pocket Print Oversized T-Shirt",
+  "price": 599
+ },
+ "lungi-duck": {
+  "name": "Duck in Lungi Pocket Print Oversized T-Shirt",
+  "price": 599
+ },
  "sadhya-time": {
   "name": "Sadhya Time Pocket Print Oversized T-Shirt",
   "price": 599
@@ -122,5 +142,9 @@
  "happy-abc-book": {
   "name": "Let's Sing Our Happy ABC with Ellie & Pip",
   "price": 300
+ },
+ "new-year-pair": {
+  "name": "New Year Offer: any 2 pocket print T-shirts",
+  "price": 999
  }
 }
